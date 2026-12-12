@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encontro 02 · Limpeza, transformação e tabela dinâmica · Dados com IA</title>
+<meta name="description" content="Do diagnóstico à base limpa: ferramentas de limpeza do Google Planilhas, fórmulas geradas e explicadas pelo Claude e testadas em amostra, e a primeira tabela dinâmica para transformar a base em respostas.">
+<meta name="author" content="Prof. Rodrigo Lyra">
+<meta name="theme-color" content="#032a77">
+<link rel="canonical" href="https://rodrigolyragti.github.io/dados-ia/encontros/encontro-02/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Encontro 02 · Limpeza, transformação e tabela dinâmica · Dados com IA">
+<meta property="og:description" content="Do diagnóstico à base limpa: ferramentas de limpeza do Google Planilhas, fórmulas geradas e explicadas pelo Claude e testadas em amostra, e a primeira tabela dinâmica para transformar a base em respostas.">
+<meta property="og:image" content="https://rodrigolyragti.github.io/dados-ia/assets/img/og.png">
+<meta property="og:image:alt" content="Tratamento e Visualização de Dados com IA · Prof. Rodrigo Lyra · Treina Recife">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/fontes.css">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/tema.js"></script>
+</head>
+<body data-aula="encontro-02">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <div class="container">
+    <a class="marca" href="../../index.html"><img src="../../assets/img/treina-recife.png" alt="Treina Recife">
+      <span>Dados com IA<small>Prof. Rodrigo Lyra · Treina Recife</small></span></a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu ☰</button>
+    <nav class="menu" id="menu" aria-label="Principal"><a href="../../index.html">Início</a><a href="../../antes-do-curso.html">Antes do curso</a><a href="../../encontros/index.html" aria-current="page">Encontros</a><a href="../../projeto.html">Projeto</a><a href="../../quiz.html">Quiz</a><a href="../../recursos.html">Recursos</a></nav>
+    <div class="tema" role="group" aria-label="Tema de cores">
+      <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+      <button type="button" data-tema="escuro" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+      <button type="button" data-tema="sistema" aria-pressed="false" title="Igual ao sistema" aria-label="Tema igual ao do sistema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<section class="cab-aula"><div class="container"><div>
+  <div class="migalhas"><a href="../index.html">Dados com IA</a> · encontro 02 de 4</div>
+  <h1>Limpeza, transformação e tabela dinâmica</h1>
+  <p>Do diagnóstico à base limpa: ferramentas de limpeza do Google Planilhas, fórmulas geradas e explicadas pelo Claude e testadas em amostra, e a primeira tabela dinâmica para transformar a base em respostas.</p>
+  <div class="meta"><span>3 horas</span><span>9 atividades + 2 opcionais</span><span>slides em HTML</span><span>entrega: base de exercício limpa e uma tabela dinâmica</span></div>
+  <div class="acoes">
+    <a class="botao primario" href="slides.html">▶ Abrir os slides</a>
+    <a class="botao secundario" href="#atividades">Atividades</a>
+    <a class="botao secundario" href="#formulas">Fórmulas e prompts</a>
+    <a class="botao secundario" href="../../quiz.html#encontro-02">Quiz do encontro</a>
+    <a class="botao secundario" href="../../downloads/base-exercicio.xlsx" download>Baixar a base (.xlsx)</a>
+  </div></div>
+  <div class="ilustra"><img src="../../assets/img/encontros/encontro-02.svg" alt=""></div>
+</div></section>
+<div class="container layout-aula">
+<div class="conteudo">
+  <section id="vimos"><h2>O que vimos no encontro</h2>
+    <div class="frase"><span class="lamp">💡</span><div><strong>Em uma frase</strong><p>Limpar dados é como arrumar a mesa antes do almoço: ninguém elogia, mas sem isso a refeição vira bagunça. A tabela dinâmica é servir o prato.</p></div></div>
+    <ul class="vimos"><li><b>Dados → Limpeza de dados → Remover cópias</b> apaga linhas repetidas (confira quantas foram removidas)</li><li><b>Dados → Limpeza de dados → Cortar espaços em branco</b> e a função <code>ARRUMAR</code> tiram espaços sobrando</li><li>Padronizar texto: <code>PRI.MAIÚSCULA</code>, <b>Localizar e substituir</b> (<kbd>Ctrl</kbd>+<kbd>H</kbd>) ou uma tabela de-para com <code>PROCV</code></li><li><b>Normalizar com IA</b>: cole no Claude a lista do <code>ÚNICO</code> (sem dados pessoais) e peça a <b>tabela de-para</b> pronta; confira se cada valor foi levado para um valor oficial e se nada foi inventado</li><li>Datas gravadas como texto viram datas com <code>DATA</code>, <code>ESQUERDA</code>, <code>EXT.TEXTO</code> e <code>DIREITA</code></li><li>Números gravados como texto (“R$ 59,80”) viram números com <code>SUBSTITUIR</code> e <code>VALOR</code></li><li>Valor ausente pede uma decisão registrada: <b>recalcular</b> (quando dá), <b>“Não informado”</b> (quando não dá) ou excluir (último caso)</li><li>Erro de registro se encontra com <b>regra de negócio</b>: quantidade negativa, preço fora da tabela, ano impossível, total que não confere</li><li>Fórmula do Claude é <b>testada em 5 a 10 linhas</b> antes de ir para a base toda. Depois, <b>Colar especial → Somente valores</b></li><li><b>Tabela dinâmica</b>: Linhas, Colunas, Valores (SOMA, MÉDIA, CONT) e Filtros. Faturamento só com <b>Status = Concluído</b></li><li>Proporção: em Valores, <b>Mostrar como → % do total geral</b>. Variação no tempo: coluna auxiliar com <code>MÊS</code></li></ul></section>
+  <section id="formulas"><h2>Fórmulas e prompts do encontro</h2>
+    <p>As fórmulas estão no padrão do <strong>Google Planilhas em português</strong>: nomes de funções em português e <code>;</code> separando os argumentos. Os prompts são modelos para colar no Claude: troque o que está entre colchetes e <strong>nunca</strong> cole dados pessoais.</p>
+    <h3><span class="etq-formula">fórmula</span> Tirar espaços e padronizar maiúsculas</h3>
+<pre><code>=PRI.MAIÚSCULA(ARRUMAR(C2))</code></pre>
+<p class="obs">Resolve “boa viagem” e “ Boa viagem”, mas não resolve “Jaboatao” sem acento nem “B. Viagem”. Por isso a tabela de-para.</p>
+<h3><span class="etq-formula">fórmula</span> Tabela de-para: troca o valor errado pelo certo</h3>
+<pre><code>=SEERRO(PROCV(ARRUMAR(C2);DePara!$A:$B;2;FALSO);ARRUMAR(C2))</code></pre>
+<p class="obs">Numa aba DePara, coluna A com o valor errado e coluna B com o valor certo. Se não achar, mantém o original.</p>
+<h3><span class="etq-formula">fórmula</span> Data em texto (15.03.2025 ou 2025/03/15) para data</h3>
+<pre><code>=SE(ÉNÚM(B2);B2;SE(EXT.TEXTO(B2;3;1)=&quot;.&quot;;DATA(DIREITA(B2;4);EXT.TEXTO(B2;4;2);ESQUERDA(B2;2));DATA(ESQUERDA(B2;4);EXT.TEXTO(B2;6;2);DIREITA(B2;2))))</code></pre>
+<p class="obs">Se a célula já é data (número), mantém. Senão, monta a data pelo formato.</p>
+<h3><span class="etq-formula">fórmula</span> Ano digitado errado (2052 em vez de 2025)</h3>
+<pre><code>=SE(ANO(N2)&gt;2025;DATA(2025;MÊS(N2);DIA(N2));N2)</code></pre>
+<p class="obs">N2 é a coluna de data já convertida pela fórmula anterior.</p>
+<h3><span class="etq-formula">fórmula</span> Valor em texto (“R$ 1.234,50”) para número</h3>
+<pre><code>=SE(ÉNÚM(M2);M2;VALOR(ARRUMAR(SUBSTITUIR(SUBSTITUIR(M2;&quot;R$&quot;;&quot;&quot;);&quot;.&quot;;&quot;&quot;))))</code></pre>
+<p class="obs">Funciona com a planilha na localidade Brasil (Arquivo → Configurações), onde a vírgula é o separador decimal.</p>
+<h3><span class="etq-formula">fórmula</span> Quantidade vazia ou negativa</h3>
+<pre><code>=SE(ÉCÉL.VAZIA(J2);ARRED(M2/(K2*(1-L2/100));0);ABS(J2))</code></pre>
+<p class="obs">Vazia: recalcula pelo total. Negativa: usa o valor absoluto, porque o total está positivo.</p>
+<h3><span class="etq-formula">fórmula</span> Conferir se o total bate</h3>
+<pre><code>=SE(ABS(M2-ARRED(J2*K2*(1-L2/100);2))&gt;0,01;&quot;CONFERIR&quot;;&quot;ok&quot;)</code></pre>
+<p class="obs">Filtre por CONFERIR: são os erros de registro de total (e os de preço, se ainda não corrigiu).</p>
+<h3><span class="etq-formula">fórmula</span> Mês da venda (para a tabela dinâmica)</h3>
+<pre><code>=MÊS(B2)</code></pre>
+<h3><span class="etq-prompt">prompt</span> Normalizar uma coluna: o Claude monta a tabela de-para</h3>
+<pre class="prompt"><code>Contexto: uso o Google Planilhas em português do Brasil. A coluna Loja da minha base deveria ter só estes 6 valores oficiais: Boa Viagem, Casa Forte, Olinda, Jaboatão, Caruaru, Online. Com =ÚNICO(C2:C247) encontrei os valores listados abaixo.
+
+Tarefa: monte uma tabela de-para que leve cada valor encontrado para um dos valores oficiais.
+
+Formato: duas colunas separadas por tabulação, sem texto antes ou depois: Valor encontrado | Valor padronizado. Uma linha para cada valor encontrado, inclusive os que já estão certos.
+
+Cuidados: na segunda coluna, use só os valores oficiais. Se um valor não tiver correspondência clara, escreva REVISAR em vez de adivinhar.
+
+[cole aqui a lista que o ÚNICO devolveu]</code></pre>
+<p class="obs">Cole a resposta na aba DePara (colunas A e B) e use a fórmula de-para acima. Confira: a tabela tem o mesmo número de linhas que o ÚNICO? Algum valor oficial foi inventado? Depois de aplicar, o ÚNICO mostra só os valores oficiais? Serve igual para Categoria e Pagamento, trocando a lista de valores oficiais.</p>
+<h3><span class="etq-prompt">prompt</span> Plano de normalização da base inteira</h3>
+<pre class="prompt"><code>Contexto: sou iniciante e uso o Google Planilhas em português do Brasil (funções em português, ponto e vírgula entre os argumentos). Minha base de vendas tem as colunas do dicionário abaixo e este diagnóstico de problemas.
+
+[cole o dicionário de dados e a tabela da sua aba Diagnóstico, sem dados pessoais]
+
+Tarefa: proponha um plano para normalizar a base, coluna por coluna, nesta ordem: duplicatas, textos, datas e números, valores ausentes, erros de registro.
+
+Formato: tabela com Ordem | Coluna | Problema | Ferramenta do menu ou fórmula | Como conferir o resultado.
+
+Cuidados: prefira as ferramentas do menu Dados quando existirem. Não invente problemas que não estão no diagnóstico. Não use Apps Script. Para valores ausentes, não sugira inventar valores.</code></pre>
+<p class="obs">O plano é um roteiro, não a limpeza feita: cada passo continua sendo testado em poucas linhas antes de ir para a base toda.</p>
+<h3><span class="etq-prompt">prompt</span> Pedir uma fórmula ao Claude</h3>
+<pre class="prompt"><code>Contexto: uso o Google Planilhas em português do Brasil (funções em português e ponto e vírgula entre os argumentos). Na coluna B tenho datas; a maioria é data de verdade, mas algumas estão como texto nos formatos 15.03.2025 e 2025/03/15.
+
+Tarefa: escreva uma fórmula para a coluna N que devolva sempre uma data válida.
+
+Formato: a fórmula em uma linha e, abaixo, a explicação de cada parte em linguagem simples.
+
+Cuidados: não use Apps Script nem funções que não existem no Google Planilhas. Diga como eu testo a fórmula em poucas linhas antes de aplicar na base toda.</code></pre>
+<h3><span class="etq-prompt">prompt</span> Pedir explicação de um erro</h3>
+<pre class="prompt"><code>No Google Planilhas em português, a fórmula abaixo deu o erro [cole o erro, ex.: #VALOR!]. Explique em linguagem simples o que causa esse erro e como corrigir. Não reescreva a fórmula inteira se uma mudança pequena resolver.
+
+[cole a fórmula]</code></pre>
+</section>
+  <section id="atividades"><h2>Atividades do encontro</h2>
+    <p>Faça pelo menos as 9 obrigatórias. As marcadas com ★ são opcionais, para quem quer ir além. A marcação não vale nota: serve só para você acompanhar seu progresso.</p>
+    <div class="dica"><strong>Base deste encontro:</strong> continue na mesma base do Encontro 1, na sua aba de trabalho: <a href="../../downloads/base-exercicio.xlsx" download>base-exercicio.xlsx</a>. No Google Drive: <em>Novo → Upload de arquivo</em>, depois clique com o botão direito no arquivo → <em>Abrir com → Planilhas Google</em>.</div>
+<ul class="ex-lista"><li class="ex" data-ex="L01">
+  <div><span class="cod">L01</span><strong>Remover cópias</strong><p>Na aba Trabalho, selecione todos os dados → <b>Dados → Limpeza de dados → Remover cópias</b>, com a opção de que os dados têm linha de cabeçalho. Anote quantas linhas foram removidas.</p><p class="confira">✔ <strong>Confira:</strong> 6 linhas removidas; ficam 240 linhas de dados.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="L02">
+  <div><span class="cod">L02</span><strong>Padronize a coluna Loja</strong><p>Use <b>Cortar espaços em branco</b> e depois uma tabela de-para (aba DePara + <code>PROCV</code>) ou <b>Localizar e substituir</b>. Confira com <code>ÚNICO</code>.</p><p class="confira">✔ <strong>Confira:</strong> <code>ÚNICO</code> mostra só 6 lojas.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="L03">
+  <div><span class="cod">L03</span><strong>Padronize Categoria e Pagamento</strong><p>Mesmo processo da coluna Loja. Experimente o prompt <b>Normalizar uma coluna</b>: cole a lista do <code>ÚNICO</code> no Claude, peça a tabela de-para e cole a resposta na aba DePara. Antes de aplicar na coluna inteira, teste em 5 linhas que tenham problema.</p><p class="confira">✔ <strong>Confira:</strong> 5 categorias e 5 formas de pagamento (além dos vazios, que você vai tratar no L06).</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="L04">
+  <div><span class="cod">L04</span><strong>Datas de verdade</strong><p>Crie uma coluna de data corrigida com a fórmula do encontro (ou com uma fórmula pedida ao Claude). Corrija também o ano 2052. Formate a coluna como data (<b>Formatar → Número → Data</b>).</p><p class="confira">✔ <strong>Confira:</strong> todas as 240 datas estão entre 01/01/2025 e 31/12/2025.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="L05">
+  <div><span class="cod">L05</span><strong>Valores de verdade</strong><p>Converta os 3 valores gravados como texto (“R$ …”) em números. Dica: números ficam alinhados à direita da célula; textos, à esquerda.</p><p class="confira">✔ <strong>Confira:</strong> a soma da coluna Valor_Total passa a considerar todas as linhas.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="L06">
+  <div><span class="cod">L06</span><strong>Trate os vazios e registre a decisão</strong><p>Quantidade vazia: recalcule pelo total. Vendedor e Pagamento vazios: preencha com <b>Não informado</b>. Numa aba <b>Decisões</b>, escreva o que fez e por quê.</p><p class="confira">✔ <strong>Confira:</strong> <code>CONTAR.VAZIO</code> dá 0 nas três colunas.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="L07">
+  <div><span class="cod">L07</span><strong>Corrija os erros de registro</strong><p>Quantidade negativa: valor absoluto. Preço 100 vezes maior: divida por 100 (compare com outros itens do mesmo produto). Depois, crie a coluna de conferência do total e corrija o que aparecer como CONFERIR.</p><p class="confira">✔ <strong>Confira:</strong> nenhuma linha com CONFERIR.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="L08">
+  <div><span class="cod">L08</span><strong>Primeira tabela dinâmica: faturamento por loja</strong><p>Selecione a base limpa → <b>Inserir → Tabela dinâmica</b> → nova página. Linhas: Loja. Valores: Valor_Total (SOMA). Filtro: Status = Concluído. Classifique do maior para o menor.</p><p class="confira">✔ <strong>Confira:</strong> total geral de R$ 58.800,25 e Boa Viagem em primeiro, com R$ 20.000,38. Deu diferente? Algum passo da limpeza ficou para trás.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="L09">
+  <div><span class="cod">L09</span><strong>Participação por categoria</strong><p>Nova tabela dinâmica: Linhas = Categoria; Valores = Valor_Total (SOMA), mostrado como <b>% do total geral</b>; filtro Status = Concluído.</p><p class="confira">✔ <strong>Confira:</strong> Eletroportáteis responde por 45,5% do faturamento.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="L10*" data-opcional>
+  <div><span class="cod">L10</span><strong>Variação no tempo</strong><span class="opc">★ opcional</span><p>Crie a coluna Mês com <code>=MÊS(B2)</code> (use a coluna de data corrigida). Faça uma tabela dinâmica com o faturamento e o ticket médio (MÉDIA de Valor_Total) por mês.</p><p class="confira">✔ <strong>Confira:</strong> março tem o maior faturamento (R$ 7.388,17); dezembro tem mais itens vendidos (31), mas o menor ticket médio.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="L11*" data-opcional>
+  <div><span class="cod">L11</span><strong>Ache o erro da IA</strong><span class="opc">★ opcional</span><p>Peça ao Claude uma fórmula para converter os valores em texto <b>sem dizer</b> que sua planilha está em português. Teste a fórmula. Funcionou? Se não, descubra o porquê e registre o que aprendeu.</p><p class="confira">✔ <strong>Confira:</strong> você consegue explicar a diferença entre a fórmula em inglês (SUBSTITUTE, VALUE, vírgula) e a em português (SUBSTITUIR, VALOR, ponto e vírgula).</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li></ul>
+  </section>
+  <section id="quiz"><h2>Quiz do encontro</h2>
+    <p>Teste o que ficou do encontro com 12 perguntas de múltipla escolha, verdadeiro ou falso e leitura de fórmula. Cada resposta vem com a explicação.</p>
+    <p><a class="botao primario" href="../../quiz.html#encontro-02">Fazer o quiz do encontro 02 →</a></p>
+  </section>
+  <section id="metodo"><h2>O método em cinco passos</h2>
+    <p>Vale para os exercícios, para o projeto e para o seu trabalho. Repita sempre na mesma ordem.</p>
+    <ol><li><strong>Pergunta.</strong> Que decisão os dados vão ajudar a tomar? Sem pergunta, a análise não tem fim.</li>
+    <li><strong>Proteja o original.</strong> Duplique a aba e trabalhe na cópia. A aba Original nunca é alterada.</li>
+    <li><strong>Diagnostique.</strong> Procure os quatro tipos de problema: duplicatas, formatação inconsistente, valores ausentes e erros de registro.</li>
+    <li><strong>Trate e confira.</strong> Corrija com fórmulas ou ferramentas, com ou sem ajuda do Claude, e teste cada fórmula em poucas linhas antes de aplicar na base inteira.</li>
+    <li><strong>Analise e comunique.</strong> Tabela dinâmica para os números, gráfico para mostrar e uma frase com a conclusão.</li></ol>
+  </section>
+  <section id="travou"><h2>Travou? Faça nesta ordem</h2>
+    <ol><li><strong>Leia a mensagem de erro.</strong> <code>#NOME?</code>: nome de função errado (em inglês, sem acento ou com <code>,</code> no lugar de <code>;</code>). <code>#VALOR!</code>: a fórmula recebeu texto onde esperava número. <code>#REF!</code>: a referência aponta para uma célula que não existe mais. <code>#N/D</code>: a busca não encontrou o valor.</li>
+    <li><strong>Peça ao Claude para explicar.</strong> Cole a fórmula e a mensagem de erro, diga que usa o Google Planilhas em português e peça a explicação, não só a correção. Sem dados pessoais.</li>
+    <li><strong>Compare com os slides e pergunte no grupo da turma.</strong> Mande o print da fórmula e do erro e conte o que você já tentou.</li></ol>
+  </section>
+  <section id="revisar"><h2>Slides para revisão</h2>
+    <p>Os slides são uma página web: use <kbd>→</kbd> e <kbd>←</kbd> para navegar, <kbd>F</kbd> para tela cheia. Para guardar em PDF, abra os slides e use <kbd>Ctrl</kbd> + <kbd>P</kbd> → “Salvar como PDF”.</p>
+    <p><a class="botao secundario" href="slides.html">Abrir os slides do encontro 02</a></p>
+  </section>
+  <div class="nav-aulas"><a class="botao secundario" href="../encontro-01/index.html">← Encontro 01</a><a class="botao primario" href="../encontro-03/index.html">Encontro 03 →</a></div>
+</div>
+<aside>
+  <div class="painel"><h3>Seu progresso</h3>
+    <p class="sem-js aviso-js">Ative o JavaScript para marcar seu progresso.</p>
+    <div class="com-js" hidden><div class="grande" data-contador>0 / 9</div>
+    <div class="progresso"><i data-barra></i></div>
+    <div class="status" data-status>Ainda não começou</div></div>
+  </div>
+  <div class="painel"><h3>Nesta página</h3><ol>
+    <li><a href="#vimos">O que vimos</a></li><li><a href="#formulas">Fórmulas e prompts</a></li>
+    <li><a href="#atividades">Atividades</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#metodo">Método</a></li><li><a href="#travou">Travou?</a></li><li><a href="#revisar">Slides</a></li></ol></div>
+</aside>
+</div>
+</main>
+<footer class="rodape">
+  <div class="container">
+    <div class="esq"><img src="../../assets/img/treina-recife.png" alt="Treina Recife">
+      <div><strong>Tratamento e Visualização de Dados com IA</strong><br>Prof. Rodrigo Lyra · Treina Recife</div></div>
+    <div>Dúvidas? Pergunte no grupo da turma no WhatsApp.<br>
+      <a href="https://github.com/rodrigolyragti" rel="noopener">GitHub do professor</a> ·
+      <a href="https://www.instagram.com/treina_recife/" rel="noopener">@treina_recife</a> ·
+      <a href="https://treinarecife.com.br" rel="noopener">treinarecife.com.br</a></div>
+  </div>
+</footer>
+<script src="../../assets/js/realce.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

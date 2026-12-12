@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides · Encontro 02 · Limpeza, transformação e tabela dinâmica</title>
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/fontes.css">
+<link rel="stylesheet" href="../../assets/css/slides.css">
+<script src="../../assets/js/tema.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<defs>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3Z"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/></symbol>
+<symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v2a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7M12 12v5"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4ZM3 7v10l9 4 9-4V7M12 11v10"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3ZM12 10v4M12 17v.5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5ZM4 19a2 2 0 0 1 2-2h14"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 15l-3-3c1.5-4.5 5.5-9 12-9 0 6.5-4.5 10.5-9 12ZM14.5 9.5h.01"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h11L21 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9L12 3Z"/></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 13l9 5 9-5"/></symbol>
+<symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 4a2 2 0 1 1 4 0v2h4v4h-2a2 2 0 1 0 0 4h2v4h-4v-2a2 2 0 1 0-4 0v2H6v-4H4a2 2 0 1 1 0-4h2V6h4V4Z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9ZM16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 20h8"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></symbol>
+<symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 19M8.5 15.5 20 5"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></symbol>
+<symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16 9 9h6l3.5 7M9 9 12 16h3M14 6h2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13 7l4 4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><rect x="7" y="11" width="3" height="6" rx=".5"/><rect x="12" y="7" width="3" height="10" rx=".5"/><rect x="17" y="13" width="3" height="4" rx=".5"/></symbol>
+<symbol id="i-pie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9Z"/><path d="M15 2.5A9 9 0 0 1 21.5 9H15Z"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/><path d="M16 8h3v3"/></symbol>
+<symbol id="i-dist" viewBox="0 0 24 24"><path d="M3 20h18"/><rect x="4" y="14" width="3" height="6"/><rect x="8" y="9" width="3" height="11"/><rect x="12" y="6" width="3" height="14"/><rect x="16" y="12" width="3" height="8"/></symbol>
+<symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8Z"/></symbol>
+<symbol id="i-broom" viewBox="0 0 24 24"><path d="m14 4 6 6M17 7l-6.5 6.5"/><path d="M10.5 13.5 4 20h6l3-3"/><path d="M10.5 13.5 13 16"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M12 8.5 13.2 11l2.3 1-2.3 1L12 15.5 10.8 13 8.5 12l2.3-1Z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4v16M3 16l4 4 4-4M14 6h7M14 11h5M14 16h3"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 21l4-1 4 1"/><path d="m7 12 3-3 2 2 4-4"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-pivot" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/><path d="M13 13h4v4"/></symbol>
+<symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></symbol>
+<symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01"/></symbol>
+</defs>
+<symbol id="i-github" viewBox="0 0 24 24"><path style="fill:currentColor;stroke:none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24"><path style="fill:currentColor;stroke:none" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 24 24"><path style="fill:currentColor;stroke:none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path style="fill:currentColor;stroke:none" d="M4.5 2h15A2.5 2.5 0 0 1 22 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 19.5v-15A2.5 2.5 0 0 1 4.5 2Zm1.8 7.6v8.6h2.7V9.6H6.3Zm1.35-4.3a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1Zm3.5 4.3v8.6h2.7v-4.5c0-1.2.6-2 1.6-2s1.4.8 1.4 2v4.5h2.7v-5.1c0-2.5-1.3-3.7-3.2-3.7-1.2 0-2.1.6-2.5 1.3V9.6h-2.7Z"/></symbol>
+</svg>
+
+<div class="s-barra"><i></i></div>
+<div class="s-relogio" hidden></div>
+<main class="palco"><div class="deck">
+<section class="slide capa">
+  <div class="capa-cod">=SE(dado_limpo;
+    analisar();
+    "voltar e limpar")</div>
+  <div class="capa-esq">
+    <img class="marca" src="../../assets/img/marca-treina-branca.png" alt="Treina Recife">
+    <div class="chip"><i><svg class="ic"><use href="#i-grid"/></svg></i> Encontro 02 · Dados com IA</div>
+    <h1 class="h1-dados">Tratamento e<br><span>Visualização</span><br>de Dados com IA</h1>
+    <p class="sub">Limpeza, transformação e tabela dinâmica</p>
+  </div>
+  <div class="capa-mao">Organize<br>Limpe<br>Analise<br>Comunique</div>
+  <div class="capa-dir">
+    <img class="foto" src="../../assets/img/rodrigo.png" alt="Prof. Rodrigo Lyra">
+    <div class="nome">Prof. Rodrigo Lyra</div>
+    <div class="cargo">Professor e Consultor de Dados e Automação</div>
+  </div>
+  <div class="capa-temas"><span><svg class="ic"><use href="#i-broom"/></svg> Limpeza</span><span><svg class="ic"><use href="#i-calendar"/></svg> Datas e números</span><span><svg class="ic"><use href="#i-spark"/></svg> Fórmulas com IA</span><span><svg class="ic"><use href="#i-pivot"/></svg> Tabela dinâmica</span></div>
+  <footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+</section>
+<section class="slide"><div class="s-cab"><div><span class="rot">objetivos de hoje</span><h2>Ao final deste encontro, você vai…</h2></div></div><div class="corpo">
+  <div class="passos">
+    <div class="passo az"><span class="bola"><svg class="ic"><use href="#i-copy"/></svg></span><span class="tx"><span>Remover <b>duplicatas</b> e padronizar <b>textos</b></span></span><span class="num">01</span></div>
+    <div class="passo vd"><span class="bola"><svg class="ic"><use href="#i-calendar"/></svg></span><span class="tx"><span>Transformar <b>datas e números</b> gravados como texto</span></span><span class="num">02</span></div>
+    <div class="passo lj"><span class="bola"><svg class="ic"><use href="#i-question"/></svg></span><span class="tx"><span>Decidir o que fazer com <b>valores ausentes</b> e <b>erros de registro</b></span></span><span class="num">03</span></div>
+    <div class="passo rx"><span class="bola"><svg class="ic"><use href="#i-spark"/></svg></span><span class="tx"><span>Usar fórmulas do Claude <b>testadas em amostra</b></span></span><span class="num">04</span></div>
+    <div class="passo vm"><span class="bola"><svg class="ic"><use href="#i-pivot"/></svg></span><span class="tx"><span>Responder perguntas com <b>tabela dinâmica</b></span></span><span class="num">05</span></div>
+  </div>
+  <div class="notas">0:00–0:10 · Abertura. Perguntar quem terminou o D01–D08 e qual afirmação do Claude estava errada.</div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><div><span class="rot">onde paramos</span><h2>O diagnóstico da base de exercício</h2></div></div><div class="corpo">
+  <div class="g64">
+    <table class="tab-dados">
+      <tr><th>Tipo</th><th>Onde</th><th>Quantos</th></tr>
+      <tr><td>Duplicatas</td><td>linhas inteiras repetidas</td><td>6</td></tr>
+      <tr><td>Formatação</td><td>Loja, Categoria, Pagamento</td><td>8 · 5 · 5</td></tr>
+      <tr><td>Formatação</td><td>Data e Valor_Total como texto</td><td>3 · 3</td></tr>
+      <tr><td>Ausentes</td><td>Vendedor · Quantidade · Pagamento</td><td>3 · 2 · 3</td></tr>
+      <tr><td>Erros de registro</td><td>Qtd. negativa · preço · ano · total</td><td>2 · 2 · 2 · 2</td></tr>
+    </table>
+    <div class="card navy" style="text-align:center"><span class="tag">meta de hoje</span><div class="grande-num">240</div><p>linhas limpas e um faturamento de <b>R$ 58.800,25</b></p></div>
+  </div>
+  <div class="notas">Gabarito completo em gabarito-base-exercicio.xlsx (material do professor). Não precisa mostrar os números todos: o importante é que a turma tenha a lista.</div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide secao">
+  <div class="num">01</div><h1>Limpar<br>sem medo</h1><p>uma coisa de cada vez, sempre na cópia</p><div class="mao">arrumar a mesa antes do almoço!</div>
+<img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">01</span><div><span class="rot">a ordem importa</span><h2>A sequência da limpeza</h2></div></div><div class="corpo">
+  <div class="passos">
+    <div class="passo az"><span class="bola"><svg class="ic"><use href="#i-copy"/></svg></span><span class="tx"><b>Duplicatas</b><span class="suave pq">senão você corrige a mesma linha duas vezes</span></span><span class="num">1</span></div>
+    <div class="passo lj"><span class="bola"><svg class="ic"><use href="#i-text"/></svg></span><span class="tx"><b>Textos</b><span class="suave pq">espaços, maiúsculas, acentos, grafias</span></span><span class="num">2</span></div>
+    <div class="passo vd"><span class="bola"><svg class="ic"><use href="#i-calendar"/></svg></span><span class="tx"><b>Datas e números</b><span class="suave pq">texto que deveria ser data ou número</span></span><span class="num">3</span></div>
+    <div class="passo rx"><span class="bola"><svg class="ic"><use href="#i-question"/></svg></span><span class="tx"><b>Ausentes</b><span class="suave pq">recalcular ou “Não informado”</span></span><span class="num">4</span></div>
+    <div class="passo vm"><span class="bola"><svg class="ic"><use href="#i-alert"/></svg></span><span class="tx"><b>Erros de registro</b><span class="suave pq">regras do negócio</span></span><span class="num">5</span></div>
+    <div class="passo tl"><span class="bola"><svg class="ic"><use href="#i-check"/></svg></span><span class="tx"><b>Conferir</b><span class="suave pq">o total bate?</span></span><span class="num">6</span></div>
+  </div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">02</span><div><span class="rot">passo 1</span><h2>Remover cópias</h2></div></div><div class="corpo">
+  <div class="g64">
+    <div class="passos">
+      <div class="passo az"><span class="bola"><svg class="ic"><use href="#i-grid"/></svg></span><span class="tx"><span>Selecione a tabela inteira na aba <b>Trabalho</b></span></span><span class="num">1</span></div>
+      <div class="passo lj"><span class="bola"><svg class="ic"><use href="#i-filter"/></svg></span><span class="tx"><span><b>Dados → Limpeza de dados → Remover cópias</b></span></span><span class="num">2</span></div>
+      <div class="passo vd"><span class="bola"><svg class="ic"><use href="#i-check"/></svg></span><span class="tx"><span>Marque “Os dados têm linha de cabeçalho” e todas as colunas</span></span><span class="num">3</span></div>
+      <div class="passo rx"><span class="bola"><svg class="ic"><use href="#i-pencil"/></svg></span><span class="tx"><span><b>Anote</b> quantas linhas foram removidas</span></span><span class="num">4</span></div>
+    </div>
+    <div class="card vd" style="text-align:center"><span class="tag">confira</span><div class="grande-num" style="color:var(--c-verde)">6</div><p>linhas removidas · ficam <b>240</b></p></div>
+  </div>
+  <div class="aviso"><span class="bola"><svg class="ic"><use href="#i-alert"/></svg></span><span>Duas vendas iguais <b>podem ser legítimas</b> (o mesmo cliente comprou duas vezes). Aqui o <b>ID repetido</b> prova que é cópia.</span></div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">03</span><div><span class="rot">passo 2</span><h2>Espaços e maiúsculas</h2></div></div><div class="corpo">
+  <div class="g2">
+    <div class="card az"><span class="bola"><svg class="ic"><use href="#i-broom"/></svg></span><h3>Pelo menu</h3><p><b>Dados → Limpeza de dados → Cortar espaços em branco</b>: tira espaços do começo e do fim e espaços duplos no meio.</p></div>
+    <div class="card lj"><span class="bola"><svg class="ic"><use href="#i-code"/></svg></span><h3>Por fórmula</h3><pre><code>=PRI.MAIÚSCULA(ARRUMAR(C2))</code></pre><p>“␣boa viagem” → “Boa Viagem”</p></div>
+  </div>
+  <div class="callout"><span class="bola"><svg class="ic"><use href="#i-alert"/></svg></span><span>Não resolve <b>“Jaboatao”</b> (sem acento) nem <b>“B. Viagem”</b>. E PRI.MAIÚSCULA estraga “Cama, mesa e banho” → “Cama, Mesa E Banho”.</span></div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">04</span><div><span class="rot">passo 2</span><h2>Tabela de-para: o valor errado vira o certo</h2></div></div><div class="corpo">
+  <div class="g46">
+    <table class="tab-dados">
+      <tr><th colspan="2">aba DePara</th></tr>
+      <tr><th>A · como está</th><th>B · como deve ficar</th></tr>
+      <tr><td>boa viagem</td><td>Boa Viagem</td></tr>
+      <tr><td>Jaboatao</td><td>Jaboatão</td></tr>
+      <tr><td>CASA FORTE</td><td>Casa Forte</td></tr>
+      <tr><td>Decoracao</td><td>Decoração</td></tr>
+      <tr><td>Cartao de credito</td><td>Cartão de crédito</td></tr>
+    </table>
+    <div style="display:grid;gap:14px">
+      <pre data-arq="nova coluna"><code>=SEERRO(PROCV(ARRUMAR(C2);DePara!$A:$B;2;FALSO);ARRUMAR(C2))</code></pre>
+      <div class="card az"><p>Procura o valor na aba DePara. Achou: troca pelo certo. Não achou: mantém o original sem espaços.</p></div>
+      <div class="card lj"><span class="bola"><svg class="ic"><use href="#i-search"/></svg></span><p>Alternativa rápida: <b>Localizar e substituir</b> (<kbd>Ctrl</kbd>+<kbd>H</kbd>) com “Corresponder a todo o conteúdo da célula”.</p></div>
+    </div>
+  </div>
+  <div class="notas">PROCV não diferencia maiúsculas de minúsculas: “boa viagem” e “BOA VIAGEM” batem com a mesma linha. Por isso a tabela DePara fica curta.</div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">05</span><div><span class="rot">normalizar com IA</span><h2>O Claude monta a tabela de-para</h2></div></div><div class="corpo">
+  <div class="g2">
+    <div class="passos">
+      <div class="passo az"><span class="bola"><svg class="ic"><use href="#i-list"/></svg></span><span class="tx"><span><code>=ÚNICO(C2:C247)</code>: as 13 grafias da coluna</span></span><span class="num">1</span></div>
+      <div class="passo lj"><span class="bola"><svg class="ic"><use href="#i-spark"/></svg></span><span class="tx"><span>Cole a lista no Claude com os <b>6 valores oficiais</b></span></span><span class="num">2</span></div>
+      <div class="passo vd"><span class="bola"><svg class="ic"><use href="#i-check"/></svg></span><span class="tx"><span>Confira: 13 linhas, só valores oficiais, nenhum REVISAR</span></span><span class="num">3</span></div>
+      <div class="passo rx"><span class="bola"><svg class="ic"><use href="#i-sheet"/></svg></span><span class="tx"><span>Cole na aba DePara e use o <code>PROCV</code></span></span><span class="num">4</span></div>
+    </div>
+    <pre class="prompt"><code>Google Planilhas em português. A coluna Loja deveria ter só: Boa Viagem, Casa Forte, Olinda, Jaboatão, Caruaru, Online. Abaixo, os valores que o ÚNICO encontrou. Monte um de-para em duas colunas separadas por tabulação: Valor encontrado | Valor padronizado. Use só os valores oficiais; na dúvida, escreva REVISAR.</code></pre>
+  </div>
+  <div class="callout"><span class="bola"><svg class="ic"><use href="#i-shield"/></svg></span><span>Só vai para a IA a <b>lista de valores da coluna</b>, não a base. Sem dados pessoais e com pouco texto: economiza o limite do plano gratuito.</span></div>
+  <div class="notas">Demonstrar ao vivo com a coluna Loja; as duplas repetem com Categoria e Pagamento (L03). O prompt completo, com formato e cuidados, está na página do encontro. Há também o prompt “Plano de normalização da base inteira”, para quem quiser um roteiro coluna por coluna.</div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">06</span><div><span class="rot">passo 3</span><h2>Datas gravadas como texto</h2></div></div><div class="corpo">
+  <div class="g2">
+    <div class="card vm"><span class="bola"><svg class="ic"><use href="#i-alert"/></svg></span><h3>Por que é problema</h3><ul class="lista pq"><li><code>16.10.2025</code> e <code>2025/09/13</code> são texto</li><li>Ficam alinhados à esquerda</li><li>Ordenar e agrupar por mês não funciona</li></ul></div>
+    <div class="card vd"><span class="bola"><svg class="ic"><use href="#i-calendar"/></svg></span><h3>A ideia</h3><p>Recortar ano, mês e dia do texto e montar a data com <code>DATA(ano;mês;dia)</code>.</p></div>
+  </div>
+  <pre data-arq="coluna Data corrigida"><code>=SE(ÉNÚM(B2);B2;SE(EXT.TEXTO(B2;3;1)=".";
+  DATA(DIREITA(B2;4);EXT.TEXTO(B2;4;2);ESQUERDA(B2;2));
+  DATA(ESQUERDA(B2;4);EXT.TEXTO(B2;6;2);DIREITA(B2;2))))</code></pre>
+  <div class="notas">Ler a fórmula de fora para dentro: se já é número (data de verdade), mantém. Se o 3º caractere é ponto, o formato é dd.mm.aaaa. Senão, aaaa/mm/dd. Depois corrigir o ano 2052 com a outra fórmula do site.</div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">07</span><div><span class="rot">passo 3</span><h2>Números gravados como texto</h2></div></div><div class="corpo">
+  <div class="g64">
+    <table class="tab-dados"><tr><th>Valor_Total</th><th>É número?</th></tr><tr><td style="text-align:right">142,41</td><td class="ok">sim · alinhado à direita</td></tr><tr><td class="erro">R$ 59,80</td><td class="erro">não, é texto · à esquerda</td></tr></table>
+    <div class="card lj"><span class="bola"><svg class="ic"><use href="#i-sheet"/></svg></span><h3>Localidade Brasil</h3><p>A fórmula conta com a vírgula como separador decimal. Confira em <b>Arquivo → Configurações</b>.</p></div>
+  </div>
+  <pre data-arq="coluna Valor corrigido"><code>=SE(ÉNÚM(M2);M2;VALOR(ARRUMAR(SUBSTITUIR(SUBSTITUIR(M2;"R$";"");".";""))))</code></pre>
+  <div class="callout"><span class="bola"><svg class="ic"><use href="#i-eye"/></svg></span><span>Sinal de alerta: a <b>SOMA</b> ignora células de texto sem avisar. O total sai menor e ninguém percebe.</span></div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">08</span><div><span class="rot">o método</span><h2>Fórmula do Claude: teste antes de confiar</h2></div></div><div class="corpo">
+  <div class="eps">
+    <div><span class="rt">1 · pedir</span><p>Prompt com contexto: Google Planilhas em português, colunas, formatos.</p></div><span><svg class="ic"><use href="#i-arrow"/></svg></span>
+    <div><span class="rt">2 · testar</span><p>Cole em 5 a 10 linhas, <b>incluindo as com problema</b>.</p></div><span><svg class="ic"><use href="#i-arrow"/></svg></span>
+    <div><span class="rt">3 · conferir</span><p>O resultado está certo em todas? Linhas normais continuam iguais?</p></div><span><svg class="ic"><use href="#i-arrow"/></svg></span>
+    <div><span class="rt">4 · aplicar</span><p>Arraste para a base toda e <b>cole como valores</b>.</p></div>
+  </div>
+  <div class="callout"><span class="bola"><svg class="ic"><use href="#i-pencil"/></svg></span><span>Errou? Ótimo: <b>registre</b> o que deu errado e como corrigiu. No projeto, isso é o critério 3.</span></div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">09</span><div><span class="rot">armadilha</span><h2>Quando a IA responde em “inglês”</h2></div></div><div class="corpo">
+  <div class="vs">
+    <div class="ruim"><h3><svg class="ic"><use href="#i-x"/></svg> Prompt sem contexto</h3><pre><code>=VALUE(SUBSTITUTE(M2, "R$", ""))</code></pre><p class="pq">Na planilha em português: <b>#NOME?</b> ou #ERRO! de análise</p></div>
+    <div class="bom"><h3><svg class="ic"><use href="#i-check"/></svg> Com “Google Planilhas em português”</h3><pre><code>=VALOR(SUBSTITUIR(M2;"R$";""))</code></pre><p class="pq">Nomes em português e <code>;</code> entre os argumentos</p></div>
+  </div>
+  <div class="notas">Demonstração ao vivo (atividade L11): pedir a mesma fórmula sem e com o contexto. A resposta da IA pode variar de uma vez para outra.</div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">10</span><div><span class="rot">passo 4</span><h2>Valores ausentes: decida e registre</h2></div></div><div class="corpo">
+  <table>
+    <tr><th>Coluna</th><th>Dá para recuperar?</th><th>Decisão</th></tr>
+    <tr><td>Quantidade</td><td class="ok">Sim, pelo total</td><td><code>=ARRED(M2/(K2*(1-L2/100));0)</code></td></tr>
+    <tr><td>Vendedor</td><td>Não</td><td>“Não informado”</td></tr>
+    <tr><td>Pagamento</td><td>Não</td><td>“Não informado”</td></tr>
+  </table>
+  <div class="g2">
+    <div class="card vm"><span class="bola"><svg class="ic"><use href="#i-x"/></svg></span><h3>Não invente</h3><p>Chutar um vendedor da mesma loja é pior do que admitir que não sabe.</p></div>
+    <div class="card az"><span class="bola"><svg class="ic"><use href="#i-pencil"/></svg></span><h3>Aba Decisões</h3><p>O que fez, em quantas linhas e por quê. Quem ler a análise depois vai agradecer.</p></div>
+  </div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">11</span><div><span class="rot">passo 5</span><h2>Erros de registro: regras do negócio</h2></div></div><div class="corpo">
+  <table>
+    <tr><th>Regra</th><th>Achou</th><th>Correção</th></tr>
+    <tr><td>Quantidade &gt; 0</td><td>−2 com total positivo</td><td><code>=ABS(J2)</code></td></tr>
+    <tr><td>Preço = preço de tabela</td><td>14.990,00 (luminária)</td><td>dividir por 100</td></tr>
+    <tr><td>Data dentro de 2025</td><td>23/09/2052</td><td><code>=DATA(2025;MÊS(N2);DIA(N2))</code></td></tr>
+    <tr><td>Total = Qtd × Preço × (1 − Desc.)</td><td>193,90 em vez de 139,90</td><td>recalcular</td></tr>
+  </table>
+  <pre data-arq="coluna de conferência"><code>=SE(ABS(M2-ARRED(J2*K2*(1-L2/100);2))&gt;0,01;"CONFERIR";"ok")</code></pre>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">12</span><div><span class="rot">fechando a limpeza</span><h2>Colar como valores</h2></div></div><div class="corpo">
+  <div class="g64">
+    <div class="passos">
+      <div class="passo az"><span class="bola"><svg class="ic"><use href="#i-copy"/></svg></span><span class="tx"><span>Selecione a coluna com as fórmulas e copie (<kbd>Ctrl</kbd>+<kbd>C</kbd>)</span></span><span class="num">1</span></div>
+      <div class="passo lj"><span class="bola"><svg class="ic"><use href="#i-sheet"/></svg></span><span class="tx"><span>Cole por cima com <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> (somente valores)</span></span><span class="num">2</span></div>
+      <div class="passo vd"><span class="bola"><svg class="ic"><use href="#i-x"/></svg></span><span class="tx"><span>Agora pode apagar a coluna antiga e as auxiliares</span></span><span class="num">3</span></div>
+    </div>
+    <div class="card lj"><span class="bola"><svg class="ic"><use href="#i-bulb"/></svg></span><h3>Por quê?</h3><p>Fórmula depende das outras colunas. Apagou a original, a fórmula quebra (<code>#REF!</code>).</p></div>
+  </div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide quiz"><div class="s-cab"><div><span class="rot">quiz</span><h2>Quantidade vazia, total R$ 239,80, preço R$ 119,90, sem desconto. Qual a quantidade?</h2></div></div><div class="corpo">
+  <div class="ops">
+    <button class="op" type="button">1</button>
+    <button class="op" type="button" data-certa>2</button>
+    <button class="op" type="button">3</button>
+    <button class="op" type="button">Não dá para saber</button>
+  </div>
+  <div class="callout explica" hidden><span class="bola"><svg class="ic"><use href="#i-check"/></svg></span><span>239,80 ÷ (119,90 × 1) = <b>2</b>. Quando dá para recalcular, não precisa chutar nem apagar.</span></div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><div><span class="rot">mão na massa</span><h2>Limpeza da base de exercício</h2></div></div><div class="corpo">
+  <div class="g64">
+    <div class="passos">
+      <div class="passo az"><span class="bola"><svg class="ic"><use href="#i-copy"/></svg></span><span class="tx"><span><b>L01</b> Remover cópias · <b>L02</b> Loja · <b>L03</b> Categoria e Pagamento</span></span></div>
+      <div class="passo lj"><span class="bola"><svg class="ic"><use href="#i-calendar"/></svg></span><span class="tx"><span><b>L04</b> Datas · <b>L05</b> Valores</span></span></div>
+      <div class="passo vd"><span class="bola"><svg class="ic"><use href="#i-question"/></svg></span><span class="tx"><span><b>L06</b> Ausentes e aba Decisões</span></span></div>
+      <div class="passo rx"><span class="bola"><svg class="ic"><use href="#i-alert"/></svg></span><span class="tx"><span><b>L07</b> Erros de registro e coluna de conferência</span></span></div>
+    </div>
+    <div class="card navy"><span class="tag">60 min + intervalo</span><h3>Fórmulas no site</h3><p>Página do Encontro 2 → “Fórmulas e prompts”. Use o Claude para entender cada uma.</p></div>
+  </div>
+  <div class="notas">0:35–1:35 · Intervalo de 15 min no meio do bloco. Checagens: L01 = 240 linhas; L02 = 6 lojas; L06 = 0 vazios; L07 = nenhum CONFERIR.</div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide secao">
+  <div class="num">02</div><h1>Da base<br>à resposta</h1><p>tabela dinâmica</p><div class="mao">agora é servir o prato!</div>
+<img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">13</span><div><span class="rot">conceito</span><h2>Tabela dinâmica em quatro caixas</h2></div></div><div class="corpo">
+  <div class="g4">
+    <div class="card az"><span class="tag">Linhas</span><h3>Agrupar por…</h3><p>Loja, Categoria, Mês</p></div>
+    <div class="card lj"><span class="tag">Colunas</span><h3>…e cruzar com</h3><p>Status, Canal (opcional)</p></div>
+    <div class="card vd"><span class="tag">Valores</span><h3>Calcular</h3><p>SOMA, MÉDIA, CONT de Valor_Total</p></div>
+    <div class="card navy"><span class="tag">Filtros</span><h3>Só considerar</h3><p>Status = Concluído</p></div>
+  </div>
+  <div class="callout"><span class="bola"><svg class="ic"><use href="#i-bulb"/></svg></span><span>Ela <b>resume</b> 240 linhas em poucas, sem nenhuma fórmula. E não altera a base.</span></div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">14</span><div><span class="rot">passo a passo</span><h2>Criando a primeira tabela dinâmica</h2></div></div><div class="corpo">
+  <div class="passos">
+    <div class="passo az"><span class="bola"><svg class="ic"><use href="#i-grid"/></svg></span><span class="tx"><span>Clique em qualquer célula da base limpa</span></span><span class="num">1</span></div>
+    <div class="passo lj"><span class="bola"><svg class="ic"><use href="#i-pivot"/></svg></span><span class="tx"><span><b>Inserir → Tabela dinâmica</b> → Nova página → Criar</span></span><span class="num">2</span></div>
+    <div class="passo vd"><span class="bola"><svg class="ic"><use href="#i-list"/></svg></span><span class="tx"><span>Linhas: <b>Loja</b> · Valores: <b>Valor_Total</b> (SOMA)</span></span><span class="num">3</span></div>
+    <div class="passo rx"><span class="bola"><svg class="ic"><use href="#i-filter"/></svg></span><span class="tx"><span>Filtros: <b>Status</b> → só Concluído</span></span><span class="num">4</span></div>
+    <div class="passo vm"><span class="bola"><svg class="ic"><use href="#i-sort"/></svg></span><span class="tx"><span>Em Linhas → Classificar por SOMA de Valor_Total, decrescente</span></span><span class="num">5</span></div>
+  </div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">15</span><div><span class="rot">resultado</span><h2>Faturamento por loja em 2025</h2></div></div><div class="corpo">
+  <div class="barras">
+    <div class="dest"><span>Boa Viagem</span><i style="width:100%"></i><span>R$ 20.000,38</span></div>
+    <div><span>Olinda</span><i style="width:45.7%"></i><span>R$ 9.134,40</span></div>
+    <div><span>Caruaru</span><i style="width:43%"></i><span>R$ 8.591,10</span></div>
+    <div><span>Casa Forte</span><i style="width:42.1%"></i><span>R$ 8.413,30</span></div>
+    <div><span>Online</span><i style="width:34.1%"></i><span>R$ 6.820,23</span></div>
+    <div><span>Jaboatão</span><i style="width:29.2%"></i><span>R$ 5.840,84</span></div>
+  </div>
+  <div class="callout"><span class="bola"><svg class="ic"><use href="#i-check"/></svg></span><span>Total geral <b>R$ 58.800,25</b>? Sua limpeza está certa. Deu diferente? Algum passo ficou para trás: é a <b>prova dos nove</b>.</span></div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">16</span><div><span class="rot">proporção</span><h2>Quanto cada categoria representa</h2></div></div><div class="corpo">
+  <div class="g64">
+    <table class="tab-dados">
+      <tr><th>Categoria</th><th>Faturamento</th><th>% do total</th></tr>
+      <tr><td>Eletroportáteis</td><td>R$ 26.755,23</td><td><b>45,5%</b></td></tr>
+      <tr><td>Cozinha</td><td>R$ 13.729,94</td><td>23,4%</td></tr>
+      <tr><td>Cama, mesa e banho</td><td>R$ 9.257,46</td><td>15,7%</td></tr>
+      <tr><td>Organização</td><td>R$ 5.651,19</td><td>9,6%</td></tr>
+      <tr><td>Decoração</td><td>R$ 3.406,43</td><td>5,8%</td></tr>
+    </table>
+    <div class="card az"><span class="bola"><svg class="ic"><use href="#i-pie"/></svg></span><h3>Como fazer</h3><p>Adicione Valor_Total de novo em Valores e escolha <b>Mostrar como → % do total geral</b>.</p></div>
+  </div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">17</span><div><span class="rot">variação no tempo</span><h2>Mês a mês: faturamento e ticket médio</h2></div></div><div class="corpo">
+  <div class="g64">
+    <div style="display:grid;gap:14px">
+      <pre data-arq="coluna auxiliar Mês"><code>=MÊS(B2)</code></pre>
+      <table class="tab-dados">
+        <tr><th>Mês</th><th>Faturamento</th><th>Itens</th><th>Ticket médio</th></tr>
+        <tr><td>fev</td><td>R$ 2.311,10</td><td>12</td><td>R$ 192,59</td></tr>
+        <tr><td>mar</td><td><b>R$ 7.388,17</b></td><td>19</td><td>R$ 388,85</td></tr>
+        <tr><td>dez</td><td>R$ 3.764,87</td><td><b>31</b></td><td>R$ 121,45</td></tr>
+      </table>
+    </div>
+    <div class="card lj"><span class="bola"><svg class="ic"><use href="#i-bulb"/></svg></span><h3>Leia com cuidado</h3><p>Dezembro vendeu mais itens que março, mas faturou bem menos: o <b>ticket médio</b> foi baixo.</p></div>
+  </div>
+  <div class="notas">Ticket médio = MÉDIA de Valor_Total (por item). Itens = CONT de ID_Pedido. Mostrar os 12 meses na tabela da turma; o slide traz só três para a discussão.</div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><div><span class="rot">mão na massa</span><h2>Perguntas para a tabela dinâmica</h2></div></div><div class="corpo">
+  <div class="g64">
+    <div class="passos">
+      <div class="passo az"><span class="bola"><svg class="ic"><use href="#i-pivot"/></svg></span><span class="tx"><span><b>L08</b> Faturamento por loja: confira os R$ 58.800,25</span></span></div>
+      <div class="passo lj"><span class="bola"><svg class="ic"><use href="#i-pie"/></svg></span><span class="tx"><span><b>L09</b> Participação de cada categoria</span></span></div>
+      <div class="passo vd"><span class="bola"><svg class="ic"><use href="#i-calendar"/></svg></span><span class="tx"><span><b>L10 ★</b> Faturamento e ticket médio por mês</span></span></div>
+      <div class="passo rx"><span class="bola"><svg class="ic"><use href="#i-spark"/></svg></span><span class="tx"><span><b>L11 ★</b> Ache o erro da IA</span></span></div>
+    </div>
+    <div class="card navy"><span class="tag">40 min</span><h3>Uma pergunta, uma tabela</h3><p>Escreva a pergunta acima de cada tabela dinâmica.</p></div>
+  </div>
+  <div class="notas">2:05–2:45 · Quem não chegou a 240 linhas limpas pode usar a base-exercicio-limpa.xlsx para não ficar para trás na tabela dinâmica.</div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><div><span class="rot">revisão</span><h2>Vire as cartas</h2></div></div><div class="corpo">
+  <div class="cartas">
+    <div class="virar"><div><div class="frente">Remover cópias</div><div class="verso">Dados → Limpeza de dados</div></div></div>
+    <div class="virar"><div><div class="frente">ARRUMAR</div><div class="verso">tira espaços sobrando</div></div></div>
+    <div class="virar"><div><div class="frente">de-para</div><div class="verso">PROCV troca o valor errado pelo certo</div></div></div>
+    <div class="virar"><div><div class="frente">“R$ 59,80”</div><div class="verso">texto: SUBSTITUIR + VALOR</div></div></div>
+    <div class="virar"><div><div class="frente">ausente</div><div class="verso">recalcular ou “Não informado”, e registrar</div></div></div>
+    <div class="virar"><div><div class="frente">Ctrl+Shift+V</div><div class="verso">colar somente valores</div></div></div>
+    <div class="virar"><div><div class="frente">tabela dinâmica</div><div class="verso">Linhas, Colunas, Valores, Filtros</div></div></div>
+    <div class="virar"><div><div class="frente">Concluído</div><div class="verso">só ele entra no faturamento</div></div></div>
+  </div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><div><span class="rot">para casa</span><h2>Missão até o Encontro 3</h2></div></div><div class="corpo">
+  <div class="g64">
+    <div class="passos">
+      <div class="passo az"><span class="bola"><svg class="ic"><use href="#i-check"/></svg></span><span class="tx"><span>Termine <b>L01 a L09</b> e marque no site</span></span></div>
+      <div class="passo lj"><span class="bola"><svg class="ic"><use href="#i-question"/></svg></span><span class="tx"><span>Faça o <b>quiz do Encontro 2</b></span></span></div>
+      <div class="passo vd"><span class="bola"><svg class="ic"><use href="#i-pivot"/></svg></span><span class="tx"><span>Guarde as tabelas dinâmicas: viram gráficos no próximo encontro</span></span></div>
+    </div>
+    <div class="card navy"><span class="tag">a seguir</span><h3>Encontro 3 · Visualização</h3><p>O gráfico certo para cada pergunta e o sorteio do projeto.</p></div>
+  </div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+</div></main>
+<a class="s-fechar" href="index.html" data-s-fechar aria-label="Fechar os slides e voltar para o encontro" title="Fechar (Esc)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+<button class="s-nav ant" type="button" data-s-voltar aria-label="Slide anterior">‹</button>
+<button class="s-nav prox" type="button" data-s-avancar aria-label="Próximo slide">›</button>
+<div class="s-ui">
+  <a href="index.html">← <span class="rotulo-bt">voltar para o encontro</span></a>
+  <span class="esp"></span>
+  <span class="atalhos">← → · Esc fechar · F tela cheia · T cronômetro · N notas · Ctrl+P PDF</span>
+  <div class="tema" role="group" aria-label="Tema de cores">
+      <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+      <button type="button" data-tema="escuro" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+      <button type="button" data-tema="sistema" aria-pressed="false" title="Igual ao sistema" aria-label="Tema igual ao do sistema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    </div>
+  <button class="bt" type="button" data-s-voltar aria-label="Slide anterior">‹ <span class="rotulo-bt">Anterior</span></button>
+  <span class="s-contador"></span>
+  <button class="bt" type="button" data-s-avancar aria-label="Próximo slide"><span class="rotulo-bt">Próximo</span> ›</button>
+</div>
+<script src="../../assets/js/realce.js"></script>
+<script src="../../assets/js/slides.js"></script>
+</body>
+</html>

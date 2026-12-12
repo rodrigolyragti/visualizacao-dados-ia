@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encontro 01 · Dados, qualidade e IA com responsabilidade · Dados com IA</title>
+<meta name="description" content="Antes de limpar, é preciso enxergar o problema: o que é um dado bem organizado, quais erros aparecem numa base real e como usar o Claude sem expor dados pessoais e sem aceitar resposta errada.">
+<meta name="author" content="Prof. Rodrigo Lyra">
+<meta name="theme-color" content="#032a77">
+<link rel="canonical" href="https://rodrigolyragti.github.io/dados-ia/encontros/encontro-01/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Encontro 01 · Dados, qualidade e IA com responsabilidade · Dados com IA">
+<meta property="og:description" content="Antes de limpar, é preciso enxergar o problema: o que é um dado bem organizado, quais erros aparecem numa base real e como usar o Claude sem expor dados pessoais e sem aceitar resposta errada.">
+<meta property="og:image" content="https://rodrigolyragti.github.io/dados-ia/assets/img/og.png">
+<meta property="og:image:alt" content="Tratamento e Visualização de Dados com IA · Prof. Rodrigo Lyra · Treina Recife">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/fontes.css">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/tema.js"></script>
+</head>
+<body data-aula="encontro-01">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <div class="container">
+    <a class="marca" href="../../index.html"><img src="../../assets/img/treina-recife.png" alt="Treina Recife">
+      <span>Dados com IA<small>Prof. Rodrigo Lyra · Treina Recife</small></span></a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu ☰</button>
+    <nav class="menu" id="menu" aria-label="Principal"><a href="../../index.html">Início</a><a href="../../antes-do-curso.html">Antes do curso</a><a href="../../encontros/index.html" aria-current="page">Encontros</a><a href="../../projeto.html">Projeto</a><a href="../../quiz.html">Quiz</a><a href="../../recursos.html">Recursos</a></nav>
+    <div class="tema" role="group" aria-label="Tema de cores">
+      <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+      <button type="button" data-tema="escuro" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+      <button type="button" data-tema="sistema" aria-pressed="false" title="Igual ao sistema" aria-label="Tema igual ao do sistema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<section class="cab-aula"><div class="container"><div>
+  <div class="migalhas"><a href="../index.html">Dados com IA</a> · encontro 01 de 4</div>
+  <h1>Dados, qualidade e IA com responsabilidade</h1>
+  <p>Antes de limpar, é preciso enxergar o problema: o que é um dado bem organizado, quais erros aparecem numa base real e como usar o Claude sem expor dados pessoais e sem aceitar resposta errada.</p>
+  <div class="meta"><span>3 horas</span><span>8 atividades + 1 opcionais</span><span>slides em HTML</span><span>entrega: diagnóstico da base de exercício</span></div>
+  <div class="acoes">
+    <a class="botao primario" href="slides.html">▶ Abrir os slides</a>
+    <a class="botao secundario" href="#atividades">Atividades</a>
+    <a class="botao secundario" href="#formulas">Fórmulas e prompts</a>
+    <a class="botao secundario" href="../../quiz.html#encontro-01">Quiz do encontro</a>
+    <a class="botao secundario" href="../../downloads/base-exercicio.xlsx" download>Baixar a base (.xlsx)</a>
+  </div></div>
+  <div class="ilustra"><img src="../../assets/img/encontros/encontro-01.svg" alt=""></div>
+</div></section>
+<div class="container layout-aula">
+<div class="conteudo">
+  <section id="vimos"><h2>O que vimos no encontro</h2>
+    <div class="frase"><span class="lamp">💡</span><div><strong>Em uma frase</strong><p>Dado sujo é como feijão antes de catar: dá para cozinhar, mas alguém vai morder uma pedra. Diagnosticar é catar o feijão antes de pôr na panela.</p></div></div>
+    <ul class="vimos"><li><b>Dado</b> é o registro bruto; <b>informação</b> é o dado organizado que responde a uma pergunta</li><li>Estrutura tabular: <b>uma linha por registro</b>, <b>uma coluna por variável</b> e um só tipo de dado por coluna</li><li>O <b>dicionário de dados</b> diz o que cada coluna significa (está na aba Leia-me das bases)</li><li>Regra de ouro: <b>nunca altere o original</b>. Duplique a aba e trabalhe na cópia</li><li>Os quatro tipos de problema: <b>duplicatas</b>, <b>formatação inconsistente</b>, <b>valores ausentes</b> e <b>erros de registro</b></li><li>Ferramentas de diagnóstico: filtro, ordenar, <code>ÚNICO</code>, <code>CONT.SE</code> e <code>CONTAR.VAZIO</code></li><li>Prompt bom tem quatro partes: <b>contexto</b>, <b>tarefa</b>, <b>formato</b> da resposta e <b>cuidados</b></li><li>LGPD: nome, e-mail e telefone são dados pessoais. Antes de usar IA, <b>remova ou troque por códigos</b> e envie só o necessário</li><li>A IA erra fórmulas e contas: <b>toda resposta é conferida</b> em uma amostra antes de ser usada</li></ul></section>
+  <section id="formulas"><h2>Fórmulas e prompts do encontro</h2>
+    <p>As fórmulas estão no padrão do <strong>Google Planilhas em português</strong>: nomes de funções em português e <code>;</code> separando os argumentos. Os prompts são modelos para colar no Claude: troque o que está entre colchetes e <strong>nunca</strong> cole dados pessoais.</p>
+    <h3><span class="etq-formula">fórmula</span> Quais valores diferentes existem na coluna Loja?</h3>
+<pre><code>=ÚNICO(C2:C247)</code></pre>
+<p class="obs">A rede tem 6 lojas. Se aparecerem mais de 6 valores, há formatação inconsistente.</p>
+<h3><span class="etq-formula">fórmula</span> Quantos valores diferentes, em número</h3>
+<pre><code>=CONT.VALORES(ÚNICO(C2:C247))</code></pre>
+<h3><span class="etq-formula">fórmula</span> Marcar IDs repetidos (coluna auxiliar)</h3>
+<pre><code>=CONT.SE($A$2:$A$247;A2)</code></pre>
+<p class="obs">Resultado 2 ou mais: o ID aparece mais de uma vez. Use o filtro nessa coluna para ver só os repetidos.</p>
+<h3><span class="etq-formula">fórmula</span> Quantas células vazias tem a coluna Vendedor</h3>
+<pre><code>=CONTAR.VAZIO(D2:D247)</code></pre>
+<h3><span class="etq-formula">fórmula</span> Código no lugar do nome do cliente (anonimizar)</h3>
+<pre><code>=&quot;C&quot;&amp;TEXTO(LIN()-1;&quot;000&quot;)</code></pre>
+<p class="obs">Gera C001, C002… Depois use Colar especial → Somente valores e apague as colunas Cliente, Email e Telefone da cópia.</p>
+<h3><span class="etq-prompt">prompt</span> Diagnóstico de uma amostra (já sem dados pessoais)</h3>
+<pre class="prompt"><code>Contexto: sou iniciante em análise de dados e uso o Google Planilhas em português do Brasil. Tenho uma base de vendas de uma rede de lojas. Cada linha é um item vendido.
+
+Tarefa: analise a amostra abaixo e liste os problemas de qualidade que você encontrar, separando em quatro tipos: duplicatas, formatação inconsistente, valores ausentes e erros de registro.
+
+Formato: uma tabela com as colunas Tipo | Coluna | ID_Pedido de exemplo | Por que é um problema.
+
+Cuidados: não invente linhas que não estão na amostra. Se não tiver certeza, diga que não tem certeza.
+
+[cole aqui 20 a 30 linhas, com cabeçalho, sem as colunas Cliente, Email e Telefone]</code></pre>
+<h3><span class="etq-prompt">prompt</span> Conferir uma resposta da IA</h3>
+<pre class="prompt"><code>Você disse que a linha com ID_Pedido [ID] tem [problema]. Mostre exatamente qual valor dessa linha indica o problema e explique como eu confiro isso na planilha, sem usar IA.</code></pre>
+</section>
+  <section id="atividades"><h2>Atividades do encontro</h2>
+    <p>Faça pelo menos as 8 obrigatórias. As marcadas com ★ são opcionais, para quem quer ir além. A marcação não vale nota: serve só para você acompanhar seu progresso.</p>
+    <div class="dica"><strong>Base deste encontro:</strong> vendas fictícias das Lojas Baobá em 2025, com 246 linhas e problemas inseridos de propósito: <a href="../../downloads/base-exercicio.xlsx" download>base-exercicio.xlsx</a>. No Google Drive: <em>Novo → Upload de arquivo</em>, depois clique com o botão direito no arquivo → <em>Abrir com → Planilhas Google</em>.</div>
+<ul class="ex-lista"><li class="ex" data-ex="D01">
+  <div><span class="cod">D01</span><strong>Conheça a base</strong><p>Abra a <code>base-exercicio.xlsx</code> no Google Planilhas e leia a aba <b>Leia-me</b>. Responda: o que cada linha representa? Quantas linhas de dados e quantas colunas a aba Original tem?</p><p class="confira">✔ <strong>Confira:</strong> cada linha é um item vendido; são 246 linhas de dados e 15 colunas.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="D02">
+  <div><span class="cod">D02</span><strong>Proteja o original</strong><p>Clique com o botão direito na aba Original → <b>Duplicar</b>. Renomeie a cópia para <b>Trabalho</b>. Daqui em diante, só a aba Trabalho é alterada.</p><p class="confira">✔ <strong>Confira:</strong> a aba Original continua igual ao arquivo baixado.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="D03">
+  <div><span class="cod">D03</span><strong>Quantas lojas a rede tem?</strong><p>A rede tem 6 lojas (5 físicas e a Online). Numa célula vazia, use <code>=ÚNICO(C2:C247)</code> e depois <code>=CONT.VALORES(ÚNICO(C2:C247))</code>. Anote quais valores são, na verdade, a mesma loja escrita de outro jeito.</p><p class="confira">✔ <strong>Confira:</strong> aparecem 13 valores diferentes para 6 lojas.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="D04">
+  <div><span class="cod">D04</span><strong>Caça às duplicatas</strong><p>Crie uma coluna auxiliar com <code>=CONT.SE($A$2:$A$247;A2)</code> e arraste até o fim. Filtre essa coluna pelos valores maiores que 1. Confira se as linhas repetidas são cópias exatas.</p><p class="confira">✔ <strong>Confira:</strong> 6 linhas aparecem duas vezes (12 linhas marcadas com 2).</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="D05">
+  <div><span class="cod">D05</span><strong>Onde faltam dados</strong><p>Use <code>CONTAR.VAZIO</code> nas colunas Vendedor, Quantidade e Pagamento. Para cada uma, decida: dá para descobrir o valor que falta usando as outras colunas?</p><p class="confira">✔ <strong>Confira:</strong> 3 vazios em Vendedor, 2 em Quantidade e 3 em Pagamento. Só a Quantidade dá para recalcular.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="D06">
+  <div><span class="cod">D06</span><strong>Valores impossíveis</strong><p>Ordene (numa cópia) ou filtre as colunas Quantidade, Preco_Unitario e Data. Procure quantidades negativas, preços muito acima da tabela e anos que não existem na base.</p><p class="confira">✔ <strong>Confira:</strong> 2 quantidades negativas, 2 preços 100 vezes maiores e 2 datas no ano 2052.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="D07">
+  <div><span class="cod">D07</span><strong>Anonimize uma amostra</strong><p>Copie as 30 primeiras linhas da aba Trabalho para uma aba nova chamada <b>Amostra IA</b>. Nessa aba, apague as colunas Cliente, Email e Telefone. Se precisar identificar clientes, use um código (<code>C001</code>, <code>C002</code>…).</p><p class="confira">✔ <strong>Confira:</strong> a aba Amostra IA não tem nenhum nome, e-mail ou telefone.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="D08">
+  <div><span class="cod">D08</span><strong>Primeiro prompt e primeira conferência</strong><p>Cole a Amostra IA no Claude com o prompt de diagnóstico do encontro. Escolha <b>uma</b> afirmação da resposta e confira na planilha se ela é verdadeira. Anote o prompt, a afirmação e o que você encontrou.</p><p class="confira">✔ <strong>Confira:</strong> você sabe dizer se o Claude acertou ou errou aquela afirmação, e como verificou.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="D09*" data-opcional>
+  <div><span class="cod">D09</span><strong>Tabela de diagnóstico completa</strong><span class="opc">★ opcional</span><p>Numa aba <b>Diagnóstico</b>, monte uma tabela com Tipo de problema | Coluna | Exemplo (ID_Pedido) | Quantidade. Inclua os quatro tipos. Não esqueça os textos fora do padrão em Categoria e Pagamento e as datas e valores gravados como texto.</p><p class="confira">✔ <strong>Confira:</strong> Categoria tem 9 grafias para 5 categorias; Pagamento tem 9 grafias (e vazios) para 5 formas; há 3 datas e 3 valores gravados como texto.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li></ul>
+  </section>
+  <section id="quiz"><h2>Quiz do encontro</h2>
+    <p>Teste o que ficou do encontro com 12 perguntas de múltipla escolha, verdadeiro ou falso e leitura de fórmula. Cada resposta vem com a explicação.</p>
+    <p><a class="botao primario" href="../../quiz.html#encontro-01">Fazer o quiz do encontro 01 →</a></p>
+  </section>
+  <section id="metodo"><h2>O método em cinco passos</h2>
+    <p>Vale para os exercícios, para o projeto e para o seu trabalho. Repita sempre na mesma ordem.</p>
+    <ol><li><strong>Pergunta.</strong> Que decisão os dados vão ajudar a tomar? Sem pergunta, a análise não tem fim.</li>
+    <li><strong>Proteja o original.</strong> Duplique a aba e trabalhe na cópia. A aba Original nunca é alterada.</li>
+    <li><strong>Diagnostique.</strong> Procure os quatro tipos de problema: duplicatas, formatação inconsistente, valores ausentes e erros de registro.</li>
+    <li><strong>Trate e confira.</strong> Corrija com fórmulas ou ferramentas, com ou sem ajuda do Claude, e teste cada fórmula em poucas linhas antes de aplicar na base inteira.</li>
+    <li><strong>Analise e comunique.</strong> Tabela dinâmica para os números, gráfico para mostrar e uma frase com a conclusão.</li></ol>
+  </section>
+  <section id="travou"><h2>Travou? Faça nesta ordem</h2>
+    <ol><li><strong>Leia a mensagem de erro.</strong> <code>#NOME?</code>: nome de função errado (em inglês, sem acento ou com <code>,</code> no lugar de <code>;</code>). <code>#VALOR!</code>: a fórmula recebeu texto onde esperava número. <code>#REF!</code>: a referência aponta para uma célula que não existe mais. <code>#N/D</code>: a busca não encontrou o valor.</li>
+    <li><strong>Peça ao Claude para explicar.</strong> Cole a fórmula e a mensagem de erro, diga que usa o Google Planilhas em português e peça a explicação, não só a correção. Sem dados pessoais.</li>
+    <li><strong>Compare com os slides e pergunte no grupo da turma.</strong> Mande o print da fórmula e do erro e conte o que você já tentou.</li></ol>
+  </section>
+  <section id="revisar"><h2>Slides para revisão</h2>
+    <p>Os slides são uma página web: use <kbd>→</kbd> e <kbd>←</kbd> para navegar, <kbd>F</kbd> para tela cheia. Para guardar em PDF, abra os slides e use <kbd>Ctrl</kbd> + <kbd>P</kbd> → “Salvar como PDF”.</p>
+    <p><a class="botao secundario" href="slides.html">Abrir os slides do encontro 01</a></p>
+  </section>
+  <div class="nav-aulas"><a class="botao secundario" href="../../antes-do-curso.html">← Antes do curso</a><a class="botao primario" href="../encontro-02/index.html">Encontro 02 →</a></div>
+</div>
+<aside>
+  <div class="painel"><h3>Seu progresso</h3>
+    <p class="sem-js aviso-js">Ative o JavaScript para marcar seu progresso.</p>
+    <div class="com-js" hidden><div class="grande" data-contador>0 / 8</div>
+    <div class="progresso"><i data-barra></i></div>
+    <div class="status" data-status>Ainda não começou</div></div>
+  </div>
+  <div class="painel"><h3>Nesta página</h3><ol>
+    <li><a href="#vimos">O que vimos</a></li><li><a href="#formulas">Fórmulas e prompts</a></li>
+    <li><a href="#atividades">Atividades</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#metodo">Método</a></li><li><a href="#travou">Travou?</a></li><li><a href="#revisar">Slides</a></li></ol></div>
+</aside>
+</div>
+</main>
+<footer class="rodape">
+  <div class="container">
+    <div class="esq"><img src="../../assets/img/treina-recife.png" alt="Treina Recife">
+      <div><strong>Tratamento e Visualização de Dados com IA</strong><br>Prof. Rodrigo Lyra · Treina Recife</div></div>
+    <div>Dúvidas? Pergunte no grupo da turma no WhatsApp.<br>
+      <a href="https://github.com/rodrigolyragti" rel="noopener">GitHub do professor</a> ·
+      <a href="https://www.instagram.com/treina_recife/" rel="noopener">@treina_recife</a> ·
+      <a href="https://treinarecife.com.br" rel="noopener">treinarecife.com.br</a></div>
+  </div>
+</footer>
+<script src="../../assets/js/realce.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

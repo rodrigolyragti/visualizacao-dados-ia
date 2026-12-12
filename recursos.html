@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursos e glossário · Dados com IA</title>
+<meta name="description" content="Bases para baixar, fórmulas essenciais do Google Planilhas, modelos de prompt para o Claude, guia de gráficos e glossário.">
+<meta name="author" content="Prof. Rodrigo Lyra">
+<meta name="theme-color" content="#032a77">
+<link rel="canonical" href="https://rodrigolyragti.github.io/dados-ia/recursos.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Recursos e glossário · Dados com IA">
+<meta property="og:description" content="Bases para baixar, fórmulas essenciais do Google Planilhas, modelos de prompt para o Claude, guia de gráficos e glossário.">
+<meta property="og:image" content="https://rodrigolyragti.github.io/dados-ia/assets/img/og.png">
+<meta property="og:image:alt" content="Tratamento e Visualização de Dados com IA · Prof. Rodrigo Lyra · Treina Recife">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/css/fontes.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/tema.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <div class="container">
+    <a class="marca" href="index.html"><img src="assets/img/treina-recife.png" alt="Treina Recife">
+      <span>Dados com IA<small>Prof. Rodrigo Lyra · Treina Recife</small></span></a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu ☰</button>
+    <nav class="menu" id="menu" aria-label="Principal"><a href="index.html">Início</a><a href="antes-do-curso.html">Antes do curso</a><a href="encontros/index.html">Encontros</a><a href="projeto.html">Projeto</a><a href="quiz.html">Quiz</a><a href="recursos.html" aria-current="page">Recursos</a></nav>
+    <div class="tema" role="group" aria-label="Tema de cores">
+      <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+      <button type="button" data-tema="escuro" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+      <button type="button" data-tema="sistema" aria-pressed="false" title="Igual ao sistema" aria-label="Tema igual ao do sistema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<defs>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3Z"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/></symbol>
+<symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v2a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7M12 12v5"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4ZM3 7v10l9 4 9-4V7M12 11v10"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3ZM12 10v4M12 17v.5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5ZM4 19a2 2 0 0 1 2-2h14"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 15l-3-3c1.5-4.5 5.5-9 12-9 0 6.5-4.5 10.5-9 12ZM14.5 9.5h.01"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h11L21 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9L12 3Z"/></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 13l9 5 9-5"/></symbol>
+<symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 4a2 2 0 1 1 4 0v2h4v4h-2a2 2 0 1 0 0 4h2v4h-4v-2a2 2 0 1 0-4 0v2H6v-4H4a2 2 0 1 1 0-4h2V6h4V4Z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9ZM16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 20h8"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></symbol>
+<symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 19M8.5 15.5 20 5"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></symbol>
+<symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16 9 9h6l3.5 7M9 9 12 16h3M14 6h2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13 7l4 4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><rect x="7" y="11" width="3" height="6" rx=".5"/><rect x="12" y="7" width="3" height="10" rx=".5"/><rect x="17" y="13" width="3" height="4" rx=".5"/></symbol>
+<symbol id="i-pie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9Z"/><path d="M15 2.5A9 9 0 0 1 21.5 9H15Z"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/><path d="M16 8h3v3"/></symbol>
+<symbol id="i-dist" viewBox="0 0 24 24"><path d="M3 20h18"/><rect x="4" y="14" width="3" height="6"/><rect x="8" y="9" width="3" height="11"/><rect x="12" y="6" width="3" height="14"/><rect x="16" y="12" width="3" height="8"/></symbol>
+<symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8Z"/></symbol>
+<symbol id="i-broom" viewBox="0 0 24 24"><path d="m14 4 6 6M17 7l-6.5 6.5"/><path d="M10.5 13.5 4 20h6l3-3"/><path d="M10.5 13.5 13 16"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M12 8.5 13.2 11l2.3 1-2.3 1L12 15.5 10.8 13 8.5 12l2.3-1Z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4v16M3 16l4 4 4-4M14 6h7M14 11h5M14 16h3"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 21l4-1 4 1"/><path d="m7 12 3-3 2 2 4-4"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-pivot" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/><path d="M13 13h4v4"/></symbol>
+<symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></symbol>
+<symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01"/></symbol>
+</defs>
+<symbol id="i-github" viewBox="0 0 24 24"><path style="fill:currentColor;stroke:none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24"><path style="fill:currentColor;stroke:none" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 24 24"><path style="fill:currentColor;stroke:none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path style="fill:currentColor;stroke:none" d="M4.5 2h15A2.5 2.5 0 0 1 22 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 19.5v-15A2.5 2.5 0 0 1 4.5 2Zm1.8 7.6v8.6h2.7V9.6H6.3Zm1.35-4.3a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1Zm3.5 4.3v8.6h2.7v-4.5c0-1.2.6-2 1.6-2s1.4.8 1.4 2v4.5h2.7v-5.1c0-2.5-1.3-3.7-3.2-3.7-1.2 0-2.1.6-2.5 1.3V9.6h-2.7Z"/></symbol>
+</svg>
+<section class="cab-aula"><div class="container">
+  <div class="migalhas"><a href="index.html">Início</a> · recursos</div>
+  <h1>Recursos do curso</h1>
+  <p>Bases para baixar, as fórmulas que mais usamos, modelos de prompt, o guia de gráficos e o glossário. Guarde esta página: ela serve de consulta depois do curso.</p>
+  <div class="acoes">
+    <a class="botao secundario" href="#bases">Bases</a>
+    <a class="botao secundario" href="#formulas">Fórmulas</a>
+    <a class="botao secundario" href="#prompts">Prompts</a>
+    <a class="botao secundario" href="#graficos">Gráficos</a>
+    <a class="botao secundario" href="#glossario">Glossário</a>
+  </div>
+</div></section>
+
+<div class="container" style="padding:36px 22px 60px;max-width:960px">
+  <section id="bases">
+    <h2>Bases para baixar</h2>
+    <p>Todas são da <strong>Lojas Baobá</strong>, uma rede de utilidades para o lar <strong>inventada para o curso</strong>: 5 lojas em Pernambuco e uma loja online. Nomes, e-mails e telefones são fictícios (o DDD 00 não existe). Cada arquivo tem uma aba Leia-me com o dicionário de dados.</p>
+    <div class="grade g2">
+      <div class="cartao"><h3>Nivelamento</h3><p>Tabela de estoque com 16 produtos e 6 tarefas de planilha básica.</p><p><a class="botao secundario pequeno" href="downloads/nivelamento.xlsx" download>nivelamento.xlsx</a></p></div>
+      <div class="cartao"><h3>Base de exercício (2025)</h3><p>246 linhas com problemas inseridos de propósito. Encontros 1 e 2.</p><p><a class="botao secundario pequeno" href="downloads/base-exercicio.xlsx" download>base-exercicio.xlsx</a></p></div>
+      <div class="cartao"><h3>Base de exercício já limpa</h3><p>240 linhas, para o Encontro 3 ou para conferir a sua limpeza.</p><p><a class="botao secundario pequeno" href="downloads/base-exercicio-limpa.xlsx" download>base-exercicio-limpa.xlsx</a></p></div>
+      <div class="cartao"><h3>Planilha do projeto (2026)</h3><p>Base de 2026 na aba Original e as abas de trabalho do projeto integrador.</p><p><a class="botao primario pequeno" href="downloads/modelo-projeto.xlsx" download>modelo-projeto.xlsx</a></p></div>
+    </div>
+  </section>
+
+  <section id="formulas">
+    <h2>Fórmulas essenciais</h2>
+    <p>Nomes do <strong>Google Planilhas em português</strong>, com o equivalente em inglês (útil quando a IA responde em inglês). Na planilha em português, os argumentos são separados por <code>;</code>. A lista completa está na <a href="https://support.google.com/docs/table/25273?hl=pt-BR" rel="noopener">lista de funções do Google Planilhas</a>.</p>
+    <div class="tabela-rolagem"><table class="tabela compacta">
+      <thead><tr><th>Função</th><th>Em inglês</th><th>Para que serve</th><th>Exemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>SOMA</code></td><td>SUM</td><td>Somar um intervalo</td><td><code>=SOMA(M2:M241)</code></td></tr>
+        <tr><td><code>MÉDIA</code></td><td>AVERAGE</td><td>Média de um intervalo</td><td><code>=MÉDIA(M2:M241)</code></td></tr>
+        <tr><td><code>CONT.VALORES</code></td><td>COUNTA</td><td>Contar células preenchidas</td><td><code>=CONT.VALORES(A2:A241)</code></td></tr>
+        <tr><td><code>CONTAR.VAZIO</code></td><td>COUNTBLANK</td><td>Contar células vazias</td><td><code>=CONTAR.VAZIO(D2:D241)</code></td></tr>
+        <tr><td><code>CONT.SE</code></td><td>COUNTIF</td><td>Contar o que atende a uma condição</td><td><code>=CONT.SE(C2:C241;"Olinda")</code></td></tr>
+        <tr><td><code>SOMASE</code></td><td>SUMIF</td><td>Somar o que atende a uma condição</td><td><code>=SOMASE(C2:C241;"Olinda";M2:M241)</code></td></tr>
+        <tr><td><code>ÚNICO</code></td><td>UNIQUE</td><td>Listar valores sem repetição</td><td><code>=ÚNICO(C2:C241)</code></td></tr>
+        <tr><td><code>ARRUMAR</code></td><td>TRIM</td><td>Tirar espaços sobrando</td><td><code>=ARRUMAR(C2)</code></td></tr>
+        <tr><td><code>PRI.MAIÚSCULA</code></td><td>PROPER</td><td>Primeira letra de cada palavra maiúscula</td><td><code>=PRI.MAIÚSCULA(C2)</code></td></tr>
+        <tr><td><code>SUBSTITUIR</code></td><td>SUBSTITUTE</td><td>Trocar um trecho de texto</td><td><code>=SUBSTITUIR(M2;"R$";"")</code></td></tr>
+        <tr><td><code>ESQUERDA</code> · <code>DIREITA</code> · <code>EXT.TEXTO</code></td><td>LEFT · RIGHT · MID</td><td>Recortar parte de um texto</td><td><code>=EXT.TEXTO(B2;4;2)</code></td></tr>
+        <tr><td><code>VALOR</code></td><td>VALUE</td><td>Transformar texto em número</td><td><code>=VALOR("59,80")</code></td></tr>
+        <tr><td><code>DATA</code></td><td>DATE</td><td>Montar uma data com ano, mês e dia</td><td><code>=DATA(2025;3;15)</code></td></tr>
+        <tr><td><code>ANO</code> · <code>MÊS</code> · <code>DIA</code></td><td>YEAR · MONTH · DAY</td><td>Extrair partes de uma data</td><td><code>=MÊS(B2)</code></td></tr>
+        <tr><td><code>SE</code></td><td>IF</td><td>Escolher um resultado por condição</td><td><code>=SE(J2&lt;0;ABS(J2);J2)</code></td></tr>
+        <tr><td><code>SEERRO</code></td><td>IFERROR</td><td>Valor alternativo se der erro</td><td><code>=SEERRO(PROCV(…);C2)</code></td></tr>
+        <tr><td><code>ÉCÉL.VAZIA</code> · <code>ÉNÚM</code></td><td>ISBLANK · ISNUMBER</td><td>Testar se está vazia ou se é número</td><td><code>=ÉNÚM(M2)</code></td></tr>
+        <tr><td><code>ABS</code> · <code>ARRED</code></td><td>ABS · ROUND</td><td>Valor sem sinal · arredondar</td><td><code>=ARRED(M2;2)</code></td></tr>
+        <tr><td><code>PROCV</code></td><td>VLOOKUP</td><td>Buscar um valor numa tabela</td><td><code>=PROCV(C2;DePara!A:B;2;FALSO)</code></td></tr>
+      </tbody></table></div>
+    <p class="obs">Os exemplos usam a base de exercício já limpa (linhas 2 a 241).</p>
+  </section>
+
+  <section id="prompts">
+    <h2>Modelos de prompt</h2>
+    <p>Todo prompt do curso segue quatro partes: <strong>contexto</strong> (quem você é, que ferramenta usa, o que tem), <strong>tarefa</strong> (o que quer), <strong>formato</strong> (como quer a resposta) e <strong>cuidados</strong> (o que evitar). Os modelos completos estão nas páginas dos encontros.</p>
+    <div class="grade g2">
+      <div class="cartao"><h3><svg class="ic"><use href="#i-search"/></svg> Diagnóstico</h3><p>Encontro 1: listar problemas de qualidade numa amostra anonimizada.</p><p><a href="encontros/encontro-01/index.html#formulas">Ver o modelo →</a></p></div>
+      <div class="cartao"><h3><svg class="ic"><use href="#i-spark"/></svg> Pedir uma fórmula</h3><p>Encontro 2: fórmula em português, explicada parte por parte, com teste em amostra.</p><p><a href="encontros/encontro-02/index.html#formulas">Ver o modelo →</a></p></div>
+      <div class="cartao"><h3><svg class="ic"><use href="#i-broom"/></svg> Normalizar a base</h3><p>Encontro 2: o Claude monta a tabela de-para a partir da lista do ÚNICO, e um plano de normalização coluna por coluna.</p><p><a href="encontros/encontro-02/index.html#formulas">Ver o modelo →</a></p></div>
+      <div class="cartao"><h3><svg class="ic"><use href="#i-trend"/></svg> Do resumo ao gráfico</h3><p>Encontro 3: passo a passo do gráfico no Google Planilhas, rascunho na conversa e revisão pela lista de clareza.</p><p><a href="encontros/encontro-03/index.html#formulas">Ver o modelo →</a></p></div>
+      <div class="cartao"><h3><svg class="ic"><use href="#i-chart"/></svg> Escolher gráfico e título</h3><p>Encontro 3: tipo de gráfico pelo propósito e título que diz a conclusão.</p><p><a href="encontros/encontro-03/index.html#formulas">Ver o modelo →</a></p></div>
+      <div class="cartao"><h3><svg class="ic"><use href="#i-check"/></svg> Revisar conclusões</h3><p>Encontro 4: conferir se cada conclusão é sustentada pelos números.</p><p><a href="encontros/encontro-04/index.html#formulas">Ver o modelo →</a></p></div>
+    </div>
+    <div class="dica"><strong>Três regras que valem para qualquer IA:</strong> (1) nada de dados pessoais; (2) diga que usa o Google Planilhas em português; (3) teste toda fórmula e confira todo número antes de usar.</div>
+  </section>
+
+  <section id="graficos">
+    <h2>Guia rápido de gráficos</h2>
+    <p>Primeiro descubra o <strong>propósito</strong> da pergunta; o tipo de gráfico vem depois.</p>
+    <p><a class="botao primario pequeno" href="graficos.html">Abrir a galeria completa: 10 padrões com exemplos →</a></p>
+    <div class="grafico-guia">
+      <div class="cartao"><svg viewBox="0 0 120 70" aria-hidden="true"><rect x="10" y="20" width="18" height="44" rx="2" fill="#fa6c16"/><rect x="36" y="30" width="18" height="34" rx="2" fill="#032a77"/><rect x="62" y="40" width="18" height="24" rx="2" fill="#032a77"/><rect x="88" y="48" width="18" height="16" rx="2" fill="#032a77"/></svg><h3>Comparação</h3><p>“Quem vende mais?” → <b>colunas ou barras</b>, ordenadas.</p></div>
+      <div class="cartao"><svg viewBox="0 0 120 70" aria-hidden="true"><circle cx="60" cy="35" r="30" fill="#032a77"/><path d="M60 35V5a30 30 0 0 1 28 40Z" fill="#fa6c16"/><circle cx="60" cy="35" r="13" fill="var(--superficie)"/></svg><h3>Composição</h3><p>“Quanto cada parte representa?” → <b>pizza ou rosca</b> (até 5 fatias) ou barras 100%.</p></div>
+      <div class="cartao"><svg viewBox="0 0 120 70" aria-hidden="true"><rect x="10" y="44" width="16" height="20" fill="#032a77"/><rect x="28" y="22" width="16" height="42" fill="#032a77"/><rect x="46" y="10" width="16" height="54" fill="#fa6c16"/><rect x="64" y="30" width="16" height="34" fill="#032a77"/><rect x="82" y="50" width="16" height="14" fill="#032a77"/></svg><h3>Distribuição</h3><p>“Como os valores se espalham?” → <b>histograma</b>.</p></div>
+      <div class="cartao"><svg viewBox="0 0 120 70" aria-hidden="true"><polyline points="8,52 26,46 44,50 62,30 80,34 98,14 112,18" fill="none" stroke="#fa6c16" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M8 64h104" stroke="#032a77" stroke-width="2"/></svg><h3>Tendência</h3><p>“Como mudou ao longo do tempo?” → <b>linha</b>, com o tempo em ordem.</p></div>
+    </div>
+    <ul class="checklist">
+      <li>Título que diz a conclusão, não só o assunto</li>
+      <li>Eixos rotulados, com a unidade (R$, itens, %)</li>
+      <li>Colunas e barras começam no zero</li>
+      <li>Barras ordenadas do maior para o menor (exceto quando a ordem é natural, como meses)</li>
+      <li>Uma cor neutra e uma cor de destaque; nada de 3D</li>
+    </ul>
+  </section>
+
+  <section id="glossario">
+    <h2>Glossário</h2>
+    <dl class="glossario">
+      <dt>Amostra</dt><dd>Um pedaço pequeno da base, usado para testar uma fórmula ou para mostrar à IA sem enviar tudo.</dd>
+      <dt>Anonimizar</dt><dd>Tirar ou trocar por códigos os dados que identificam pessoas (nome, e-mail, telefone, CPF) antes de compartilhar.</dd>
+      <dt>Base (de dados)</dt><dd>A tabela com os registros que vamos analisar. No curso, as vendas das Lojas Baobá.</dd>
+      <dt>Dado e informação</dt><dd>Dado é o registro bruto (449,90). Informação é o dado organizado que responde a uma pergunta (“a Air fryer é o produto que mais fatura”).</dd>
+      <dt>Dado pessoal</dt><dd>Pela LGPD, qualquer informação que identifica ou pode identificar uma pessoa.</dd>
+      <dt>De-para</dt><dd>Tabela de duas colunas: o valor errado e o valor certo. Usada com PROCV para padronizar textos.</dd>
+      <dt>Dicionário de dados</dt><dd>Descrição de cada coluna da base: o que significa, em que unidade, com um exemplo.</dd>
+      <dt>Duplicata</dt><dd>Registro repetido. Infla totais e contagens.</dd>
+      <dt>Erro de registro</dt><dd>Valor no formato certo, mas impossível ou incoerente: quantidade negativa, preço 100 vezes maior, ano que não existe.</dd>
+      <dt>Faturamento</dt><dd>Soma do valor das vendas concluídas. Não é lucro: não desconta custos.</dd>
+      <dt>Formatação inconsistente</dt><dd>O mesmo valor escrito de jeitos diferentes (“Olinda”, “olinda”, “OLINDA ”), ou números e datas gravados como texto.</dd>
+      <dt>LGPD</dt><dd>Lei Geral de Proteção de Dados Pessoais (<a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" rel="noopener">Lei nº 13.709/2018</a>), que regula o uso de dados pessoais no Brasil.</dd>
+      <dt>Prompt</dt><dd>A instrução que você escreve para a IA. No curso: contexto, tarefa, formato e cuidados.</dd>
+      <dt>Sazonalidade</dt><dd>Variação que se repete em certas épocas do ano, como o aumento de vendas em novembro e dezembro.</dd>
+      <dt>Tabela dinâmica</dt><dd>Ferramenta que resume a base em totais, médias e contagens, agrupados como você escolher, sem fórmulas.</dd>
+      <dt>Ticket médio</dt><dd>Valor médio de cada venda. No curso, por item: faturamento ÷ número de itens concluídos.</dd>
+      <dt>Valor ausente</dt><dd>Célula vazia onde deveria haver um valor. Pede uma decisão: recalcular, marcar “Não informado” ou, em último caso, excluir.</dd>
+    </dl>
+  </section>
+</div>
+</main>
+<footer class="rodape">
+  <div class="container">
+    <div class="esq"><img src="assets/img/treina-recife.png" alt="Treina Recife">
+      <div><strong>Tratamento e Visualização de Dados com IA</strong><br>Prof. Rodrigo Lyra · Treina Recife</div></div>
+    <div>Dúvidas? Pergunte no grupo da turma no WhatsApp.<br>
+      <a href="https://github.com/rodrigolyragti" rel="noopener">GitHub do professor</a> ·
+      <a href="https://www.instagram.com/treina_recife/" rel="noopener">@treina_recife</a> ·
+      <a href="https://treinarecife.com.br" rel="noopener">treinarecife.com.br</a></div>
+  </div>
+</footer>
+<script src="assets/js/realce.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
