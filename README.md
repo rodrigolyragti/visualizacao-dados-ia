@@ -2,7 +2,7 @@
 
 Página de apoio ao curso **Tratamento e Visualização de Dados com Inteligência Artificial** que o Prof. Rodrigo Lyra ministra na Treina Recife: 4 encontros presenciais de 3 horas, com Google Planilhas e Claude.
 
-🌐 **Site:** https://rodrigolyragti.github.io/dados-ia/
+🌐 **Site:** https://rodrigolyragti.github.io/visualizacao-dados-ia/
 
 ## O que tem no site
 
