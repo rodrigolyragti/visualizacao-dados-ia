@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+# Material do professor (gabaritos e gerador) nunca entra aqui: o repositório é público.
+gabarito*
+professor/
