@@ -1,0 +1,294 @@
+<section class="slide" data-rot="objetivos de hoje" data-titulo="Ao final deste encontro, você vai…">
+  <div class="passos">
+    <div class="passo az"><span class="bola">{i:copy}</span><span>Remover <b>duplicatas</b> e padronizar <b>textos</b></span><span class="num">01</span></div>
+    <div class="passo vd"><span class="bola">{i:calendar}</span><span>Transformar <b>datas e números</b> gravados como texto</span><span class="num">02</span></div>
+    <div class="passo lj"><span class="bola">{i:question}</span><span>Decidir o que fazer com <b>valores ausentes</b> e <b>erros de registro</b></span><span class="num">03</span></div>
+    <div class="passo rx"><span class="bola">{i:spark}</span><span>Usar fórmulas do Claude <b>testadas em amostra</b></span><span class="num">04</span></div>
+    <div class="passo vm"><span class="bola">{i:pivot}</span><span>Responder perguntas com <b>tabela dinâmica</b></span><span class="num">05</span></div>
+  </div>
+  <div class="notas">0:00–0:10 · Abertura. Perguntar quem terminou o D01–D08 e qual afirmação do Claude estava errada.</div>
+</section>
+
+<section class="slide" data-rot="onde paramos" data-titulo="O diagnóstico da base de exercício">
+  <div class="g64">
+    <table class="tab-dados">
+      <tr><th>Tipo</th><th>Onde</th><th>Quantos</th></tr>
+      <tr><td>Duplicatas</td><td>linhas inteiras repetidas</td><td>6</td></tr>
+      <tr><td>Formatação</td><td>Loja, Categoria, Pagamento</td><td>8 · 5 · 5</td></tr>
+      <tr><td>Formatação</td><td>Data e Valor_Total como texto</td><td>3 · 3</td></tr>
+      <tr><td>Ausentes</td><td>Vendedor · Quantidade · Pagamento</td><td>3 · 2 · 3</td></tr>
+      <tr><td>Erros de registro</td><td>Qtd. negativa · preço · ano · total</td><td>2 · 2 · 2 · 2</td></tr>
+    </table>
+    <div class="card navy" style="text-align:center"><span class="tag">meta de hoje</span><div class="grande-num">240</div><p>linhas limpas e um faturamento de <b>R$ 58.800,25</b></p></div>
+  </div>
+  <div class="notas">Gabarito completo em gabarito-base-exercicio.xlsx (material do professor). Não precisa mostrar os números todos: o importante é que a turma tenha a lista.</div>
+</section>
+
+<section class="slide secao">
+  <div class="num">01</div><h1>Limpar<br>sem medo</h1><p>uma coisa de cada vez, sempre na cópia</p><div class="mao">arrumar a mesa antes do almoço!</div>
+</section>
+
+<section class="slide" data-n="01" data-rot="a ordem importa" data-titulo="A sequência da limpeza">
+  <div class="passos">
+    <div class="passo az"><span class="bola">{i:copy}</span><b>Duplicatas</b><span class="suave pq">senão você corrige a mesma linha duas vezes</span><span class="num">1</span></div>
+    <div class="passo lj"><span class="bola">{i:text}</span><b>Textos</b><span class="suave pq">espaços, maiúsculas, acentos, grafias</span><span class="num">2</span></div>
+    <div class="passo vd"><span class="bola">{i:calendar}</span><b>Datas e números</b><span class="suave pq">texto que deveria ser data ou número</span><span class="num">3</span></div>
+    <div class="passo rx"><span class="bola">{i:question}</span><b>Ausentes</b><span class="suave pq">recalcular ou “Não informado”</span><span class="num">4</span></div>
+    <div class="passo vm"><span class="bola">{i:alert}</span><b>Erros de registro</b><span class="suave pq">regras do negócio</span><span class="num">5</span></div>
+    <div class="passo tl"><span class="bola">{i:check}</span><b>Conferir</b><span class="suave pq">o total bate?</span><span class="num">6</span></div>
+  </div>
+</section>
+
+<section class="slide" data-n="02" data-rot="passo 1" data-titulo="Remover cópias">
+  <div class="g64">
+    <div class="passos">
+      <div class="passo az"><span class="bola">{i:grid}</span><span>Selecione a tabela inteira na aba <b>Trabalho</b></span><span class="num">1</span></div>
+      <div class="passo lj"><span class="bola">{i:filter}</span><span><b>Dados → Limpeza de dados → Remover cópias</b></span><span class="num">2</span></div>
+      <div class="passo vd"><span class="bola">{i:check}</span><span>Marque “Os dados têm linha de cabeçalho” e todas as colunas</span><span class="num">3</span></div>
+      <div class="passo rx"><span class="bola">{i:pencil}</span><span><b>Anote</b> quantas linhas foram removidas</span><span class="num">4</span></div>
+    </div>
+    <div class="card vd" style="text-align:center"><span class="tag">confira</span><div class="grande-num" style="color:var(--c-verde)">6</div><p>linhas removidas · ficam <b>240</b></p></div>
+  </div>
+  <div class="aviso"><span class="bola">{i:alert}</span><span>Duas vendas iguais <b>podem ser legítimas</b> (o mesmo cliente comprou duas vezes). Aqui o <b>ID repetido</b> prova que é cópia.</span></div>
+</section>
+
+<section class="slide" data-n="03" data-rot="passo 2" data-titulo="Espaços e maiúsculas">
+  <div class="g2">
+    <div class="card az"><span class="bola">{i:broom}</span><h3>Pelo menu</h3><p><b>Dados → Limpeza de dados → Cortar espaços em branco</b>: tira espaços do começo e do fim e espaços duplos no meio.</p></div>
+    <div class="card lj"><span class="bola">{i:code}</span><h3>Por fórmula</h3><pre><code>=PRI.MAIÚSCULA(ARRUMAR(C2))</code></pre><p>“␣boa viagem” → “Boa Viagem”</p></div>
+  </div>
+  <div class="callout"><span class="bola">{i:alert}</span><span>Não resolve <b>“Jaboatao”</b> (sem acento) nem <b>“B. Viagem”</b>. E PRI.MAIÚSCULA estraga “Cama, mesa e banho” → “Cama, Mesa E Banho”.</span></div>
+</section>
+
+<section class="slide" data-n="04" data-rot="passo 2" data-titulo="Tabela de-para: o valor errado vira o certo">
+  <div class="g46">
+    <table class="tab-dados">
+      <tr><th colspan="2">aba DePara</th></tr>
+      <tr><th>A · como está</th><th>B · como deve ficar</th></tr>
+      <tr><td>boa viagem</td><td>Boa Viagem</td></tr>
+      <tr><td>Jaboatao</td><td>Jaboatão</td></tr>
+      <tr><td>CASA FORTE</td><td>Casa Forte</td></tr>
+      <tr><td>Decoracao</td><td>Decoração</td></tr>
+      <tr><td>Cartao de credito</td><td>Cartão de crédito</td></tr>
+    </table>
+    <div style="display:grid;gap:14px">
+      <pre data-arq="nova coluna"><code>=SEERRO(PROCV(ARRUMAR(C2);DePara!$A:$B;2;FALSO);ARRUMAR(C2))</code></pre>
+      <div class="card az"><p>Procura o valor na aba DePara. Achou: troca pelo certo. Não achou: mantém o original sem espaços.</p></div>
+      <div class="card lj"><span class="bola">{i:search}</span><p>Alternativa rápida: <b>Localizar e substituir</b> (<kbd>Ctrl</kbd>+<kbd>H</kbd>) com “Corresponder a todo o conteúdo da célula”.</p></div>
+    </div>
+  </div>
+  <div class="notas">PROCV não diferencia maiúsculas de minúsculas: “boa viagem” e “BOA VIAGEM” batem com a mesma linha. Por isso a tabela DePara fica curta.</div>
+</section>
+
+<section class="slide" data-n="05" data-rot="normalizar com IA" data-titulo="O Claude monta a tabela de-para">
+  <div class="g2">
+    <div class="passos">
+      <div class="passo az"><span class="bola">{i:list}</span><span><code>=ÚNICO(C2:C247)</code>: as 13 grafias da coluna</span><span class="num">1</span></div>
+      <div class="passo lj"><span class="bola">{i:spark}</span><span>Cole a lista no Claude com os <b>6 valores oficiais</b></span><span class="num">2</span></div>
+      <div class="passo vd"><span class="bola">{i:check}</span><span>Confira: 13 linhas, só valores oficiais, nenhum REVISAR</span><span class="num">3</span></div>
+      <div class="passo rx"><span class="bola">{i:sheet}</span><span>Cole na aba DePara e use o <code>PROCV</code></span><span class="num">4</span></div>
+    </div>
+    <pre class="prompt"><code>Google Planilhas em português. A coluna Loja deveria ter só: Boa Viagem, Casa Forte, Olinda, Jaboatão, Caruaru, Online. Abaixo, os valores que o ÚNICO encontrou. Monte um de-para em duas colunas separadas por tabulação: Valor encontrado | Valor padronizado. Use só os valores oficiais; na dúvida, escreva REVISAR.</code></pre>
+  </div>
+  <div class="callout"><span class="bola">{i:shield}</span><span>Só vai para a IA a <b>lista de valores da coluna</b>, não a base. Sem dados pessoais e com pouco texto: economiza o limite do plano gratuito.</span></div>
+  <div class="notas">Demonstrar ao vivo com a coluna Loja; as duplas repetem com Categoria e Pagamento (L03). O prompt completo, com formato e cuidados, está na página do encontro. Há também o prompt “Plano de normalização da base inteira”, para quem quiser um roteiro coluna por coluna.</div>
+</section>
+
+<section class="slide" data-n="06" data-rot="passo 3" data-titulo="Datas gravadas como texto">
+  <div class="g2">
+    <div class="card vm"><span class="bola">{i:alert}</span><h3>Por que é problema</h3><ul class="lista pq"><li><code>16.10.2025</code> e <code>2025/09/13</code> são texto</li><li>Ficam alinhados à esquerda</li><li>Ordenar e agrupar por mês não funciona</li></ul></div>
+    <div class="card vd"><span class="bola">{i:calendar}</span><h3>A ideia</h3><p>Recortar ano, mês e dia do texto e montar a data com <code>DATA(ano;mês;dia)</code>.</p></div>
+  </div>
+  <pre data-arq="coluna Data corrigida"><code>=SE(ÉNÚM(B2);B2;SE(EXT.TEXTO(B2;3;1)=".";
+  DATA(DIREITA(B2;4);EXT.TEXTO(B2;4;2);ESQUERDA(B2;2));
+  DATA(ESQUERDA(B2;4);EXT.TEXTO(B2;6;2);DIREITA(B2;2))))</code></pre>
+  <div class="notas">Ler a fórmula de fora para dentro: se já é número (data de verdade), mantém. Se o 3º caractere é ponto, o formato é dd.mm.aaaa. Senão, aaaa/mm/dd. Depois corrigir o ano 2052 com a outra fórmula do site.</div>
+</section>
+
+<section class="slide" data-n="07" data-rot="passo 3" data-titulo="Números gravados como texto">
+  <div class="g64">
+    <table class="tab-dados"><tr><th>Valor_Total</th><th>É número?</th></tr><tr><td style="text-align:right">142,41</td><td class="ok">sim · alinhado à direita</td></tr><tr><td class="erro">R$ 59,80</td><td class="erro">não, é texto · à esquerda</td></tr></table>
+    <div class="card lj"><span class="bola">{i:sheet}</span><h3>Localidade Brasil</h3><p>A fórmula conta com a vírgula como separador decimal. Confira em <b>Arquivo → Configurações</b>.</p></div>
+  </div>
+  <pre data-arq="coluna Valor corrigido"><code>=SE(ÉNÚM(M2);M2;VALOR(ARRUMAR(SUBSTITUIR(SUBSTITUIR(M2;"R$";"");".";""))))</code></pre>
+  <div class="callout"><span class="bola">{i:eye}</span><span>Sinal de alerta: a <b>SOMA</b> ignora células de texto sem avisar. O total sai menor e ninguém percebe.</span></div>
+</section>
+
+<section class="slide" data-n="08" data-rot="o método" data-titulo="Fórmula do Claude: teste antes de confiar">
+  <div class="eps">
+    <div><span class="rt">1 · pedir</span><p>Prompt com contexto: Google Planilhas em português, colunas, formatos.</p></div><span>{i:arrow}</span>
+    <div><span class="rt">2 · testar</span><p>Cole em 5 a 10 linhas, <b>incluindo as com problema</b>.</p></div><span>{i:arrow}</span>
+    <div><span class="rt">3 · conferir</span><p>O resultado está certo em todas? Linhas normais continuam iguais?</p></div><span>{i:arrow}</span>
+    <div><span class="rt">4 · aplicar</span><p>Arraste para a base toda e <b>cole como valores</b>.</p></div>
+  </div>
+  <div class="callout"><span class="bola">{i:pencil}</span><span>Errou? Ótimo: <b>registre</b> o que deu errado e como corrigiu. No projeto, isso é o critério 3.</span></div>
+</section>
+
+<section class="slide" data-n="09" data-rot="armadilha" data-titulo="Quando a IA responde em “inglês”">
+  <div class="vs">
+    <div class="ruim"><h3>{i:x} Prompt sem contexto</h3><pre><code>=VALUE(SUBSTITUTE(M2, "R$", ""))</code></pre><p class="pq">Na planilha em português: <b>#NOME?</b> ou #ERRO! de análise</p></div>
+    <div class="bom"><h3>{i:check} Com “Google Planilhas em português”</h3><pre><code>=VALOR(SUBSTITUIR(M2;"R$";""))</code></pre><p class="pq">Nomes em português e <code>;</code> entre os argumentos</p></div>
+  </div>
+  <div class="notas">Demonstração ao vivo (atividade L11): pedir a mesma fórmula sem e com o contexto. A resposta da IA pode variar de uma vez para outra.</div>
+</section>
+
+<section class="slide" data-n="10" data-rot="passo 4" data-titulo="Valores ausentes: decida e registre">
+  <table>
+    <tr><th>Coluna</th><th>Dá para recuperar?</th><th>Decisão</th></tr>
+    <tr><td>Quantidade</td><td class="ok">Sim, pelo total</td><td><code>=ARRED(M2/(K2*(1-L2/100));0)</code></td></tr>
+    <tr><td>Vendedor</td><td>Não</td><td>“Não informado”</td></tr>
+    <tr><td>Pagamento</td><td>Não</td><td>“Não informado”</td></tr>
+  </table>
+  <div class="g2">
+    <div class="card vm"><span class="bola">{i:x}</span><h3>Não invente</h3><p>Chutar um vendedor da mesma loja é pior do que admitir que não sabe.</p></div>
+    <div class="card az"><span class="bola">{i:pencil}</span><h3>Aba Decisões</h3><p>O que fez, em quantas linhas e por quê. Quem ler a análise depois vai agradecer.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-n="11" data-rot="passo 5" data-titulo="Erros de registro: regras do negócio">
+  <table>
+    <tr><th>Regra</th><th>Achou</th><th>Correção</th></tr>
+    <tr><td>Quantidade &gt; 0</td><td>−2 com total positivo</td><td><code>=ABS(J2)</code></td></tr>
+    <tr><td>Preço = preço de tabela</td><td>14.990,00 (luminária)</td><td>dividir por 100</td></tr>
+    <tr><td>Data dentro de 2025</td><td>23/09/2052</td><td><code>=DATA(2025;MÊS(N2);DIA(N2))</code></td></tr>
+    <tr><td>Total = Qtd × Preço × (1 − Desc.)</td><td>193,90 em vez de 139,90</td><td>recalcular</td></tr>
+  </table>
+  <pre data-arq="coluna de conferência"><code>=SE(ABS(M2-ARRED(J2*K2*(1-L2/100);2))&gt;0,01;"CONFERIR";"ok")</code></pre>
+</section>
+
+<section class="slide" data-n="12" data-rot="fechando a limpeza" data-titulo="Colar como valores">
+  <div class="g64">
+    <div class="passos">
+      <div class="passo az"><span class="bola">{i:copy}</span><span>Selecione a coluna com as fórmulas e copie (<kbd>Ctrl</kbd>+<kbd>C</kbd>)</span><span class="num">1</span></div>
+      <div class="passo lj"><span class="bola">{i:sheet}</span><span>Cole por cima com <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> (somente valores)</span><span class="num">2</span></div>
+      <div class="passo vd"><span class="bola">{i:x}</span><span>Agora pode apagar a coluna antiga e as auxiliares</span><span class="num">3</span></div>
+    </div>
+    <div class="card lj"><span class="bola">{i:bulb}</span><h3>Por quê?</h3><p>Fórmula depende das outras colunas. Apagou a original, a fórmula quebra (<code>#REF!</code>).</p></div>
+  </div>
+</section>
+
+<section class="slide quiz" data-rot="quiz" data-titulo="Quantidade vazia, total R$ 239,80, preço R$ 119,90, sem desconto. Qual a quantidade?">
+  <div class="ops">
+    <button class="op" type="button">1</button>
+    <button class="op" type="button" data-certa>2</button>
+    <button class="op" type="button">3</button>
+    <button class="op" type="button">Não dá para saber</button>
+  </div>
+  <div class="callout explica" hidden><span class="bola">{i:check}</span><span>239,80 ÷ (119,90 × 1) = <b>2</b>. Quando dá para recalcular, não precisa chutar nem apagar.</span></div>
+</section>
+
+<section class="slide" data-rot="mão na massa" data-titulo="Limpeza da base de exercício">
+  <div class="g64">
+    <div class="passos">
+      <div class="passo az"><span class="bola">{i:copy}</span><span><b>L01</b> Remover cópias · <b>L02</b> Loja · <b>L03</b> Categoria e Pagamento</span></div>
+      <div class="passo lj"><span class="bola">{i:calendar}</span><span><b>L04</b> Datas · <b>L05</b> Valores</span></div>
+      <div class="passo vd"><span class="bola">{i:question}</span><span><b>L06</b> Ausentes e aba Decisões</span></div>
+      <div class="passo rx"><span class="bola">{i:alert}</span><span><b>L07</b> Erros de registro e coluna de conferência</span></div>
+    </div>
+    <div class="card navy"><span class="tag">60 min + intervalo</span><h3>Fórmulas no site</h3><p>Página do Encontro 2 → “Fórmulas e prompts”. Use o Claude para entender cada uma.</p></div>
+  </div>
+  <div class="notas">0:35–1:35 · Intervalo de 15 min no meio do bloco. Checagens: L01 = 240 linhas; L02 = 6 lojas; L06 = 0 vazios; L07 = nenhum CONFERIR.</div>
+</section>
+
+<section class="slide secao">
+  <div class="num">02</div><h1>Da base<br>à resposta</h1><p>tabela dinâmica</p><div class="mao">agora é servir o prato!</div>
+</section>
+
+<section class="slide" data-n="13" data-rot="conceito" data-titulo="Tabela dinâmica em quatro caixas">
+  <div class="g4">
+    <div class="card az"><span class="tag">Linhas</span><h3>Agrupar por…</h3><p>Loja, Categoria, Mês</p></div>
+    <div class="card lj"><span class="tag">Colunas</span><h3>…e cruzar com</h3><p>Status, Canal (opcional)</p></div>
+    <div class="card vd"><span class="tag">Valores</span><h3>Calcular</h3><p>SOMA, MÉDIA, CONT de Valor_Total</p></div>
+    <div class="card navy"><span class="tag">Filtros</span><h3>Só considerar</h3><p>Status = Concluído</p></div>
+  </div>
+  <div class="callout"><span class="bola">{i:bulb}</span><span>Ela <b>resume</b> 240 linhas em poucas, sem nenhuma fórmula. E não altera a base.</span></div>
+</section>
+
+<section class="slide" data-n="14" data-rot="passo a passo" data-titulo="Criando a primeira tabela dinâmica">
+  <div class="passos">
+    <div class="passo az"><span class="bola">{i:grid}</span><span>Clique em qualquer célula da base limpa</span><span class="num">1</span></div>
+    <div class="passo lj"><span class="bola">{i:pivot}</span><span><b>Inserir → Tabela dinâmica</b> → Nova página → Criar</span><span class="num">2</span></div>
+    <div class="passo vd"><span class="bola">{i:list}</span><span>Linhas: <b>Loja</b> · Valores: <b>Valor_Total</b> (SOMA)</span><span class="num">3</span></div>
+    <div class="passo rx"><span class="bola">{i:filter}</span><span>Filtros: <b>Status</b> → só Concluído</span><span class="num">4</span></div>
+    <div class="passo vm"><span class="bola">{i:sort}</span><span>Em Linhas → Classificar por SOMA de Valor_Total, decrescente</span><span class="num">5</span></div>
+  </div>
+</section>
+
+<section class="slide" data-n="15" data-rot="resultado" data-titulo="Faturamento por loja em 2025">
+  <div class="barras">
+    <div class="dest"><span>Boa Viagem</span><i style="width:100%"></i><span>R$ 20.000,38</span></div>
+    <div><span>Olinda</span><i style="width:45.7%"></i><span>R$ 9.134,40</span></div>
+    <div><span>Caruaru</span><i style="width:43%"></i><span>R$ 8.591,10</span></div>
+    <div><span>Casa Forte</span><i style="width:42.1%"></i><span>R$ 8.413,30</span></div>
+    <div><span>Online</span><i style="width:34.1%"></i><span>R$ 6.820,23</span></div>
+    <div><span>Jaboatão</span><i style="width:29.2%"></i><span>R$ 5.840,84</span></div>
+  </div>
+  <div class="callout"><span class="bola">{i:check}</span><span>Total geral <b>R$ 58.800,25</b>? Sua limpeza está certa. Deu diferente? Algum passo ficou para trás: é a <b>prova dos nove</b>.</span></div>
+</section>
+
+<section class="slide" data-n="16" data-rot="proporção" data-titulo="Quanto cada categoria representa">
+  <div class="g64">
+    <table class="tab-dados">
+      <tr><th>Categoria</th><th>Faturamento</th><th>% do total</th></tr>
+      <tr><td>Eletroportáteis</td><td>R$ 26.755,23</td><td><b>45,5%</b></td></tr>
+      <tr><td>Cozinha</td><td>R$ 13.729,94</td><td>23,4%</td></tr>
+      <tr><td>Cama, mesa e banho</td><td>R$ 9.257,46</td><td>15,7%</td></tr>
+      <tr><td>Organização</td><td>R$ 5.651,19</td><td>9,6%</td></tr>
+      <tr><td>Decoração</td><td>R$ 3.406,43</td><td>5,8%</td></tr>
+    </table>
+    <div class="card az"><span class="bola">{i:pie}</span><h3>Como fazer</h3><p>Adicione Valor_Total de novo em Valores e escolha <b>Mostrar como → % do total geral</b>.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-n="17" data-rot="variação no tempo" data-titulo="Mês a mês: faturamento e ticket médio">
+  <div class="g64">
+    <div style="display:grid;gap:14px">
+      <pre data-arq="coluna auxiliar Mês"><code>=MÊS(B2)</code></pre>
+      <table class="tab-dados">
+        <tr><th>Mês</th><th>Faturamento</th><th>Itens</th><th>Ticket médio</th></tr>
+        <tr><td>fev</td><td>R$ 2.311,10</td><td>12</td><td>R$ 192,59</td></tr>
+        <tr><td>mar</td><td><b>R$ 7.388,17</b></td><td>19</td><td>R$ 388,85</td></tr>
+        <tr><td>dez</td><td>R$ 3.764,87</td><td><b>31</b></td><td>R$ 121,45</td></tr>
+      </table>
+    </div>
+    <div class="card lj"><span class="bola">{i:bulb}</span><h3>Leia com cuidado</h3><p>Dezembro vendeu mais itens que março, mas faturou bem menos: o <b>ticket médio</b> foi baixo.</p></div>
+  </div>
+  <div class="notas">Ticket médio = MÉDIA de Valor_Total (por item). Itens = CONT de ID_Pedido. Mostrar os 12 meses na tabela da turma; o slide traz só três para a discussão.</div>
+</section>
+
+<section class="slide" data-rot="mão na massa" data-titulo="Perguntas para a tabela dinâmica">
+  <div class="g64">
+    <div class="passos">
+      <div class="passo az"><span class="bola">{i:pivot}</span><span><b>L08</b> Faturamento por loja: confira os R$ 58.800,25</span></div>
+      <div class="passo lj"><span class="bola">{i:pie}</span><span><b>L09</b> Participação de cada categoria</span></div>
+      <div class="passo vd"><span class="bola">{i:calendar}</span><span><b>L10 ★</b> Faturamento e ticket médio por mês</span></div>
+      <div class="passo rx"><span class="bola">{i:spark}</span><span><b>L11 ★</b> Ache o erro da IA</span></div>
+    </div>
+    <div class="card navy"><span class="tag">40 min</span><h3>Uma pergunta, uma tabela</h3><p>Escreva a pergunta acima de cada tabela dinâmica.</p></div>
+  </div>
+  <div class="notas">2:05–2:45 · Quem não chegou a 240 linhas limpas pode usar a base-exercicio-limpa.xlsx para não ficar para trás na tabela dinâmica.</div>
+</section>
+
+<section class="slide" data-rot="revisão" data-titulo="Vire as cartas">
+  <div class="cartas">
+    <div class="virar"><div><div class="frente">Remover cópias</div><div class="verso">Dados → Limpeza de dados</div></div></div>
+    <div class="virar"><div><div class="frente">ARRUMAR</div><div class="verso">tira espaços sobrando</div></div></div>
+    <div class="virar"><div><div class="frente">de-para</div><div class="verso">PROCV troca o valor errado pelo certo</div></div></div>
+    <div class="virar"><div><div class="frente">“R$ 59,80”</div><div class="verso">texto: SUBSTITUIR + VALOR</div></div></div>
+    <div class="virar"><div><div class="frente">ausente</div><div class="verso">recalcular ou “Não informado”, e registrar</div></div></div>
+    <div class="virar"><div><div class="frente">Ctrl+Shift+V</div><div class="verso">colar somente valores</div></div></div>
+    <div class="virar"><div><div class="frente">tabela dinâmica</div><div class="verso">Linhas, Colunas, Valores, Filtros</div></div></div>
+    <div class="virar"><div><div class="frente">Concluído</div><div class="verso">só ele entra no faturamento</div></div></div>
+  </div>
+</section>
+
+<section class="slide" data-rot="para casa" data-titulo="Missão até o Encontro 3">
+  <div class="g64">
+    <div class="passos">
+      <div class="passo az"><span class="bola">{i:check}</span><span>Termine <b>L01 a L09</b> e marque no site</span></div>
+      <div class="passo lj"><span class="bola">{i:question}</span><span>Faça o <b>quiz do Encontro 2</b></span></div>
+      <div class="passo vd"><span class="bola">{i:pivot}</span><span>Guarde as tabelas dinâmicas: viram gráficos no próximo encontro</span></div>
+    </div>
+    <div class="card navy"><span class="tag">a seguir</span><h3>Encontro 3 · Visualização</h3><p>O gráfico certo para cada pergunta e o sorteio do projeto.</p></div>
+  </div>
+</section>
