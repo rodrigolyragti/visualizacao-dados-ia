@@ -11,7 +11,7 @@
 },
 "D03": {
 "t": "Quantas lojas a rede tem?",
-"body": "A rede tem 6 lojas (5 físicas e a Online). Numa célula vazia, use <code>=ÚNICO(C2:C247)</code> e depois <code>=CONT.VALORES(ÚNICO(C2:C247))</code>. Anote quais valores são, na verdade, a mesma loja escrita de outro jeito.",
+"body": "A rede tem 6 lojas (5 físicas e a Online). Numa célula vazia, use <code>=UNIQUE(C2:C247)</code> e depois <code>=CONT.VALORES(UNIQUE(C2:C247))</code>. Anote quais valores são, na verdade, a mesma loja escrita de outro jeito.",
 "confira": "aparecem 13 valores diferentes para 6 lojas."
 },
 "D04": {
@@ -51,12 +51,12 @@
 },
 "L02": {
 "t": "Padronize a coluna Loja",
-"body": "Use <b>Cortar espaços em branco</b> e depois uma tabela de-para (aba DePara + <code>PROCV</code>) ou <b>Localizar e substituir</b>. Confira com <code>ÚNICO</code>.",
-"confira": "<code>ÚNICO</code> mostra só 6 lojas."
+"body": "Use <b>Cortar espaços em branco</b> e depois uma tabela de-para (aba DePara + <code>PROCV</code>) ou <b>Localizar e substituir</b>. Confira com <code>UNIQUE</code>.",
+"confira": "<code>UNIQUE</code> mostra só 6 lojas."
 },
 "L03": {
 "t": "Padronize Categoria e Pagamento",
-"body": "Mesmo processo da coluna Loja. Experimente o prompt <b>Normalizar uma coluna</b>: cole a lista do <code>ÚNICO</code> no Claude, peça a tabela de-para e cole a resposta na aba DePara. Antes de aplicar na coluna inteira, teste em 5 linhas que tenham problema.",
+"body": "Mesmo processo da coluna Loja. Experimente o prompt <b>Normalizar uma coluna</b>: cole a lista do <code>UNIQUE</code> no Claude, peça a tabela de-para e cole a resposta na aba DePara. Antes de aplicar na coluna inteira, teste em 5 linhas que tenham problema.",
 "confira": "5 categorias e 5 formas de pagamento (além dos vazios, que você vai tratar no L06)."
 },
 "L04": {
@@ -81,17 +81,17 @@
 },
 "L08": {
 "t": "Primeira tabela dinâmica: faturamento por loja",
-"body": "Selecione a base limpa → <b>Inserir → Tabela dinâmica</b> → nova página. Linhas: Loja. Valores: Valor_Total (SOMA). Filtro: Status = Concluído. Classifique do maior para o menor.",
+"body": "Selecione a base limpa → <b>Inserir → Tabela dinâmica</b> → nova página. Linhas: Loja. Valores: Valor_Total (SUM). Filtro: Status = Concluído. Classifique do maior para o menor.",
 "confira": "total geral de R$ 58.800,25 e Boa Viagem em primeiro, com R$ 20.000,38. Deu diferente? Algum passo da limpeza ficou para trás."
 },
 "L09": {
 "t": "Participação por categoria",
-"body": "Nova tabela dinâmica: Linhas = Categoria; Valores = Valor_Total (SOMA), mostrado como <b>% do total geral</b>; filtro Status = Concluído.",
+"body": "Nova tabela dinâmica: Linhas = Categoria; Valores = Valor_Total (resumido por SUM), mostrado como <b>% do total geral</b>; filtro Status = Concluído.",
 "confira": "Eletroportáteis responde por 45,5% do faturamento."
 },
 "L10": {
 "t": "Variação no tempo",
-"body": "Crie a coluna Mês com <code>=MÊS(B2)</code> (use a coluna de data corrigida). Faça uma tabela dinâmica com o faturamento e o ticket médio (MÉDIA de Valor_Total) por mês.",
+"body": "Crie a coluna Mês com <code>=MÊS(B2)</code> (use a coluna de data corrigida). Faça uma tabela dinâmica com o faturamento e o ticket médio (AVERAGE de Valor_Total) por mês.",
 "confira": "março tem o maior faturamento (R$ 7.388,17); dezembro tem mais itens vendidos (31), mas o menor ticket médio."
 },
 "L11": {
@@ -137,7 +137,7 @@
 "P01": {
 "t": "Base limpa",
 "body": "Termine a limpeza na aba <b>Base limpa</b>, sem mexer na aba Original. Use as mesmas técnicas do Encontro 2.",
-"confira": "<code>ÚNICO</code> nas colunas de texto mostra só valores padronizados e não sobram linhas repetidas."
+"confira": "<code>UNIQUE</code> nas colunas de texto mostra só valores padronizados e não sobram linhas repetidas."
 },
 "P02": {
 "t": "Registro de IA",

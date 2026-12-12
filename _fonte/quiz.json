@@ -66,7 +66,7 @@
   "aula": "01",
   "tipo": "code",
   "q": "O que esta fórmula mostra?",
-  "why": "ÚNICO lista os valores sem repetição, e CONT.VALORES conta quantos são. Se a rede tem 6 lojas e o resultado é 13, há grafias diferentes.",
+  "why": "UNIQUE lista os valores sem repetição, e CONT.VALORES conta quantos são. Se a rede tem 6 lojas e o resultado é 13, há grafias diferentes.",
   "opts": [
    "A soma das lojas",
    "Quantos valores diferentes existem na coluna Loja",
@@ -74,7 +74,7 @@
    "A primeira loja da lista"
   ],
   "a": 1,
-  "code": "=CONT.VALORES(ÚNICO(C2:C247))"
+  "code": "=CONT.VALORES(UNIQUE(C2:C247))"
  },
  {
   "aula": "01",
@@ -196,7 +196,7 @@
  {
   "aula": "02",
   "tipo": "code",
-  "q": "Por que a fórmula abaixo dá erro `#NOME?` no Google Planilhas em português?",
+  "q": "Por que a fórmula abaixo dá erro `#NAME?` no Google Planilhas em português?",
   "why": "Na planilha em português, as funções têm nome em português (SOMA) e os argumentos são separados por ponto e vírgula.",
   "opts": [
    "Porque falta um parêntese",
@@ -275,11 +275,11 @@
   "aula": "02",
   "tipo": "mc",
   "q": "Você quer a participação de cada categoria no faturamento. Na tabela dinâmica, o que usar em Valores?",
-  "why": "SOMA do Valor_Total dá o faturamento; mostrar como % do total transforma em participação.",
+  "why": "SUM (soma) do Valor_Total dá o faturamento; mostrar como % do total transforma em participação.",
   "opts": [
-   "CONT de Categoria",
-   "Valor_Total resumido por SOMA e mostrado como % do total geral",
-   "MÉDIA de Desconto_%",
+   "COUNTA de Categoria",
+   "Valor_Total resumido por SUM e mostrado como % do total geral",
+   "AVERAGE de Desconto_%",
    "MÁXIMO de Preco_Unitario"
   ],
   "a": 1
@@ -377,7 +377,7 @@
   "aula": "03",
   "tipo": "mc",
   "q": "Onde se cria um gráfico no Google Planilhas?",
-  "why": "Selecione os dados e use Inserir → Gráfico. O Editor de gráficos abre com as abas Configurar e Personalizar.",
+  "why": "Selecione os dados e use Inserir → Gráfico. O Editor de gráficos abre com as abas Configuração e Personalizar.",
   "opts": [
    "Dados → Gráfico",
    "Inserir → Gráfico",
@@ -529,10 +529,10 @@
   "aula": "02",
   "tipo": "mc",
   "q": "Você pediu ao Claude uma tabela de-para para a coluna Loja. O que conferir antes de usar?",
-  "why": "A tabela precisa cobrir todos os valores que o ÚNICO encontrou e levar cada um para um valor oficial. Valor novo inventado ou valor que ficou de fora estragam a padronização.",
+  "why": "A tabela precisa cobrir todos os valores que o UNIQUE encontrou e levar cada um para um valor oficial. Valor novo inventado ou valor que ficou de fora estragam a padronização.",
   "opts": [
    "Se a resposta veio rápido",
-   "Se cada valor do ÚNICO aparece na tabela e só foi levado para valores oficiais",
+   "Se cada valor do UNIQUE aparece na tabela e só foi levado para valores oficiais",
    "Se a tabela está em ordem alfabética",
    "Nada: tabela de-para não tem erro"
   ],
@@ -548,6 +548,71 @@
    "Conferir os números com a tabela e montar o gráfico no Google Planilhas",
    "Pedir mais cores",
    "Apagar a tabela dinâmica"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "03",
+  "tipo": "mc",
+  "q": "No Google Planilhas, em qual aba do Editor de gráficos você troca o tipo de gráfico?",
+  "why": "A aba Configuração define o tipo de gráfico, o intervalo, o eixo X e as séries. A aba Personalizar cuida de títulos, cores, eixos e rótulos.",
+  "opts": [
+   "Personalizar",
+   "Configuração",
+   "Dados",
+   "Formatar"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "04",
+  "tipo": "mc",
+  "q": "Na apresentação de 4 minutos, quanto tempo o roteiro do curso sugere para os 3 gráficos?",
+  "why": "O roteiro é: pergunta (15 s), limpeza (45 s), gráficos (1 min 30 s), conclusões (1 min) e limitação (30 s).",
+  "opts": [
+   "15 segundos",
+   "Cerca de 1 minuto e meio",
+   "3 minutos",
+   "Não precisa mostrar os gráficos"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "04",
+  "tipo": "mc",
+  "q": "Na aba Original da planilha do projeto, o que a dupla deve fazer?",
+  "why": "A aba Original fica intacta. A limpeza acontece na aba Base limpa, e é assim que se mostra o antes e o depois (critério 2).",
+  "opts": [
+   "Corrigir os erros direto nela",
+   "Apagar as colunas com dados pessoais",
+   "Não alterar nada: ela é a prova de como a base chegou",
+   "Ordenar por data"
+  ],
+  "a": 2
+ },
+ {
+  "aula": "04",
+  "tipo": "mc",
+  "q": "Para a pergunta P3 (sazonalidade), qual conjunto de gráficos combina melhor com os propósitos?",
+  "why": "A pergunta é sobre o tempo (tendência) e sobre separar quantidade de valor médio. Linha para o faturamento e colunas para itens e ticket respondem às duas partes.",
+  "opts": [
+   "Três gráficos de pizza",
+   "Linha do faturamento mensal, colunas do ticket médio por mês e colunas de itens por mês",
+   "Histograma, dispersão e indicador",
+   "Só uma tabela"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "04",
+  "tipo": "mc",
+  "q": "Sua dupla colou uma tabela resumida no Claude e pediu para revisar as conclusões. Ele sugeriu uma conclusão nova com um número que não está na sua tabela. O que fazer?",
+  "why": "Toda conclusão precisa de um número que está na aba Análise. Número que não se confere não entra na apresentação.",
+  "opts": [
+   "Usar, porque parece certa",
+   "Só usar se o número puder ser conferido na planilha; se não puder, descartar",
+   "Pedir para o Claude arredondar",
+   "Colocar como limitação"
   ],
   "a": 1
  }

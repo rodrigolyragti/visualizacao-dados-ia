@@ -27,7 +27,7 @@
     <a class="marca" href="../../index.html"><img src="../../assets/img/treina-recife.png" alt="Treina Recife">
       <span>Dados com IA<small>Prof. Rodrigo Lyra · Treina Recife</small></span></a>
     <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu ☰</button>
-    <nav class="menu" id="menu" aria-label="Principal"><a href="../../index.html">Início</a><a href="../../antes-do-curso.html">Antes do curso</a><a href="../../encontros/index.html" aria-current="page">Encontros</a><a href="../../projeto.html">Projeto</a><a href="../../quiz.html">Quiz</a><a href="../../recursos.html">Recursos</a></nav>
+    <nav class="menu" id="menu" aria-label="Principal"><a href="../../index.html">Início</a><a href="../../antes-do-curso.html">Antes do curso</a><a href="../../encontros/index.html" aria-current="page">Encontros</a><a href="../../projeto.html">Projeto</a><a href="../../graficos.html">Gráficos</a><a href="../../quiz.html">Quiz</a><a href="../../recursos.html">Recursos</a></nav>
     <div class="tema" role="group" aria-label="Tema de cores">
       <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
       <button type="button" data-tema="escuro" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
@@ -55,7 +55,7 @@
 <div class="conteudo">
   <section id="vimos"><h2>O que vimos no encontro</h2>
     <div class="frase"><span class="lamp">💡</span><div><strong>Em uma frase</strong><p>Limpar dados é como arrumar a mesa antes do almoço: ninguém elogia, mas sem isso a refeição vira bagunça. A tabela dinâmica é servir o prato.</p></div></div>
-    <ul class="vimos"><li><b>Dados → Limpeza de dados → Remover cópias</b> apaga linhas repetidas (confira quantas foram removidas)</li><li><b>Dados → Limpeza de dados → Cortar espaços em branco</b> e a função <code>ARRUMAR</code> tiram espaços sobrando</li><li>Padronizar texto: <code>PRI.MAIÚSCULA</code>, <b>Localizar e substituir</b> (<kbd>Ctrl</kbd>+<kbd>H</kbd>) ou uma tabela de-para com <code>PROCV</code></li><li><b>Normalizar com IA</b>: cole no Claude a lista do <code>ÚNICO</code> (sem dados pessoais) e peça a <b>tabela de-para</b> pronta; confira se cada valor foi levado para um valor oficial e se nada foi inventado</li><li>Datas gravadas como texto viram datas com <code>DATA</code>, <code>ESQUERDA</code>, <code>EXT.TEXTO</code> e <code>DIREITA</code></li><li>Números gravados como texto (“R$ 59,80”) viram números com <code>SUBSTITUIR</code> e <code>VALOR</code></li><li>Valor ausente pede uma decisão registrada: <b>recalcular</b> (quando dá), <b>“Não informado”</b> (quando não dá) ou excluir (último caso)</li><li>Erro de registro se encontra com <b>regra de negócio</b>: quantidade negativa, preço fora da tabela, ano impossível, total que não confere</li><li>Fórmula do Claude é <b>testada em 5 a 10 linhas</b> antes de ir para a base toda. Depois, <b>Colar especial → Somente valores</b></li><li><b>Tabela dinâmica</b>: Linhas, Colunas, Valores (SOMA, MÉDIA, CONT) e Filtros. Faturamento só com <b>Status = Concluído</b></li><li>Proporção: em Valores, <b>Mostrar como → % do total geral</b>. Variação no tempo: coluna auxiliar com <code>MÊS</code></li></ul></section>
+    <ul class="vimos"><li><b>Dados → Limpeza de dados → Remover cópias</b> apaga linhas repetidas (confira quantas foram removidas)</li><li><b>Dados → Limpeza de dados → Cortar espaços em branco</b> e a função <code>ARRUMAR</code> tiram espaços sobrando</li><li>Padronizar texto: <code>PRI.MAIÚSCULA</code>, <b>Localizar e substituir</b> (<kbd>Ctrl</kbd>+<kbd>H</kbd>) ou uma tabela de-para com <code>PROCV</code></li><li><b>Normalizar com IA</b>: cole no Claude a lista do <code>UNIQUE</code> (sem dados pessoais) e peça a <b>tabela de-para</b> pronta; confira se cada valor foi levado para um valor oficial e se nada foi inventado</li><li>Datas gravadas como texto viram datas com <code>DATA</code>, <code>ESQUERDA</code>, <code>EXT.TEXTO</code> e <code>DIREITA</code></li><li>Números gravados como texto (“R$ 59,80”) viram números com <code>SUBSTITUIR</code> e <code>VALOR</code></li><li>Valor ausente pede uma decisão registrada: <b>recalcular</b> (quando dá), <b>“Não informado”</b> (quando não dá) ou excluir (último caso)</li><li>Erro de registro se encontra com <b>regra de negócio</b>: quantidade negativa, preço fora da tabela, ano impossível, total que não confere</li><li>Fórmula do Claude é <b>testada em 5 a 10 linhas</b> antes de ir para a base toda. Depois, <b>Colar especial → Somente valores</b></li><li><b>Tabela dinâmica</b>: Linhas, Colunas, Valores (no “Resumir por”, os nomes aparecem em inglês: <b>SUM</b> soma, <b>AVERAGE</b> média, <b>COUNTA</b> conta) e Filtros. Faturamento só com <b>Status = Concluído</b></li><li>Proporção: em Valores, <b>Mostrar como → % do total geral</b>. Variação no tempo: coluna auxiliar com <code>MÊS</code></li></ul></section>
   <section id="formulas"><h2>Fórmulas e prompts do encontro</h2>
     <p>As fórmulas estão no padrão do <strong>Google Planilhas em português</strong>: nomes de funções em português e <code>;</code> separando os argumentos. Os prompts são modelos para colar no Claude: troque o que está entre colchetes e <strong>nunca</strong> cole dados pessoais.</p>
     <h3><span class="etq-formula">fórmula</span> Tirar espaços e padronizar maiúsculas</h3>
@@ -82,7 +82,7 @@
 <h3><span class="etq-formula">fórmula</span> Mês da venda (para a tabela dinâmica)</h3>
 <pre><code>=MÊS(B2)</code></pre>
 <h3><span class="etq-prompt">prompt</span> Normalizar uma coluna: o Claude monta a tabela de-para</h3>
-<pre class="prompt"><code>Contexto: uso o Google Planilhas em português do Brasil. A coluna Loja da minha base deveria ter só estes 6 valores oficiais: Boa Viagem, Casa Forte, Olinda, Jaboatão, Caruaru, Online. Com =ÚNICO(C2:C247) encontrei os valores listados abaixo.
+<pre class="prompt"><code>Contexto: uso o Google Planilhas em português do Brasil. A coluna Loja da minha base deveria ter só estes 6 valores oficiais: Boa Viagem, Casa Forte, Olinda, Jaboatão, Caruaru, Online. Com =UNIQUE(C2:C247) encontrei os valores listados abaixo.
 
 Tarefa: monte uma tabela de-para que leve cada valor encontrado para um dos valores oficiais.
 
@@ -90,8 +90,8 @@ Formato: duas colunas separadas por tabulação, sem texto antes ou depois: Valo
 
 Cuidados: na segunda coluna, use só os valores oficiais. Se um valor não tiver correspondência clara, escreva REVISAR em vez de adivinhar.
 
-[cole aqui a lista que o ÚNICO devolveu]</code></pre>
-<p class="obs">Cole a resposta na aba DePara (colunas A e B) e use a fórmula de-para acima. Confira: a tabela tem o mesmo número de linhas que o ÚNICO? Algum valor oficial foi inventado? Depois de aplicar, o ÚNICO mostra só os valores oficiais? Serve igual para Categoria e Pagamento, trocando a lista de valores oficiais.</p>
+[cole aqui a lista que o UNIQUE devolveu]</code></pre>
+<p class="obs">Cole a resposta na aba DePara (colunas A e B) e use a fórmula de-para acima. Confira: a tabela tem o mesmo número de linhas que o UNIQUE? Algum valor oficial foi inventado? Depois de aplicar, o UNIQUE mostra só os valores oficiais? Serve igual para Categoria e Pagamento, trocando a lista de valores oficiais.</p>
 <h3><span class="etq-prompt">prompt</span> Plano de normalização da base inteira</h3>
 <pre class="prompt"><code>Contexto: sou iniciante e uso o Google Planilhas em português do Brasil (funções em português, ponto e vírgula entre os argumentos). Minha base de vendas tem as colunas do dicionário abaixo e este diagnóstico de problemas.
 
@@ -112,7 +112,7 @@ Formato: a fórmula em uma linha e, abaixo, a explicação de cada parte em ling
 
 Cuidados: não use Apps Script nem funções que não existem no Google Planilhas. Diga como eu testo a fórmula em poucas linhas antes de aplicar na base toda.</code></pre>
 <h3><span class="etq-prompt">prompt</span> Pedir explicação de um erro</h3>
-<pre class="prompt"><code>No Google Planilhas em português, a fórmula abaixo deu o erro [cole o erro, ex.: #VALOR!]. Explique em linguagem simples o que causa esse erro e como corrigir. Não reescreva a fórmula inteira se uma mudança pequena resolver.
+<pre class="prompt"><code>No Google Planilhas em português, a fórmula abaixo deu o erro [cole o erro, ex.: #VALUE!]. Explique em linguagem simples o que causa esse erro e como corrigir. Não reescreva a fórmula inteira se uma mudança pequena resolver.
 
 [cole a fórmula]</code></pre>
 </section>
@@ -124,11 +124,11 @@ Cuidados: não use Apps Script nem funções que não existem no Google Planilha
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="L02">
-  <div><span class="cod">L02</span><strong>Padronize a coluna Loja</strong><p>Use <b>Cortar espaços em branco</b> e depois uma tabela de-para (aba DePara + <code>PROCV</code>) ou <b>Localizar e substituir</b>. Confira com <code>ÚNICO</code>.</p><p class="confira">✔ <strong>Confira:</strong> <code>ÚNICO</code> mostra só 6 lojas.</p></div>
+  <div><span class="cod">L02</span><strong>Padronize a coluna Loja</strong><p>Use <b>Cortar espaços em branco</b> e depois uma tabela de-para (aba DePara + <code>PROCV</code>) ou <b>Localizar e substituir</b>. Confira com <code>UNIQUE</code>.</p><p class="confira">✔ <strong>Confira:</strong> <code>UNIQUE</code> mostra só 6 lojas.</p></div>
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="L03">
-  <div><span class="cod">L03</span><strong>Padronize Categoria e Pagamento</strong><p>Mesmo processo da coluna Loja. Experimente o prompt <b>Normalizar uma coluna</b>: cole a lista do <code>ÚNICO</code> no Claude, peça a tabela de-para e cole a resposta na aba DePara. Antes de aplicar na coluna inteira, teste em 5 linhas que tenham problema.</p><p class="confira">✔ <strong>Confira:</strong> 5 categorias e 5 formas de pagamento (além dos vazios, que você vai tratar no L06).</p></div>
+  <div><span class="cod">L03</span><strong>Padronize Categoria e Pagamento</strong><p>Mesmo processo da coluna Loja. Experimente o prompt <b>Normalizar uma coluna</b>: cole a lista do <code>UNIQUE</code> no Claude, peça a tabela de-para e cole a resposta na aba DePara. Antes de aplicar na coluna inteira, teste em 5 linhas que tenham problema.</p><p class="confira">✔ <strong>Confira:</strong> 5 categorias e 5 formas de pagamento (além dos vazios, que você vai tratar no L06).</p></div>
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="L04">
@@ -148,15 +148,15 @@ Cuidados: não use Apps Script nem funções que não existem no Google Planilha
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="L08">
-  <div><span class="cod">L08</span><strong>Primeira tabela dinâmica: faturamento por loja</strong><p>Selecione a base limpa → <b>Inserir → Tabela dinâmica</b> → nova página. Linhas: Loja. Valores: Valor_Total (SOMA). Filtro: Status = Concluído. Classifique do maior para o menor.</p><p class="confira">✔ <strong>Confira:</strong> total geral de R$ 58.800,25 e Boa Viagem em primeiro, com R$ 20.000,38. Deu diferente? Algum passo da limpeza ficou para trás.</p></div>
+  <div><span class="cod">L08</span><strong>Primeira tabela dinâmica: faturamento por loja</strong><p>Selecione a base limpa → <b>Inserir → Tabela dinâmica</b> → nova página. Linhas: Loja. Valores: Valor_Total (SUM). Filtro: Status = Concluído. Classifique do maior para o menor.</p><p class="confira">✔ <strong>Confira:</strong> total geral de R$ 58.800,25 e Boa Viagem em primeiro, com R$ 20.000,38. Deu diferente? Algum passo da limpeza ficou para trás.</p></div>
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="L09">
-  <div><span class="cod">L09</span><strong>Participação por categoria</strong><p>Nova tabela dinâmica: Linhas = Categoria; Valores = Valor_Total (SOMA), mostrado como <b>% do total geral</b>; filtro Status = Concluído.</p><p class="confira">✔ <strong>Confira:</strong> Eletroportáteis responde por 45,5% do faturamento.</p></div>
+  <div><span class="cod">L09</span><strong>Participação por categoria</strong><p>Nova tabela dinâmica: Linhas = Categoria; Valores = Valor_Total (resumido por SUM), mostrado como <b>% do total geral</b>; filtro Status = Concluído.</p><p class="confira">✔ <strong>Confira:</strong> Eletroportáteis responde por 45,5% do faturamento.</p></div>
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="L10*" data-opcional>
-  <div><span class="cod">L10</span><strong>Variação no tempo</strong><span class="opc">★ opcional</span><p>Crie a coluna Mês com <code>=MÊS(B2)</code> (use a coluna de data corrigida). Faça uma tabela dinâmica com o faturamento e o ticket médio (MÉDIA de Valor_Total) por mês.</p><p class="confira">✔ <strong>Confira:</strong> março tem o maior faturamento (R$ 7.388,17); dezembro tem mais itens vendidos (31), mas o menor ticket médio.</p></div>
+  <div><span class="cod">L10</span><strong>Variação no tempo</strong><span class="opc">★ opcional</span><p>Crie a coluna Mês com <code>=MÊS(B2)</code> (use a coluna de data corrigida). Faça uma tabela dinâmica com o faturamento e o ticket médio (AVERAGE de Valor_Total) por mês.</p><p class="confira">✔ <strong>Confira:</strong> março tem o maior faturamento (R$ 7.388,17); dezembro tem mais itens vendidos (31), mas o menor ticket médio.</p></div>
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="L11*" data-opcional>
@@ -177,7 +177,7 @@ Cuidados: não use Apps Script nem funções que não existem no Google Planilha
     <li><strong>Analise e comunique.</strong> Tabela dinâmica para os números, gráfico para mostrar e uma frase com a conclusão.</li></ol>
   </section>
   <section id="travou"><h2>Travou? Faça nesta ordem</h2>
-    <ol><li><strong>Leia a mensagem de erro.</strong> <code>#NOME?</code>: nome de função errado (em inglês, sem acento ou com <code>,</code> no lugar de <code>;</code>). <code>#VALOR!</code>: a fórmula recebeu texto onde esperava número. <code>#REF!</code>: a referência aponta para uma célula que não existe mais. <code>#N/D</code>: a busca não encontrou o valor.</li>
+    <ol><li><strong>Leia a mensagem de erro</strong> (o Google Planilhas mostra os códigos em inglês). <code>#NAME?</code>: nome de função errado (em inglês quando deveria ser em português, ou o contrário, como em <code>UNIQUE</code>; sem acento; ou <code>,</code> no lugar de <code>;</code>). <code>#VALUE!</code>: a fórmula recebeu texto onde esperava número. <code>#REF!</code>: a referência aponta para uma célula que não existe mais. <code>#N/A</code>: a busca não encontrou o valor.</li>
     <li><strong>Peça ao Claude para explicar.</strong> Cole a fórmula e a mensagem de erro, diga que usa o Google Planilhas em português e peça a explicação, não só a correção. Sem dados pessoais.</li>
     <li><strong>Compare com os slides e pergunte no grupo da turma.</strong> Mande o print da fórmula e do erro e conte o que você já tentou.</li></ol>
   </section>

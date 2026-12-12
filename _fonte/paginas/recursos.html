@@ -35,7 +35,8 @@
         <tr><td><code>CONTAR.VAZIO</code></td><td>COUNTBLANK</td><td>Contar células vazias</td><td><code>=CONTAR.VAZIO(D2:D241)</code></td></tr>
         <tr><td><code>CONT.SE</code></td><td>COUNTIF</td><td>Contar o que atende a uma condição</td><td><code>=CONT.SE(C2:C241;"Olinda")</code></td></tr>
         <tr><td><code>SOMASE</code></td><td>SUMIF</td><td>Somar o que atende a uma condição</td><td><code>=SOMASE(C2:C241;"Olinda";M2:M241)</code></td></tr>
-        <tr><td><code>ÚNICO</code></td><td>UNIQUE</td><td>Listar valores sem repetição</td><td><code>=ÚNICO(C2:C241)</code></td></tr>
+        <tr><td><code>UNIQUE</code></td><td>UNIQUE</td><td>Listar valores sem repetição (o nome fica em inglês)</td><td><code>=UNIQUE(C2:C241)</code></td></tr>
+        <tr><td><code>COUNTUNIQUE</code></td><td>COUNTUNIQUE</td><td>Contar valores diferentes (o nome fica em inglês)</td><td><code>=COUNTUNIQUE(C2:C241)</code></td></tr>
         <tr><td><code>ARRUMAR</code></td><td>TRIM</td><td>Tirar espaços sobrando</td><td><code>=ARRUMAR(C2)</code></td></tr>
         <tr><td><code>PRI.MAIÚSCULA</code></td><td>PROPER</td><td>Primeira letra de cada palavra maiúscula</td><td><code>=PRI.MAIÚSCULA(C2)</code></td></tr>
         <tr><td><code>SUBSTITUIR</code></td><td>SUBSTITUTE</td><td>Trocar um trecho de texto</td><td><code>=SUBSTITUIR(M2;"R$";"")</code></td></tr>
@@ -49,7 +50,7 @@
         <tr><td><code>ABS</code> · <code>ARRED</code></td><td>ABS · ROUND</td><td>Valor sem sinal · arredondar</td><td><code>=ARRED(M2;2)</code></td></tr>
         <tr><td><code>PROCV</code></td><td>VLOOKUP</td><td>Buscar um valor numa tabela</td><td><code>=PROCV(C2;DePara!A:B;2;FALSO)</code></td></tr>
       </tbody></table></div>
-    <p class="obs">Os exemplos usam a base de exercício já limpa (linhas 2 a 241).</p>
+    <p class="obs">Os exemplos usam a base de exercício já limpa (linhas 2 a 241). Testadas no Google Planilhas em português em 12/12/2026. Funções próprias do Google, como UNIQUE e COUNTUNIQUE, e os códigos de erro (#NAME?, #VALUE!) aparecem em inglês. No editor da tabela dinâmica, o “Resumir por” também mostra SUM, AVERAGE e COUNTA.</p>
   </section>
 
   <section id="prompts">
@@ -58,7 +59,7 @@
     <div class="grade g2">
       <div class="cartao"><h3>{i:search} Diagnóstico</h3><p>Encontro 1: listar problemas de qualidade numa amostra anonimizada.</p><p><a href="{{RAIZ}}encontros/encontro-01/index.html#formulas">Ver o modelo →</a></p></div>
       <div class="cartao"><h3>{i:spark} Pedir uma fórmula</h3><p>Encontro 2: fórmula em português, explicada parte por parte, com teste em amostra.</p><p><a href="{{RAIZ}}encontros/encontro-02/index.html#formulas">Ver o modelo →</a></p></div>
-      <div class="cartao"><h3>{i:broom} Normalizar a base</h3><p>Encontro 2: o Claude monta a tabela de-para a partir da lista do ÚNICO, e um plano de normalização coluna por coluna.</p><p><a href="{{RAIZ}}encontros/encontro-02/index.html#formulas">Ver o modelo →</a></p></div>
+      <div class="cartao"><h3>{i:broom} Normalizar a base</h3><p>Encontro 2: o Claude monta a tabela de-para a partir da lista do UNIQUE, e um plano de normalização coluna por coluna.</p><p><a href="{{RAIZ}}encontros/encontro-02/index.html#formulas">Ver o modelo →</a></p></div>
       <div class="cartao"><h3>{i:trend} Do resumo ao gráfico</h3><p>Encontro 3: passo a passo do gráfico no Google Planilhas, rascunho na conversa e revisão pela lista de clareza.</p><p><a href="{{RAIZ}}encontros/encontro-03/index.html#formulas">Ver o modelo →</a></p></div>
       <div class="cartao"><h3>{i:chart} Escolher gráfico e título</h3><p>Encontro 3: tipo de gráfico pelo propósito e título que diz a conclusão.</p><p><a href="{{RAIZ}}encontros/encontro-03/index.html#formulas">Ver o modelo →</a></p></div>
       <div class="cartao"><h3>{i:check} Revisar conclusões</h3><p>Encontro 4: conferir se cada conclusão é sustentada pelos números.</p><p><a href="{{RAIZ}}encontros/encontro-04/index.html#formulas">Ver o modelo →</a></p></div>

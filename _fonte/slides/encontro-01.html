@@ -166,7 +166,7 @@
 <section class="slide" data-n="08" data-rot="tipo 2" data-titulo="Formatação inconsistente">
   <div class="g64">
     <div style="display:grid;gap:12px">
-      <pre data-arq="quantas lojas?"><code>=ÚNICO(C2:C247)</code></pre>
+      <pre data-arq="quantas lojas?"><code>=UNIQUE(C2:C247)</code></pre>
       <table class="tab-dados">
         <tr><td>Boa Viagem</td><td class="erro">boa viagem</td><td class="erro">Boa Viagem␣</td><td class="erro">␣Boa viagem</td></tr>
         <tr><td>Casa Forte</td><td class="erro">CASA FORTE</td><td>Olinda</td><td class="erro">Olinda␣</td></tr>
@@ -174,7 +174,7 @@
         <tr><td>Online</td><td></td><td></td><td></td></tr>
       </table>
     </div>
-    <div class="card lj"><span class="bola">{i:alert}</span><h3>13 valores para 6 lojas</h3><p>Para a planilha, “Olinda” e “Olinda␣” são lojas diferentes. A tabela dinâmica separa o faturamento.</p><p class="pq suave">␣ = espaço sobrando</p></div>
+    <div class="card lj"><span class="bola">{i:alert}</span><h3>13 valores para 6 lojas</h3><p>Para a planilha, “Olinda” e “Olinda␣” são lojas diferentes. A tabela dinâmica separa o faturamento.</p><p class="pq suave">␣ = espaço sobrando · UNIQUE fica com o nome em inglês, mesmo no Planilhas em português</p></div>
   </div>
   <div class="callout"><span class="bola">{i:eye}</span><span>Também conta: data gravada como texto (<code>16.10.2025</code>) e valor como texto (<code>R$ 59,80</code>). Dica: texto fica alinhado à <b>esquerda</b>.</span></div>
 </section>
@@ -207,7 +207,7 @@
     <tr><th>Ferramenta</th><th>Onde</th><th>Encontra</th></tr>
     <tr><td>Filtro</td><td>Dados → Criar um filtro</td><td>grafias diferentes, vazios (a setinha lista os valores)</td></tr>
     <tr><td>Ordenar</td><td>Dados → Classificar</td><td>valores extremos: negativos, enormes, datas estranhas</td></tr>
-    <tr><td><code>ÚNICO</code></td><td>fórmula</td><td>quantos valores diferentes existem</td></tr>
+    <tr><td><code>UNIQUE</code></td><td>fórmula</td><td>quantos valores diferentes existem</td></tr>
     <tr><td><code>CONT.SE</code></td><td>fórmula</td><td>IDs repetidos</td></tr>
     <tr><td><code>CONTAR.VAZIO</code></td><td>fórmula</td><td>quantos vazios por coluna</td></tr>
   </table>
@@ -218,13 +218,13 @@
   <div class="g64">
     <div class="passos">
       <div class="passo az"><span class="bola">{i:sheet}</span><span><b>D01</b> Conheça a base · <b>D02</b> Proteja o original</span></div>
-      <div class="passo lj"><span class="bola">{i:text}</span><span><b>D03</b> Quantas lojas? (<code>ÚNICO</code>)</span></div>
+      <div class="passo lj"><span class="bola">{i:text}</span><span><b>D03</b> Quantas lojas? (<code>UNIQUE</code>)</span></div>
       <div class="passo vd"><span class="bola">{i:copy}</span><span><b>D04</b> Caça às duplicatas (<code>CONT.SE</code>)</span></div>
       <div class="passo rx"><span class="bola">{i:question}</span><span><b>D05</b> Onde faltam dados · <b>D06</b> Valores impossíveis</span></div>
     </div>
     <div class="card navy"><span class="tag">35 min</span><h3>Anote tudo</h3><p>Tipo, coluna, um ID de exemplo e quantas linhas. Cada atividade tem um “Confira” na página do encontro.</p></div>
   </div>
-  <div class="notas">1:05–1:40 · Circular pelas duplas. Pontos de checagem: 13 lojas no ÚNICO; 6 duplicatas; 3/2/3 vazios; 2 de cada erro de registro.</div>
+  <div class="notas">1:05–1:40 · Circular pelas duplas. Pontos de checagem: 13 lojas no UNIQUE; 6 duplicatas; 3/2/3 vazios; 2 de cada erro de registro.</div>
 </section>
 
 <section class="slide quiz" data-rot="quiz" data-titulo="“Cartao de credito” e “Cartão de crédito” na mesma coluna. Que problema é?">
@@ -293,7 +293,7 @@
 
 <section class="slide" data-n="17" data-rot="conferir" data-titulo="A IA disse. E agora?">
   <div class="g2">
-    <div class="card lj"><span class="bola">{i:alert}</span><h3>Um erro comum</h3><p>Sem saber que sua planilha está em português, a IA responde:</p><pre><code>=SUM(M2:M247, 0)</code></pre><p>Na sua planilha: <b>#NOME?</b> (SUM e vírgula são do padrão em inglês).</p></div>
+    <div class="card lj"><span class="bola">{i:alert}</span><h3>Um erro comum</h3><p>Sem saber que sua planilha está em português, a IA responde:</p><pre><code>=SUM(M2:M247, 0)</code></pre><p>Na sua planilha: <b>#NAME?</b> (SUM e vírgula são do padrão em inglês).</p></div>
     <div class="card vd"><span class="bola">{i:check}</span><h3>Como conferir</h3><ul class="lista pq"><li>Teste a fórmula em <b>5 a 10 linhas</b>, com e sem problema</li><li>Escolha <b>uma afirmação</b> da resposta e procure na planilha</li><li>Peça: “mostre exatamente qual valor indica isso”</li><li>Não bateu? Registre o erro: no projeto, isso vale ponto</li></ul></div>
   </div>
 </section>
@@ -317,7 +317,7 @@
     <div class="virar"><div><div class="frente">duplicata</div><div class="verso">registro repetido; infla totais</div></div></div>
     <div class="virar"><div><div class="frente">“Olinda ”</div><div class="verso">formatação inconsistente (espaço sobrando)</div></div></div>
     <div class="virar"><div><div class="frente">quantidade −2</div><div class="verso">erro de registro: impossível pelo negócio</div></div></div>
-    <div class="virar"><div><div class="frente">ÚNICO</div><div class="verso">lista os valores sem repetição</div></div></div>
+    <div class="virar"><div><div class="frente">UNIQUE</div><div class="verso">lista os valores sem repetição</div></div></div>
     <div class="virar"><div><div class="frente">prompt</div><div class="verso">contexto + tarefa + formato + cuidados</div></div></div>
     <div class="virar"><div><div class="frente">LGPD</div><div class="verso">sem nome, e-mail ou telefone na IA</div></div></div>
   </div>

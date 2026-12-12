@@ -27,7 +27,7 @@
     <a class="marca" href="../../index.html"><img src="../../assets/img/treina-recife.png" alt="Treina Recife">
       <span>Dados com IA<small>Prof. Rodrigo Lyra · Treina Recife</small></span></a>
     <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu ☰</button>
-    <nav class="menu" id="menu" aria-label="Principal"><a href="../../index.html">Início</a><a href="../../antes-do-curso.html">Antes do curso</a><a href="../../encontros/index.html" aria-current="page">Encontros</a><a href="../../projeto.html">Projeto</a><a href="../../quiz.html">Quiz</a><a href="../../recursos.html">Recursos</a></nav>
+    <nav class="menu" id="menu" aria-label="Principal"><a href="../../index.html">Início</a><a href="../../antes-do-curso.html">Antes do curso</a><a href="../../encontros/index.html" aria-current="page">Encontros</a><a href="../../projeto.html">Projeto</a><a href="../../graficos.html">Gráficos</a><a href="../../quiz.html">Quiz</a><a href="../../recursos.html">Recursos</a></nav>
     <div class="tema" role="group" aria-label="Tema de cores">
       <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
       <button type="button" data-tema="escuro" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
@@ -55,14 +55,15 @@
 <div class="conteudo">
   <section id="vimos"><h2>O que vimos no encontro</h2>
     <div class="frase"><span class="lamp">💡</span><div><strong>Em uma frase</strong><p>Dado sujo é como feijão antes de catar: dá para cozinhar, mas alguém vai morder uma pedra. Diagnosticar é catar o feijão antes de pôr na panela.</p></div></div>
-    <ul class="vimos"><li><b>Dado</b> é o registro bruto; <b>informação</b> é o dado organizado que responde a uma pergunta</li><li>Estrutura tabular: <b>uma linha por registro</b>, <b>uma coluna por variável</b> e um só tipo de dado por coluna</li><li>O <b>dicionário de dados</b> diz o que cada coluna significa (está na aba Leia-me das bases)</li><li>Regra de ouro: <b>nunca altere o original</b>. Duplique a aba e trabalhe na cópia</li><li>Os quatro tipos de problema: <b>duplicatas</b>, <b>formatação inconsistente</b>, <b>valores ausentes</b> e <b>erros de registro</b></li><li>Ferramentas de diagnóstico: filtro, ordenar, <code>ÚNICO</code>, <code>CONT.SE</code> e <code>CONTAR.VAZIO</code></li><li>Prompt bom tem quatro partes: <b>contexto</b>, <b>tarefa</b>, <b>formato</b> da resposta e <b>cuidados</b></li><li>LGPD: nome, e-mail e telefone são dados pessoais. Antes de usar IA, <b>remova ou troque por códigos</b> e envie só o necessário</li><li>A IA erra fórmulas e contas: <b>toda resposta é conferida</b> em uma amostra antes de ser usada</li></ul></section>
+    <ul class="vimos"><li><b>Dado</b> é o registro bruto; <b>informação</b> é o dado organizado que responde a uma pergunta</li><li>Estrutura tabular: <b>uma linha por registro</b>, <b>uma coluna por variável</b> e um só tipo de dado por coluna</li><li>O <b>dicionário de dados</b> diz o que cada coluna significa (está na aba Leia-me das bases)</li><li>Regra de ouro: <b>nunca altere o original</b>. Duplique a aba e trabalhe na cópia</li><li>Os quatro tipos de problema: <b>duplicatas</b>, <b>formatação inconsistente</b>, <b>valores ausentes</b> e <b>erros de registro</b></li><li>Ferramentas de diagnóstico: filtro, ordenar, <code>UNIQUE</code>, <code>CONT.SE</code> e <code>CONTAR.VAZIO</code></li><li>Algumas funções do Google Planilhas ficam com o nome em inglês mesmo em português, como <code>UNIQUE</code> e <code>COUNTUNIQUE</code>. Os códigos de erro também: <code>#NAME?</code>, <code>#VALUE!</code>, <code>#REF!</code>, <code>#N/A</code></li><li>Prompt bom tem quatro partes: <b>contexto</b>, <b>tarefa</b>, <b>formato</b> da resposta e <b>cuidados</b></li><li>LGPD: nome, e-mail e telefone são dados pessoais. Antes de usar IA, <b>remova ou troque por códigos</b> e envie só o necessário</li><li>A IA erra fórmulas e contas: <b>toda resposta é conferida</b> em uma amostra antes de ser usada</li></ul></section>
   <section id="formulas"><h2>Fórmulas e prompts do encontro</h2>
     <p>As fórmulas estão no padrão do <strong>Google Planilhas em português</strong>: nomes de funções em português e <code>;</code> separando os argumentos. Os prompts são modelos para colar no Claude: troque o que está entre colchetes e <strong>nunca</strong> cole dados pessoais.</p>
     <h3><span class="etq-formula">fórmula</span> Quais valores diferentes existem na coluna Loja?</h3>
-<pre><code>=ÚNICO(C2:C247)</code></pre>
-<p class="obs">A rede tem 6 lojas. Se aparecerem mais de 6 valores, há formatação inconsistente.</p>
+<pre><code>=UNIQUE(C2:C247)</code></pre>
+<p class="obs">A rede tem 6 lojas. Se aparecerem mais de 6 valores, há formatação inconsistente. Atenção: no Google Planilhas, mesmo em português, essa função mantém o nome em inglês (UNIQUE). Escrever ÚNICO dá o erro #NAME?.</p>
 <h3><span class="etq-formula">fórmula</span> Quantos valores diferentes, em número</h3>
-<pre><code>=CONT.VALORES(ÚNICO(C2:C247))</code></pre>
+<pre><code>=CONT.VALORES(UNIQUE(C2:C247))</code></pre>
+<p class="obs">Também funciona =COUNTUNIQUE(C2:C247), outra função que fica com o nome em inglês.</p>
 <h3><span class="etq-formula">fórmula</span> Marcar IDs repetidos (coluna auxiliar)</h3>
 <pre><code>=CONT.SE($A$2:$A$247;A2)</code></pre>
 <p class="obs">Resultado 2 ou mais: o ID aparece mais de uma vez. Use o filtro nessa coluna para ver só os repetidos.</p>
@@ -96,7 +97,7 @@ Cuidados: não invente linhas que não estão na amostra. Se não tiver certeza,
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="D03">
-  <div><span class="cod">D03</span><strong>Quantas lojas a rede tem?</strong><p>A rede tem 6 lojas (5 físicas e a Online). Numa célula vazia, use <code>=ÚNICO(C2:C247)</code> e depois <code>=CONT.VALORES(ÚNICO(C2:C247))</code>. Anote quais valores são, na verdade, a mesma loja escrita de outro jeito.</p><p class="confira">✔ <strong>Confira:</strong> aparecem 13 valores diferentes para 6 lojas.</p></div>
+  <div><span class="cod">D03</span><strong>Quantas lojas a rede tem?</strong><p>A rede tem 6 lojas (5 físicas e a Online). Numa célula vazia, use <code>=UNIQUE(C2:C247)</code> e depois <code>=CONT.VALORES(UNIQUE(C2:C247))</code>. Anote quais valores são, na verdade, a mesma loja escrita de outro jeito.</p><p class="confira">✔ <strong>Confira:</strong> aparecem 13 valores diferentes para 6 lojas.</p></div>
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="D04">
@@ -137,7 +138,7 @@ Cuidados: não invente linhas que não estão na amostra. Se não tiver certeza,
     <li><strong>Analise e comunique.</strong> Tabela dinâmica para os números, gráfico para mostrar e uma frase com a conclusão.</li></ol>
   </section>
   <section id="travou"><h2>Travou? Faça nesta ordem</h2>
-    <ol><li><strong>Leia a mensagem de erro.</strong> <code>#NOME?</code>: nome de função errado (em inglês, sem acento ou com <code>,</code> no lugar de <code>;</code>). <code>#VALOR!</code>: a fórmula recebeu texto onde esperava número. <code>#REF!</code>: a referência aponta para uma célula que não existe mais. <code>#N/D</code>: a busca não encontrou o valor.</li>
+    <ol><li><strong>Leia a mensagem de erro</strong> (o Google Planilhas mostra os códigos em inglês). <code>#NAME?</code>: nome de função errado (em inglês quando deveria ser em português, ou o contrário, como em <code>UNIQUE</code>; sem acento; ou <code>,</code> no lugar de <code>;</code>). <code>#VALUE!</code>: a fórmula recebeu texto onde esperava número. <code>#REF!</code>: a referência aponta para uma célula que não existe mais. <code>#N/A</code>: a busca não encontrou o valor.</li>
     <li><strong>Peça ao Claude para explicar.</strong> Cole a fórmula e a mensagem de erro, diga que usa o Google Planilhas em português e peça a explicação, não só a correção. Sem dados pessoais.</li>
     <li><strong>Compare com os slides e pergunte no grupo da turma.</strong> Mande o print da fórmula e do erro e conte o que você já tentou.</li></ol>
   </section>

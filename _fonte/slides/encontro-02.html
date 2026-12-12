@@ -83,12 +83,12 @@
 <section class="slide" data-n="05" data-rot="normalizar com IA" data-titulo="O Claude monta a tabela de-para">
   <div class="g2">
     <div class="passos">
-      <div class="passo az"><span class="bola">{i:list}</span><span><code>=ÚNICO(C2:C247)</code>: as 13 grafias da coluna</span><span class="num">1</span></div>
+      <div class="passo az"><span class="bola">{i:list}</span><span><code>=UNIQUE(C2:C247)</code>: as 13 grafias da coluna</span><span class="num">1</span></div>
       <div class="passo lj"><span class="bola">{i:spark}</span><span>Cole a lista no Claude com os <b>6 valores oficiais</b></span><span class="num">2</span></div>
       <div class="passo vd"><span class="bola">{i:check}</span><span>Confira: 13 linhas, só valores oficiais, nenhum REVISAR</span><span class="num">3</span></div>
       <div class="passo rx"><span class="bola">{i:sheet}</span><span>Cole na aba DePara e use o <code>PROCV</code></span><span class="num">4</span></div>
     </div>
-    <pre class="prompt"><code>Google Planilhas em português. A coluna Loja deveria ter só: Boa Viagem, Casa Forte, Olinda, Jaboatão, Caruaru, Online. Abaixo, os valores que o ÚNICO encontrou. Monte um de-para em duas colunas separadas por tabulação: Valor encontrado | Valor padronizado. Use só os valores oficiais; na dúvida, escreva REVISAR.</code></pre>
+    <pre class="prompt"><code>Google Planilhas em português. A coluna Loja deveria ter só: Boa Viagem, Casa Forte, Olinda, Jaboatão, Caruaru, Online. Abaixo, os valores que o UNIQUE encontrou. Monte um de-para em duas colunas separadas por tabulação: Valor encontrado | Valor padronizado. Use só os valores oficiais; na dúvida, escreva REVISAR.</code></pre>
   </div>
   <div class="callout"><span class="bola">{i:shield}</span><span>Só vai para a IA a <b>lista de valores da coluna</b>, não a base. Sem dados pessoais e com pouco texto: economiza o limite do plano gratuito.</span></div>
   <div class="notas">Demonstrar ao vivo com a coluna Loja; as duplas repetem com Categoria e Pagamento (L03). O prompt completo, com formato e cuidados, está na página do encontro. Há também o prompt “Plano de normalização da base inteira”, para quem quiser um roteiro coluna por coluna.</div>
@@ -126,7 +126,7 @@
 
 <section class="slide" data-n="09" data-rot="armadilha" data-titulo="Quando a IA responde em “inglês”">
   <div class="vs">
-    <div class="ruim"><h3>{i:x} Prompt sem contexto</h3><pre><code>=VALUE(SUBSTITUTE(M2, "R$", ""))</code></pre><p class="pq">Na planilha em português: <b>#NOME?</b> ou #ERRO! de análise</p></div>
+    <div class="ruim"><h3>{i:x} Prompt sem contexto</h3><pre><code>=VALUE(SUBSTITUTE(M2, "R$", ""))</code></pre><p class="pq">Na planilha em português: <b>#NAME?</b> ou #ERROR! de análise</p></div>
     <div class="bom"><h3>{i:check} Com “Google Planilhas em português”</h3><pre><code>=VALOR(SUBSTITUIR(M2;"R$";""))</code></pre><p class="pq">Nomes em português e <code>;</code> entre os argumentos</p></div>
   </div>
   <div class="notas">Demonstração ao vivo (atividade L11): pedir a mesma fórmula sem e com o contexto. A resposta da IA pode variar de uma vez para outra.</div>
@@ -198,7 +198,7 @@
   <div class="g4">
     <div class="card az"><span class="tag">Linhas</span><h3>Agrupar por…</h3><p>Loja, Categoria, Mês</p></div>
     <div class="card lj"><span class="tag">Colunas</span><h3>…e cruzar com</h3><p>Status, Canal (opcional)</p></div>
-    <div class="card vd"><span class="tag">Valores</span><h3>Calcular</h3><p>SOMA, MÉDIA, CONT de Valor_Total</p></div>
+    <div class="card vd"><span class="tag">Valores</span><h3>Calcular</h3><p>SUM, AVERAGE, COUNTA de Valor_Total</p></div>
     <div class="card navy"><span class="tag">Filtros</span><h3>Só considerar</h3><p>Status = Concluído</p></div>
   </div>
   <div class="callout"><span class="bola">{i:bulb}</span><span>Ela <b>resume</b> 240 linhas em poucas, sem nenhuma fórmula. E não altera a base.</span></div>
@@ -208,9 +208,9 @@
   <div class="passos">
     <div class="passo az"><span class="bola">{i:grid}</span><span>Clique em qualquer célula da base limpa</span><span class="num">1</span></div>
     <div class="passo lj"><span class="bola">{i:pivot}</span><span><b>Inserir → Tabela dinâmica</b> → Nova página → Criar</span><span class="num">2</span></div>
-    <div class="passo vd"><span class="bola">{i:list}</span><span>Linhas: <b>Loja</b> · Valores: <b>Valor_Total</b> (SOMA)</span><span class="num">3</span></div>
+    <div class="passo vd"><span class="bola">{i:list}</span><span>Linhas: <b>Loja</b> · Valores: <b>Valor_Total</b> (SUM)</span><span class="num">3</span></div>
     <div class="passo rx"><span class="bola">{i:filter}</span><span>Filtros: <b>Status</b> → só Concluído</span><span class="num">4</span></div>
-    <div class="passo vm"><span class="bola">{i:sort}</span><span>Em Linhas → Classificar por SOMA de Valor_Total, decrescente</span><span class="num">5</span></div>
+    <div class="passo vm"><span class="bola">{i:sort}</span><span>Em Linhas → Classificar por SUM de Valor_Total, decrescente</span><span class="num">5</span></div>
   </div>
 </section>
 
@@ -253,7 +253,7 @@
     </div>
     <div class="card lj"><span class="bola">{i:bulb}</span><h3>Leia com cuidado</h3><p>Dezembro vendeu mais itens que março, mas faturou bem menos: o <b>ticket médio</b> foi baixo.</p></div>
   </div>
-  <div class="notas">Ticket médio = MÉDIA de Valor_Total (por item). Itens = CONT de ID_Pedido. Mostrar os 12 meses na tabela da turma; o slide traz só três para a discussão.</div>
+  <div class="notas">Ticket médio = AVERAGE de Valor_Total (por item). Itens = COUNTA de ID_Pedido. Mostrar os 12 meses na tabela da turma; o slide traz só três para a discussão.</div>
 </section>
 
 <section class="slide" data-rot="mão na massa" data-titulo="Perguntas para a tabela dinâmica">

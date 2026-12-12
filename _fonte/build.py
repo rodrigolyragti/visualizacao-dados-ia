@@ -52,6 +52,7 @@ MENU = [
     ("Antes do curso", "antes-do-curso.html"),
     ("Encontros", PASTA + "/index.html"),
     ("Projeto", "projeto.html"),
+    ("Gráficos", "graficos.html"),
     ("Quiz", "quiz.html"),
     ("Recursos", "recursos.html"),
 ]
@@ -383,7 +384,7 @@ for i, a in enumerate(AULAS):
     <li><strong>Analise e comunique.</strong> Tabela dinâmica para os números, gráfico para mostrar e uma frase com a conclusão.</li></ol>
   </section>
   <section id="travou"><h2>Travou? Faça nesta ordem</h2>
-    <ol><li><strong>Leia a mensagem de erro.</strong> <code>#NOME?</code>: nome de função errado (em inglês, sem acento ou com <code>,</code> no lugar de <code>;</code>). <code>#VALOR!</code>: a fórmula recebeu texto onde esperava número. <code>#REF!</code>: a referência aponta para uma célula que não existe mais. <code>#N/D</code>: a busca não encontrou o valor.</li>
+    <ol><li><strong>Leia a mensagem de erro</strong> (o Google Planilhas mostra os códigos em inglês). <code>#NAME?</code>: nome de função errado (em inglês quando deveria ser em português, ou o contrário, como em <code>UNIQUE</code>; sem acento; ou <code>,</code> no lugar de <code>;</code>). <code>#VALUE!</code>: a fórmula recebeu texto onde esperava número. <code>#REF!</code>: a referência aponta para uma célula que não existe mais. <code>#N/A</code>: a busca não encontrou o valor.</li>
     <li><strong>Peça ao Claude para explicar.</strong> Cole a fórmula e a mensagem de erro, diga que usa o Google Planilhas em português e peça a explicação, não só a correção. Sem dados pessoais.</li>
     <li><strong>Compare com os slides e pergunte no grupo da turma.</strong> Mande o print da fórmula e do erro e conte o que você já tentou.</li></ol>
   </section>

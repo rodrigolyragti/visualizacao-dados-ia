@@ -27,7 +27,7 @@
     <a class="marca" href="../../index.html"><img src="../../assets/img/treina-recife.png" alt="Treina Recife">
       <span>Dados com IA<small>Prof. Rodrigo Lyra · Treina Recife</small></span></a>
     <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu ☰</button>
-    <nav class="menu" id="menu" aria-label="Principal"><a href="../../index.html">Início</a><a href="../../antes-do-curso.html">Antes do curso</a><a href="../../encontros/index.html" aria-current="page">Encontros</a><a href="../../projeto.html">Projeto</a><a href="../../quiz.html">Quiz</a><a href="../../recursos.html">Recursos</a></nav>
+    <nav class="menu" id="menu" aria-label="Principal"><a href="../../index.html">Início</a><a href="../../antes-do-curso.html">Antes do curso</a><a href="../../encontros/index.html" aria-current="page">Encontros</a><a href="../../projeto.html">Projeto</a><a href="../../graficos.html">Gráficos</a><a href="../../quiz.html">Quiz</a><a href="../../recursos.html">Recursos</a></nav>
     <div class="tema" role="group" aria-label="Tema de cores">
       <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
       <button type="button" data-tema="escuro" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
@@ -73,7 +73,7 @@ Cuidados: não recalcule nada que não esteja na tabela. Se faltar informação,
     <p>Faça pelo menos as 6 obrigatórias. As marcadas com ★ são opcionais, para quem quer ir além. A marcação não vale nota: serve só para você acompanhar seu progresso.</p>
     <div class="dica"><strong>Base deste encontro:</strong> a planilha modelo do projeto, com a base das Lojas Baobá 2026 na aba Original: <a href="../../downloads/modelo-projeto.xlsx" download>modelo-projeto.xlsx</a>. No Google Drive: <em>Novo → Upload de arquivo</em>, depois clique com o botão direito no arquivo → <em>Abrir com → Planilhas Google</em>.</div>
 <ul class="ex-lista"><li class="ex" data-ex="P01">
-  <div><span class="cod">P01</span><strong>Base limpa</strong><p>Termine a limpeza na aba <b>Base limpa</b>, sem mexer na aba Original. Use as mesmas técnicas do Encontro 2.</p><p class="confira">✔ <strong>Confira:</strong> <code>ÚNICO</code> nas colunas de texto mostra só valores padronizados e não sobram linhas repetidas.</p></div>
+  <div><span class="cod">P01</span><strong>Base limpa</strong><p>Termine a limpeza na aba <b>Base limpa</b>, sem mexer na aba Original. Use as mesmas técnicas do Encontro 2.</p><p class="confira">✔ <strong>Confira:</strong> <code>UNIQUE</code> nas colunas de texto mostra só valores padronizados e não sobram linhas repetidas.</p></div>
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="P02">
@@ -102,7 +102,7 @@ Cuidados: não recalcule nada que não esteja na tabela. Se faltar informação,
 </li></ul>
   </section>
   <section id="quiz"><h2>Quiz do encontro</h2>
-    <p>Teste o que ficou do encontro com 8 perguntas de múltipla escolha, verdadeiro ou falso e leitura de fórmula. Cada resposta vem com a explicação.</p>
+    <p>Teste o que ficou do encontro com 12 perguntas de múltipla escolha, verdadeiro ou falso e leitura de fórmula. Cada resposta vem com a explicação.</p>
     <p><a class="botao primario" href="../../quiz.html#encontro-04">Fazer o quiz do encontro 04 →</a></p>
   </section>
   <section id="metodo"><h2>O método em cinco passos</h2>
@@ -114,7 +114,7 @@ Cuidados: não recalcule nada que não esteja na tabela. Se faltar informação,
     <li><strong>Analise e comunique.</strong> Tabela dinâmica para os números, gráfico para mostrar e uma frase com a conclusão.</li></ol>
   </section>
   <section id="travou"><h2>Travou? Faça nesta ordem</h2>
-    <ol><li><strong>Leia a mensagem de erro.</strong> <code>#NOME?</code>: nome de função errado (em inglês, sem acento ou com <code>,</code> no lugar de <code>;</code>). <code>#VALOR!</code>: a fórmula recebeu texto onde esperava número. <code>#REF!</code>: a referência aponta para uma célula que não existe mais. <code>#N/D</code>: a busca não encontrou o valor.</li>
+    <ol><li><strong>Leia a mensagem de erro</strong> (o Google Planilhas mostra os códigos em inglês). <code>#NAME?</code>: nome de função errado (em inglês quando deveria ser em português, ou o contrário, como em <code>UNIQUE</code>; sem acento; ou <code>,</code> no lugar de <code>;</code>). <code>#VALUE!</code>: a fórmula recebeu texto onde esperava número. <code>#REF!</code>: a referência aponta para uma célula que não existe mais. <code>#N/A</code>: a busca não encontrou o valor.</li>
     <li><strong>Peça ao Claude para explicar.</strong> Cole a fórmula e a mensagem de erro, diga que usa o Google Planilhas em português e peça a explicação, não só a correção. Sem dados pessoais.</li>
     <li><strong>Compare com os slides e pergunte no grupo da turma.</strong> Mande o print da fórmula e do erro e conte o que você já tentou.</li></ol>
   </section>

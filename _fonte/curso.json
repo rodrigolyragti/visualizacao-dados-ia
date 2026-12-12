@@ -21,7 +21,8 @@
         "O <b>dicionário de dados</b> diz o que cada coluna significa (está na aba Leia-me das bases)",
         "Regra de ouro: <b>nunca altere o original</b>. Duplique a aba e trabalhe na cópia",
         "Os quatro tipos de problema: <b>duplicatas</b>, <b>formatação inconsistente</b>, <b>valores ausentes</b> e <b>erros de registro</b>",
-        "Ferramentas de diagnóstico: filtro, ordenar, <code>ÚNICO</code>, <code>CONT.SE</code> e <code>CONTAR.VAZIO</code>",
+        "Ferramentas de diagnóstico: filtro, ordenar, <code>UNIQUE</code>, <code>CONT.SE</code> e <code>CONTAR.VAZIO</code>",
+        "Algumas funções do Google Planilhas ficam com o nome em inglês mesmo em português, como <code>UNIQUE</code> e <code>COUNTUNIQUE</code>. Os códigos de erro também: <code>#NAME?</code>, <code>#VALUE!</code>, <code>#REF!</code>, <code>#N/A</code>",
         "Prompt bom tem quatro partes: <b>contexto</b>, <b>tarefa</b>, <b>formato</b> da resposta e <b>cuidados</b>",
         "LGPD: nome, e-mail e telefone são dados pessoais. Antes de usar IA, <b>remova ou troque por códigos</b> e envie só o necessário",
         "A IA erra fórmulas e contas: <b>toda resposta é conferida</b> em uma amostra antes de ser usada"
@@ -29,12 +30,13 @@
       "codigos": [
         {
           "titulo": "Quais valores diferentes existem na coluna Loja?",
-          "codigo": "=ÚNICO(C2:C247)",
-          "obs": "A rede tem 6 lojas. Se aparecerem mais de 6 valores, há formatação inconsistente."
+          "codigo": "=UNIQUE(C2:C247)",
+          "obs": "A rede tem 6 lojas. Se aparecerem mais de 6 valores, há formatação inconsistente. Atenção: no Google Planilhas, mesmo em português, essa função mantém o nome em inglês (UNIQUE). Escrever ÚNICO dá o erro #NAME?."
         },
         {
           "titulo": "Quantos valores diferentes, em número",
-          "codigo": "=CONT.VALORES(ÚNICO(C2:C247))"
+          "codigo": "=CONT.VALORES(UNIQUE(C2:C247))",
+          "obs": "Também funciona =COUNTUNIQUE(C2:C247), outra função que fica com o nome em inglês."
         },
         {
           "titulo": "Marcar IDs repetidos (coluna auxiliar)",
@@ -107,13 +109,13 @@
         "<b>Dados → Limpeza de dados → Remover cópias</b> apaga linhas repetidas (confira quantas foram removidas)",
         "<b>Dados → Limpeza de dados → Cortar espaços em branco</b> e a função <code>ARRUMAR</code> tiram espaços sobrando",
         "Padronizar texto: <code>PRI.MAIÚSCULA</code>, <b>Localizar e substituir</b> (<kbd>Ctrl</kbd>+<kbd>H</kbd>) ou uma tabela de-para com <code>PROCV</code>",
-        "<b>Normalizar com IA</b>: cole no Claude a lista do <code>ÚNICO</code> (sem dados pessoais) e peça a <b>tabela de-para</b> pronta; confira se cada valor foi levado para um valor oficial e se nada foi inventado",
+        "<b>Normalizar com IA</b>: cole no Claude a lista do <code>UNIQUE</code> (sem dados pessoais) e peça a <b>tabela de-para</b> pronta; confira se cada valor foi levado para um valor oficial e se nada foi inventado",
         "Datas gravadas como texto viram datas com <code>DATA</code>, <code>ESQUERDA</code>, <code>EXT.TEXTO</code> e <code>DIREITA</code>",
         "Números gravados como texto (“R$ 59,80”) viram números com <code>SUBSTITUIR</code> e <code>VALOR</code>",
         "Valor ausente pede uma decisão registrada: <b>recalcular</b> (quando dá), <b>“Não informado”</b> (quando não dá) ou excluir (último caso)",
         "Erro de registro se encontra com <b>regra de negócio</b>: quantidade negativa, preço fora da tabela, ano impossível, total que não confere",
         "Fórmula do Claude é <b>testada em 5 a 10 linhas</b> antes de ir para a base toda. Depois, <b>Colar especial → Somente valores</b>",
-        "<b>Tabela dinâmica</b>: Linhas, Colunas, Valores (SOMA, MÉDIA, CONT) e Filtros. Faturamento só com <b>Status = Concluído</b>",
+        "<b>Tabela dinâmica</b>: Linhas, Colunas, Valores (no “Resumir por”, os nomes aparecem em inglês: <b>SUM</b> soma, <b>AVERAGE</b> média, <b>COUNTA</b> conta) e Filtros. Faturamento só com <b>Status = Concluído</b>",
         "Proporção: em Valores, <b>Mostrar como → % do total geral</b>. Variação no tempo: coluna auxiliar com <code>MÊS</code>"
       ],
       "codigos": [
@@ -159,8 +161,8 @@
         {
           "titulo": "Normalizar uma coluna: o Claude monta a tabela de-para",
           "tipo": "prompt",
-          "codigo": "Contexto: uso o Google Planilhas em português do Brasil. A coluna Loja da minha base deveria ter só estes 6 valores oficiais: Boa Viagem, Casa Forte, Olinda, Jaboatão, Caruaru, Online. Com =ÚNICO(C2:C247) encontrei os valores listados abaixo.\n\nTarefa: monte uma tabela de-para que leve cada valor encontrado para um dos valores oficiais.\n\nFormato: duas colunas separadas por tabulação, sem texto antes ou depois: Valor encontrado | Valor padronizado. Uma linha para cada valor encontrado, inclusive os que já estão certos.\n\nCuidados: na segunda coluna, use só os valores oficiais. Se um valor não tiver correspondência clara, escreva REVISAR em vez de adivinhar.\n\n[cole aqui a lista que o ÚNICO devolveu]",
-          "obs": "Cole a resposta na aba DePara (colunas A e B) e use a fórmula de-para acima. Confira: a tabela tem o mesmo número de linhas que o ÚNICO? Algum valor oficial foi inventado? Depois de aplicar, o ÚNICO mostra só os valores oficiais? Serve igual para Categoria e Pagamento, trocando a lista de valores oficiais."
+          "codigo": "Contexto: uso o Google Planilhas em português do Brasil. A coluna Loja da minha base deveria ter só estes 6 valores oficiais: Boa Viagem, Casa Forte, Olinda, Jaboatão, Caruaru, Online. Com =UNIQUE(C2:C247) encontrei os valores listados abaixo.\n\nTarefa: monte uma tabela de-para que leve cada valor encontrado para um dos valores oficiais.\n\nFormato: duas colunas separadas por tabulação, sem texto antes ou depois: Valor encontrado | Valor padronizado. Uma linha para cada valor encontrado, inclusive os que já estão certos.\n\nCuidados: na segunda coluna, use só os valores oficiais. Se um valor não tiver correspondência clara, escreva REVISAR em vez de adivinhar.\n\n[cole aqui a lista que o UNIQUE devolveu]",
+          "obs": "Cole a resposta na aba DePara (colunas A e B) e use a fórmula de-para acima. Confira: a tabela tem o mesmo número de linhas que o UNIQUE? Algum valor oficial foi inventado? Depois de aplicar, o UNIQUE mostra só os valores oficiais? Serve igual para Categoria e Pagamento, trocando a lista de valores oficiais."
         },
         {
           "titulo": "Plano de normalização da base inteira",
@@ -176,7 +178,7 @@
         {
           "titulo": "Pedir explicação de um erro",
           "tipo": "prompt",
-          "codigo": "No Google Planilhas em português, a fórmula abaixo deu o erro [cole o erro, ex.: #VALOR!]. Explique em linguagem simples o que causa esse erro e como corrigir. Não reescreva a fórmula inteira se uma mudança pequena resolver.\n\n[cole a fórmula]"
+          "codigo": "No Google Planilhas em português, a fórmula abaixo deu o erro [cole o erro, ex.: #VALUE!]. Explique em linguagem simples o que causa esse erro e como corrigir. Não reescreva a fórmula inteira se uma mudança pequena resolver.\n\n[cole a fórmula]"
         }
       ],
       "exercicios": [
@@ -231,7 +233,7 @@
         "<b>Tendência</b> no tempo: linha, com os meses em ordem no eixo horizontal",
         "A <a href=\"../../graficos.html\">galeria de gráficos</a> mostra 10 padrões com exemplos da base: colunas, barras, linha, colunas agrupadas, barras 100%, rosca, histograma, dispersão, indicador e tabela com escala de cores",
         "Clareza: título que diz a conclusão, eixos rotulados, barras começando no zero, barras ordenadas, uma cor de destaque, nada de 3D",
-        "No Google Planilhas: selecione os dados → <b>Inserir → Gráfico</b> → Editor de gráficos (abas <b>Configurar</b> e <b>Personalizar</b>)",
+        "No Google Planilhas: selecione os dados → <b>Inserir → Gráfico</b> → Editor de gráficos (abas <b>Configuração</b> e <b>Personalizar</b>)",
         "Gráfico feito a partir da tabela dinâmica acompanha os filtros dela",
         "Prompts para visualizar: pedir ao Claude o <b>passo a passo do gráfico</b> no Google Planilhas, um <b>rascunho</b> desenhado na conversa e a <b>revisão</b> do gráfico pela lista de clareza",
         "O Claude ajuda a escolher o tipo e a escrever títulos, mas os números do gráfico vêm da sua planilha",
@@ -251,7 +253,7 @@
         {
           "titulo": "Do resumo ao gráfico: passo a passo no Google Planilhas",
           "tipo": "prompt",
-          "codigo": "Contexto: uso o Google Planilhas em português do Brasil. Tenho esta tabela dinâmica, sem dados pessoais:\n\n[cole a tabela, ex.: Mês | Faturamento, com os 12 meses]\n\nQuero responder à pergunta: [ex.: as vendas sobem ou caem ao longo do ano?]\n\nTarefa: diga qual gráfico usar e me guie para criá-lo no Google Planilhas.\n\nFormato: 1) tipo de gráfico e por quê, em uma frase; 2) passos em Inserir → Gráfico, na aba Configurar (tipo, eixo X, série); 3) ajustes na aba Personalizar (título que diga a conclusão, títulos dos eixos com a unidade, cor de destaque, rótulos de dados).\n\nCuidados: use só os números da tabela, sem calcular números novos. Se não tiver certeza do nome de um menu, diga que não tem certeza.",
+          "codigo": "Contexto: uso o Google Planilhas em português do Brasil. Tenho esta tabela dinâmica, sem dados pessoais:\n\n[cole a tabela, ex.: Mês | Faturamento, com os 12 meses]\n\nQuero responder à pergunta: [ex.: as vendas sobem ou caem ao longo do ano?]\n\nTarefa: diga qual gráfico usar e me guie para criá-lo no Google Planilhas.\n\nFormato: 1) tipo de gráfico e por quê, em uma frase; 2) passos em Inserir → Gráfico, na aba Configuração (tipo, eixo X, série); 3) ajustes na aba Personalizar (título que diga a conclusão, títulos dos eixos com a unidade, cor de destaque, rótulos de dados).\n\nCuidados: use só os números da tabela, sem calcular números novos. Se não tiver certeza do nome de um menu, diga que não tem certeza.",
           "obs": "Siga os passos na sua planilha. Se um menu tiver outro nome, procure pelo mais parecido e anote a diferença no Registro de IA."
         },
         {
