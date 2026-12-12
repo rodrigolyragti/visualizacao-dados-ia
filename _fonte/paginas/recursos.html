@@ -1,0 +1,110 @@
+<section class="cab-aula"><div class="container">
+  <div class="migalhas"><a href="{{RAIZ}}index.html">Início</a> · recursos</div>
+  <h1>Recursos do curso</h1>
+  <p>Bases para baixar, as fórmulas que mais usamos, modelos de prompt, o guia de gráficos e o glossário. Guarde esta página: ela serve de consulta depois do curso.</p>
+  <div class="acoes">
+    <a class="botao secundario" href="#bases">Bases</a>
+    <a class="botao secundario" href="#formulas">Fórmulas</a>
+    <a class="botao secundario" href="#prompts">Prompts</a>
+    <a class="botao secundario" href="#graficos">Gráficos</a>
+    <a class="botao secundario" href="#glossario">Glossário</a>
+  </div>
+</div></section>
+
+<div class="container" style="padding:36px 22px 60px;max-width:960px">
+  <section id="bases">
+    <h2>Bases para baixar</h2>
+    <p>Todas são da <strong>Lojas Baobá</strong>, uma rede de utilidades para o lar <strong>inventada para o curso</strong>: 5 lojas em Pernambuco e uma loja online. Nomes, e-mails e telefones são fictícios (o DDD 00 não existe). Cada arquivo tem uma aba Leia-me com o dicionário de dados.</p>
+    <div class="grade g2">
+      <div class="cartao"><h3>Nivelamento</h3><p>Tabela de estoque com 16 produtos e 6 tarefas de planilha básica.</p><p><a class="botao secundario pequeno" href="{{RAIZ}}downloads/nivelamento.xlsx" download>nivelamento.xlsx</a></p></div>
+      <div class="cartao"><h3>Base de exercício (2025)</h3><p>246 linhas com problemas inseridos de propósito. Encontros 1 e 2.</p><p><a class="botao secundario pequeno" href="{{RAIZ}}downloads/base-exercicio.xlsx" download>base-exercicio.xlsx</a></p></div>
+      <div class="cartao"><h3>Base de exercício já limpa</h3><p>240 linhas, para o Encontro 3 ou para conferir a sua limpeza.</p><p><a class="botao secundario pequeno" href="{{RAIZ}}downloads/base-exercicio-limpa.xlsx" download>base-exercicio-limpa.xlsx</a></p></div>
+      <div class="cartao"><h3>Planilha do projeto (2026)</h3><p>Base de 2026 na aba Original e as abas de trabalho do projeto integrador.</p><p><a class="botao primario pequeno" href="{{RAIZ}}downloads/modelo-projeto.xlsx" download>modelo-projeto.xlsx</a></p></div>
+    </div>
+  </section>
+
+  <section id="formulas">
+    <h2>Fórmulas essenciais</h2>
+    <p>Nomes do <strong>Google Planilhas em português</strong>, com o equivalente em inglês (útil quando a IA responde em inglês). Na planilha em português, os argumentos são separados por <code>;</code>. A lista completa está na <a href="https://support.google.com/docs/table/25273?hl=pt-BR" rel="noopener">lista de funções do Google Planilhas</a>.</p>
+    <div class="tabela-rolagem"><table class="tabela compacta">
+      <thead><tr><th>Função</th><th>Em inglês</th><th>Para que serve</th><th>Exemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>SOMA</code></td><td>SUM</td><td>Somar um intervalo</td><td><code>=SOMA(M2:M241)</code></td></tr>
+        <tr><td><code>MÉDIA</code></td><td>AVERAGE</td><td>Média de um intervalo</td><td><code>=MÉDIA(M2:M241)</code></td></tr>
+        <tr><td><code>CONT.VALORES</code></td><td>COUNTA</td><td>Contar células preenchidas</td><td><code>=CONT.VALORES(A2:A241)</code></td></tr>
+        <tr><td><code>CONTAR.VAZIO</code></td><td>COUNTBLANK</td><td>Contar células vazias</td><td><code>=CONTAR.VAZIO(D2:D241)</code></td></tr>
+        <tr><td><code>CONT.SE</code></td><td>COUNTIF</td><td>Contar o que atende a uma condição</td><td><code>=CONT.SE(C2:C241;"Olinda")</code></td></tr>
+        <tr><td><code>SOMASE</code></td><td>SUMIF</td><td>Somar o que atende a uma condição</td><td><code>=SOMASE(C2:C241;"Olinda";M2:M241)</code></td></tr>
+        <tr><td><code>ÚNICO</code></td><td>UNIQUE</td><td>Listar valores sem repetição</td><td><code>=ÚNICO(C2:C241)</code></td></tr>
+        <tr><td><code>ARRUMAR</code></td><td>TRIM</td><td>Tirar espaços sobrando</td><td><code>=ARRUMAR(C2)</code></td></tr>
+        <tr><td><code>PRI.MAIÚSCULA</code></td><td>PROPER</td><td>Primeira letra de cada palavra maiúscula</td><td><code>=PRI.MAIÚSCULA(C2)</code></td></tr>
+        <tr><td><code>SUBSTITUIR</code></td><td>SUBSTITUTE</td><td>Trocar um trecho de texto</td><td><code>=SUBSTITUIR(M2;"R$";"")</code></td></tr>
+        <tr><td><code>ESQUERDA</code> · <code>DIREITA</code> · <code>EXT.TEXTO</code></td><td>LEFT · RIGHT · MID</td><td>Recortar parte de um texto</td><td><code>=EXT.TEXTO(B2;4;2)</code></td></tr>
+        <tr><td><code>VALOR</code></td><td>VALUE</td><td>Transformar texto em número</td><td><code>=VALOR("59,80")</code></td></tr>
+        <tr><td><code>DATA</code></td><td>DATE</td><td>Montar uma data com ano, mês e dia</td><td><code>=DATA(2025;3;15)</code></td></tr>
+        <tr><td><code>ANO</code> · <code>MÊS</code> · <code>DIA</code></td><td>YEAR · MONTH · DAY</td><td>Extrair partes de uma data</td><td><code>=MÊS(B2)</code></td></tr>
+        <tr><td><code>SE</code></td><td>IF</td><td>Escolher um resultado por condição</td><td><code>=SE(J2&lt;0;ABS(J2);J2)</code></td></tr>
+        <tr><td><code>SEERRO</code></td><td>IFERROR</td><td>Valor alternativo se der erro</td><td><code>=SEERRO(PROCV(…);C2)</code></td></tr>
+        <tr><td><code>ÉCÉL.VAZIA</code> · <code>ÉNÚM</code></td><td>ISBLANK · ISNUMBER</td><td>Testar se está vazia ou se é número</td><td><code>=ÉNÚM(M2)</code></td></tr>
+        <tr><td><code>ABS</code> · <code>ARRED</code></td><td>ABS · ROUND</td><td>Valor sem sinal · arredondar</td><td><code>=ARRED(M2;2)</code></td></tr>
+        <tr><td><code>PROCV</code></td><td>VLOOKUP</td><td>Buscar um valor numa tabela</td><td><code>=PROCV(C2;DePara!A:B;2;FALSO)</code></td></tr>
+      </tbody></table></div>
+    <p class="obs">Os exemplos usam a base de exercício já limpa (linhas 2 a 241).</p>
+  </section>
+
+  <section id="prompts">
+    <h2>Modelos de prompt</h2>
+    <p>Todo prompt do curso segue quatro partes: <strong>contexto</strong> (quem você é, que ferramenta usa, o que tem), <strong>tarefa</strong> (o que quer), <strong>formato</strong> (como quer a resposta) e <strong>cuidados</strong> (o que evitar). Os modelos completos estão nas páginas dos encontros.</p>
+    <div class="grade g2">
+      <div class="cartao"><h3>{i:search} Diagnóstico</h3><p>Encontro 1: listar problemas de qualidade numa amostra anonimizada.</p><p><a href="{{RAIZ}}encontros/encontro-01/index.html#formulas">Ver o modelo →</a></p></div>
+      <div class="cartao"><h3>{i:spark} Pedir uma fórmula</h3><p>Encontro 2: fórmula em português, explicada parte por parte, com teste em amostra.</p><p><a href="{{RAIZ}}encontros/encontro-02/index.html#formulas">Ver o modelo →</a></p></div>
+      <div class="cartao"><h3>{i:broom} Normalizar a base</h3><p>Encontro 2: o Claude monta a tabela de-para a partir da lista do ÚNICO, e um plano de normalização coluna por coluna.</p><p><a href="{{RAIZ}}encontros/encontro-02/index.html#formulas">Ver o modelo →</a></p></div>
+      <div class="cartao"><h3>{i:trend} Do resumo ao gráfico</h3><p>Encontro 3: passo a passo do gráfico no Google Planilhas, rascunho na conversa e revisão pela lista de clareza.</p><p><a href="{{RAIZ}}encontros/encontro-03/index.html#formulas">Ver o modelo →</a></p></div>
+      <div class="cartao"><h3>{i:chart} Escolher gráfico e título</h3><p>Encontro 3: tipo de gráfico pelo propósito e título que diz a conclusão.</p><p><a href="{{RAIZ}}encontros/encontro-03/index.html#formulas">Ver o modelo →</a></p></div>
+      <div class="cartao"><h3>{i:check} Revisar conclusões</h3><p>Encontro 4: conferir se cada conclusão é sustentada pelos números.</p><p><a href="{{RAIZ}}encontros/encontro-04/index.html#formulas">Ver o modelo →</a></p></div>
+    </div>
+    <div class="dica"><strong>Três regras que valem para qualquer IA:</strong> (1) nada de dados pessoais; (2) diga que usa o Google Planilhas em português; (3) teste toda fórmula e confira todo número antes de usar.</div>
+  </section>
+
+  <section id="graficos">
+    <h2>Guia rápido de gráficos</h2>
+    <p>Primeiro descubra o <strong>propósito</strong> da pergunta; o tipo de gráfico vem depois.</p>
+    <p><a class="botao primario pequeno" href="{{RAIZ}}graficos.html">Abrir a galeria completa: 10 padrões com exemplos →</a></p>
+    <div class="grafico-guia">
+      <div class="cartao"><svg viewBox="0 0 120 70" aria-hidden="true"><rect x="10" y="20" width="18" height="44" rx="2" fill="#fa6c16"/><rect x="36" y="30" width="18" height="34" rx="2" fill="#032a77"/><rect x="62" y="40" width="18" height="24" rx="2" fill="#032a77"/><rect x="88" y="48" width="18" height="16" rx="2" fill="#032a77"/></svg><h3>Comparação</h3><p>“Quem vende mais?” → <b>colunas ou barras</b>, ordenadas.</p></div>
+      <div class="cartao"><svg viewBox="0 0 120 70" aria-hidden="true"><circle cx="60" cy="35" r="30" fill="#032a77"/><path d="M60 35V5a30 30 0 0 1 28 40Z" fill="#fa6c16"/><circle cx="60" cy="35" r="13" fill="var(--superficie)"/></svg><h3>Composição</h3><p>“Quanto cada parte representa?” → <b>pizza ou rosca</b> (até 5 fatias) ou barras 100%.</p></div>
+      <div class="cartao"><svg viewBox="0 0 120 70" aria-hidden="true"><rect x="10" y="44" width="16" height="20" fill="#032a77"/><rect x="28" y="22" width="16" height="42" fill="#032a77"/><rect x="46" y="10" width="16" height="54" fill="#fa6c16"/><rect x="64" y="30" width="16" height="34" fill="#032a77"/><rect x="82" y="50" width="16" height="14" fill="#032a77"/></svg><h3>Distribuição</h3><p>“Como os valores se espalham?” → <b>histograma</b>.</p></div>
+      <div class="cartao"><svg viewBox="0 0 120 70" aria-hidden="true"><polyline points="8,52 26,46 44,50 62,30 80,34 98,14 112,18" fill="none" stroke="#fa6c16" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M8 64h104" stroke="#032a77" stroke-width="2"/></svg><h3>Tendência</h3><p>“Como mudou ao longo do tempo?” → <b>linha</b>, com o tempo em ordem.</p></div>
+    </div>
+    <ul class="checklist">
+      <li>Título que diz a conclusão, não só o assunto</li>
+      <li>Eixos rotulados, com a unidade (R$, itens, %)</li>
+      <li>Colunas e barras começam no zero</li>
+      <li>Barras ordenadas do maior para o menor (exceto quando a ordem é natural, como meses)</li>
+      <li>Uma cor neutra e uma cor de destaque; nada de 3D</li>
+    </ul>
+  </section>
+
+  <section id="glossario">
+    <h2>Glossário</h2>
+    <dl class="glossario">
+      <dt>Amostra</dt><dd>Um pedaço pequeno da base, usado para testar uma fórmula ou para mostrar à IA sem enviar tudo.</dd>
+      <dt>Anonimizar</dt><dd>Tirar ou trocar por códigos os dados que identificam pessoas (nome, e-mail, telefone, CPF) antes de compartilhar.</dd>
+      <dt>Base (de dados)</dt><dd>A tabela com os registros que vamos analisar. No curso, as vendas das Lojas Baobá.</dd>
+      <dt>Dado e informação</dt><dd>Dado é o registro bruto (449,90). Informação é o dado organizado que responde a uma pergunta (“a Air fryer é o produto que mais fatura”).</dd>
+      <dt>Dado pessoal</dt><dd>Pela LGPD, qualquer informação que identifica ou pode identificar uma pessoa.</dd>
+      <dt>De-para</dt><dd>Tabela de duas colunas: o valor errado e o valor certo. Usada com PROCV para padronizar textos.</dd>
+      <dt>Dicionário de dados</dt><dd>Descrição de cada coluna da base: o que significa, em que unidade, com um exemplo.</dd>
+      <dt>Duplicata</dt><dd>Registro repetido. Infla totais e contagens.</dd>
+      <dt>Erro de registro</dt><dd>Valor no formato certo, mas impossível ou incoerente: quantidade negativa, preço 100 vezes maior, ano que não existe.</dd>
+      <dt>Faturamento</dt><dd>Soma do valor das vendas concluídas. Não é lucro: não desconta custos.</dd>
+      <dt>Formatação inconsistente</dt><dd>O mesmo valor escrito de jeitos diferentes (“Olinda”, “olinda”, “OLINDA ”), ou números e datas gravados como texto.</dd>
+      <dt>LGPD</dt><dd>Lei Geral de Proteção de Dados Pessoais (<a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" rel="noopener">Lei nº 13.709/2018</a>), que regula o uso de dados pessoais no Brasil.</dd>
+      <dt>Prompt</dt><dd>A instrução que você escreve para a IA. No curso: contexto, tarefa, formato e cuidados.</dd>
+      <dt>Sazonalidade</dt><dd>Variação que se repete em certas épocas do ano, como o aumento de vendas em novembro e dezembro.</dd>
+      <dt>Tabela dinâmica</dt><dd>Ferramenta que resume a base em totais, médias e contagens, agrupados como você escolher, sem fórmulas.</dd>
+      <dt>Ticket médio</dt><dd>Valor médio de cada venda. No curso, por item: faturamento ÷ número de itens concluídos.</dd>
+      <dt>Valor ausente</dt><dd>Célula vazia onde deveria haver um valor. Pede uma decisão: recalcular, marcar “Não informado” ou, em último caso, excluir.</dd>
+    </dl>
+  </section>
+</div>

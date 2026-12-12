@@ -1,0 +1,111 @@
+<section class="cab-aula"><div class="container"><div>
+  <div class="migalhas"><a href="{{RAIZ}}index.html">Início</a> · projeto integrador</div>
+  <h1>Projeto integrador</h1>
+  <p>Em dupla, vocês pegam a base bruta de vendas das Lojas Baobá em 2026, limpam, analisam e apresentam a resposta para uma pergunta de negócio sorteada. É o fluxo completo do curso, do diagnóstico às conclusões.</p>
+  <div class="meta"><span>em duplas</span><span>começa no Encontro 3</span><span>apresentação no Encontro 4</span><span>até 4 minutos</span></div>
+  <div class="acoes">
+    <a class="botao primario" href="{{RAIZ}}downloads/modelo-projeto.xlsx" download>Baixar a planilha modelo</a>
+    <a class="botao secundario" href="#rubrica">Ver a rubrica</a>
+    <a class="botao secundario" href="#perguntas">Ver as perguntas</a>
+  </div></div>
+  <div class="ilustra"><img src="{{RAIZ}}assets/img/encontros/encontro-04.svg" alt=""></div>
+</div></section>
+
+<div class="container" style="padding:36px 22px 60px;max-width:960px">
+  <section>
+    <h2>Como funciona</h2>
+    <div class="grade g3">
+      <div class="cartao"><div class="num">1</div><h3>Sorteio</h3><p>No fim do Encontro 3, cada dupla sorteia uma das 6 perguntas de negócio. Todas usam a mesma base.</p></div>
+      <div class="cartao"><div class="num">2</div><h3>Planilha da dupla</h3><p>Uma pessoa faz a cópia da planilha modelo no Google Drive e compartilha com a dupla e com o professor (com permissão para comentar).</p></div>
+      <div class="cartao"><div class="num">3</div><h3>Seis abas, seis critérios</h3><p>Cada aba guarda a evidência de um critério da rubrica. Preencham na ordem: é o método do curso.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cronograma</h2>
+    <div class="tabela-rolagem"><table class="tabela">
+      <thead><tr><th>Quando</th><th>O que a dupla faz</th><th>Entrega</th></tr></thead>
+      <tbody>
+        <tr><td><b>Encontro 3</b> · última hora</td><td>Sorteio da pergunta, cópia da planilha modelo, leitura da aba Leia-me e diagnóstico da base</td><td>Aba Diagnóstico</td></tr>
+        <tr><td><b>Entre os encontros</b> (opcional)</td><td>Começar a limpeza. Dúvidas no grupo da turma</td><td>—</td></tr>
+        <tr><td><b>Encontro 4</b> · 90 min</td><td>Limpeza, registro de IA, tabela dinâmica, gráficos e conclusões</td><td>Planilha completa</td></tr>
+        <tr><td><b>Encontro 4</b> · 60 min</td><td>Apresentações de até 4 minutos por dupla</td><td>Apresentação</td></tr>
+        <tr><td><b>Encontro 4</b> · fim</td><td>Retorno pela rubrica e encerramento</td><td>—</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section id="perguntas">
+    <h2>As perguntas de negócio</h2>
+    <p>Cada dupla responde a <strong>uma</strong> pergunta. Para faturamento e ticket médio, considerem só os itens com <strong>Status = Concluído</strong>; cancelamentos entram na conta só na pergunta P6.</p>
+    {{PERGUNTAS}}
+  </section>
+
+  <section>
+    <h2>A planilha modelo</h2>
+    <p>A <a href="{{RAIZ}}downloads/modelo-projeto.xlsx" download>modelo-projeto.xlsx</a> já vem com a base de 2026 na aba <strong>Original</strong> e as abas de trabalho prontas:</p>
+    <div class="tabela-rolagem"><table class="tabela compacta">
+      <thead><tr><th>Aba</th><th>O que vai nela</th><th>Critério</th></tr></thead>
+      <tbody>
+        <tr><td>Leia-me</td><td>Instruções e dicionário de dados</td><td>—</td></tr>
+        <tr><td>Original</td><td>A base bruta. <strong>Não alterar.</strong></td><td>2</td></tr>
+        <tr><td>Diagnóstico</td><td>Tipos de problema, coluna, exemplo, quantidade e como corrigir</td><td>1</td></tr>
+        <tr><td>Base limpa</td><td>A cópia corrigida da base</td><td>2</td></tr>
+        <tr><td>Registro de IA</td><td>Prompts, respostas e como vocês conferiram cada uma</td><td>3</td></tr>
+        <tr><td>Análise</td><td>A pergunta e as tabelas dinâmicas que a respondem</td><td>4</td></tr>
+        <tr><td>Gráficos</td><td>3 gráficos de tipos diferentes e o propósito de cada um</td><td>5</td></tr>
+        <tr><td>Conclusões</td><td>3 conclusões e 1 limitação ou erro da IA</td><td>6</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section id="rubrica">
+    <h2>Rubrica de avaliação</h2>
+    <p>A rubrica orienta o retorno do professor a cada dupla. Cada critério corresponde a um resultado de aprendizagem do curso.</p>
+    {{RUBRICA}}
+    <div class="dica"><strong>Para receber o certificado:</strong> frequência mínima de 75% <strong>e</strong> o mínimo em pelo menos 3 dos 6 critérios, sendo obrigatórios o 3 (Uso crítico da IA) e o 5 (Visualização).</div>
+  </section>
+
+  <section>
+    <h2>Como escrever uma boa conclusão</h2>
+    <div class="grade g2">
+      <div class="cartao"><h3>❌ Vaga</h3><p>“A loja de Boa Viagem vende bem.”</p><p style="color:var(--suave)">Não tem número nem comparação. Ninguém consegue conferir.</p></div>
+      <div class="cartao"><h3>✅ Sustentada</h3><p>“Em 2025, Boa Viagem faturou 34% do total, mais que Olinda e Caruaru juntas.”</p><p style="color:var(--suave)">Afirmação + número + comparação. O número está na tabela dinâmica.</p></div>
+    </div>
+    <p>A <strong>limitação</strong> é o que a base não permite afirmar (por exemplo: a base não tem o custo dos produtos, então não dá para falar de lucro) ou um erro da IA que vocês perceberam e corrigiram.</p>
+  </section>
+
+  <section>
+    <h2>Roteiro da apresentação (até 4 minutos)</h2>
+    <ol>
+      <li><strong>A pergunta</strong> (15 s): qual pergunta vocês sortearam.</li>
+      <li><strong>A limpeza</strong> (45 s): os principais problemas que encontraram e como corrigiram.</li>
+      <li><strong>Os gráficos</strong> (1 min 30 s): os 3 gráficos e o que cada um mostra.</li>
+      <li><strong>As conclusões</strong> (1 min): as 3 conclusões, com os números.</li>
+      <li><strong>A limitação</strong> (30 s): o que os dados não permitem afirmar ou o erro da IA que corrigiram.</li>
+    </ol>
+    <p>As duas pessoas falam. Apresentem direto da planilha, na aba Gráficos.</p>
+  </section>
+
+  <section>
+    <h2>IA no projeto: pode e deve, com cuidado</h2>
+    <ul class="checklist">
+      <li>Tirem as colunas Cliente, Email e Telefone (ou troquem por códigos) antes de colar qualquer trecho no Claude.</li>
+      <li>Enviem só o necessário: uma amostra ou uma tabela resumida costuma bastar.</li>
+      <li>Toda fórmula sugerida é testada em poucas linhas antes de ir para a base.</li>
+      <li>Todo número citado nas conclusões vem da planilha de vocês, não da resposta da IA.</li>
+      <li>Registrem na aba Registro de IA o prompt, a resposta e <strong>como conferiram</strong>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Checklist antes de apresentar</h2>
+    <ul class="checklist">
+      <li>A aba Original está igual à do arquivo baixado</li>
+      <li>A aba Diagnóstico tem pelo menos 3 tipos de problema com exemplo</li>
+      <li>A aba Registro de IA tem pelo menos 2 prompts com a verificação</li>
+      <li>A tabela dinâmica responde à pergunta, com filtro Status = Concluído quando a pergunta é de faturamento</li>
+      <li>Os 3 gráficos são de tipos diferentes e têm título e eixos rotulados</li>
+      <li>As 3 conclusões têm número e a limitação está escrita</li>
+      <li>O professor tem acesso à planilha</li>
+    </ul>
+  </section>
+</div>

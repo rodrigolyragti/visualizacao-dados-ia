@@ -1,0 +1,126 @@
+<section class="hero">
+  <div class="container">
+    <div>
+      <span class="etiqueta">Treina Recife · curso presencial · {{CARGA}}</span>
+      <h1>Tratamento e Visualização de Dados com IA</h1>
+      <p>Transforme uma planilha bagunçada em conclusões confiáveis: diagnosticar, limpar, analisar e mostrar dados no Google Planilhas, com o Claude como assistente — e conferindo tudo o que a IA responde.</p>
+      <div class="botoes">
+        <a class="botao primario" href="{{RAIZ}}encontros/index.html">Ver os encontros</a>
+        <a class="botao secundario" href="{{RAIZ}}antes-do-curso.html">Preparar-me para o curso</a>
+      </div>
+    </div>
+    <img class="mascote" src="{{RAIZ}}assets/img/mascote.png" alt="Mascote da Treina Recife">
+  </div>
+</section>
+
+<section class="bloco">
+  <div class="container">
+    <span class="etiqueta">seu progresso</span>
+    <h2>Até onde você já chegou</h2>
+    <p class="sem-js aviso-js">Ative o JavaScript do navegador para acompanhar os encontros estudados.</p>
+    <div class="cartao com-js" hidden data-progresso-modulo="{{PROGRESSO_MODULO}}">
+      <strong data-txt>0 de {{TOTAL_AULAS}} encontros estudados</strong>
+      <div class="progresso"><i></i></div>
+      <p style="color:var(--suave);font-size:15px">Um encontro conta como estudado quando você marca todas as atividades obrigatórias dele.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bloco alt">
+  <div class="container">
+    <span class="etiqueta">o que você vai saber fazer</span>
+    <h2>Ao final dos quatro encontros, você vai…</h2>
+    <div class="grade g3" style="margin-top:20px">
+      <div class="cartao"><div class="num">1</div><h3>Diagnosticar</h3><p>Encontrar numa base pelo menos 3 dos 4 tipos de problema: duplicatas, formatação inconsistente, valores ausentes e erros de registro.</p></div>
+      <div class="cartao"><div class="num">2</div><h3>Limpar sem perder o original</h3><p>Corrigir esses problemas no Google Planilhas trabalhando numa cópia, com a base original preservada.</p></div>
+      <div class="cartao"><div class="num">3</div><h3>Usar IA com segurança</h3><p>Anonimizar dados pessoais, pedir fórmulas ao Claude e testar cada uma em amostra antes de aplicar.</p></div>
+      <div class="cartao"><div class="num">4</div><h3>Responder com números</h3><p>Calcular totais, médias, proporções e variação no tempo com tabela dinâmica para responder a uma pergunta de negócio.</p></div>
+      <div class="cartao"><div class="num">5</div><h3>Escolher o gráfico certo</h3><p>Construir pelo menos 3 gráficos de tipos diferentes e justificar cada escolha pelo propósito.</p></div>
+      <div class="cartao"><div class="num">6</div><h3>Comunicar conclusões</h3><p>Apresentar 3 conclusões sustentadas pelos dados e uma limitação da análise ou um erro da IA que precisou ser corrigido.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco">
+  <div class="container">
+    <span class="etiqueta">comece por aqui</span>
+    <h2>Três passos para começar</h2>
+    <div class="grade g3" style="margin-top:20px">
+      <div class="cartao"><div class="num">1</div><h3>Antes do curso</h3><p>Crie as contas Google e Claude e faça o nivelamento de planilha (30 a 40 minutos, com exercício).</p><p><a href="{{RAIZ}}antes-do-curso.html">Ir para a preparação →</a></p></div>
+      <div class="cartao"><div class="num">2</div><h3>Acompanhe os encontros</h3><p>Cada encontro tem uma página com slides, fórmulas, prompts e atividades com a base de vendas das Lojas Baobá.</p><p><a href="{{RAIZ}}encontros/index.html">Ver os encontros →</a></p></div>
+      <div class="cartao"><div class="num">3</div><h3>Faça o projeto</h3><p>Em dupla, você responde a uma pergunta de negócio sorteada, da base bruta à apresentação.</p><p><a href="{{RAIZ}}projeto.html">Ver o projeto →</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco alt">
+  <div class="container">
+    <span class="etiqueta">os encontros</span>
+    <h2>Quatro encontros de 3 horas</h2>
+    {{LISTA_AULAS}}
+  </div>
+</section>
+
+<section class="bloco">
+  <div class="container">
+    <span class="etiqueta">como funciona</span>
+    <h2>Como os encontros funcionam</h2>
+    <div class="grade g3" style="margin-top:20px">
+      <div class="cartao"><h3>🏫 Na sala</h3><p>Cerca de 70% do tempo é prática guiada. Todo mundo trabalha na mesma base, passo a passo, em duplas que misturam quem já usa planilha com quem está começando.</p></div>
+      <div class="cartao"><h3>🧰 As ferramentas</h3><p><b>Google Planilhas</b> para os dados e o <b>Claude</b> (claude.ai) aberto ao lado, no chat. As duas têm versão gratuita e rodam no navegador.</p></div>
+      <div class="cartao"><h3>🎓 Certificado</h3><p>Frequência mínima de <b>75%</b> e o mínimo em pelo menos <b>3 dos 6 critérios</b> da rubrica do projeto, incluindo Uso crítico da IA e Visualização.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco alt">
+  <div class="container">
+    <span class="etiqueta">quem ensina</span>
+    <h2>Quem é o professor</h2>
+    <div class="cartao prof" style="margin-top:20px">
+      <img class="foto" src="{{RAIZ}}assets/img/rodrigo.png" alt="Foto do Prof. Rodrigo Lyra">
+      <div>
+        <h3 style="font-size:24px;margin-bottom:2px">Prof. Rodrigo Lyra</h3>
+        <p style="margin:0;color:var(--suave)">Educação Tech · Gestor de TI · Automação e dados · Professor na Treina Recife</p>
+        <p>Une gestão, tecnologia e ensino para transformar processos manuais em soluções automatizadas — e explica tudo de um jeito que qualquer pessoa entende. Trabalha com planilhas, bancos de dados e automação desde 2018 e hoje tem como foco a inteligência artificial aplicada a processos. É autor dos e-books didáticos <em>Lógica de Programação</em> e <em>Programação Orientada a Objetos com Java</em>.</p>
+        <div class="colunas">
+          <div><h4>Experiência</h4><ul class="linha-tempo">
+            <li>CEO · Rodrigo Lyra Consultoria Digital</li>
+            <li>Professor · Treina Recife <small>desde 2023 · Informática Básica, Lógica com Python e com Java, SQL</small></li>
+            <li>Consultor em projetos de desenvolvimento · Treina Recife <small>desde 2023 · requisitos, liderança técnica e arquitetura de dados</small></li>
+            <li>Consultor de automação e dados (Excel/VBA) · Concape <small>desde 2023</small></li>
+            <li>Coordenador · Concape <small>2013–2023 · equipes, processos, contratos e bancos de dados</small></li></ul></div>
+          <div><h4>Formação</h4><ul class="linha-tempo">
+            <li>MBA em Gestão Estratégica de Negócios · FNAT</li>
+            <li>Gestão da Tecnologia da Informação · CESAR School <small>2023–2025</small></li>
+            <li>Especialização em Gestão de Pessoas</li>
+            <li>Comunicação Social (Relações Públicas) · UNICAP <small>2005–2010</small></li></ul></div>
+        </div>
+        <div class="contatos">
+          <a class="ct-wa" href="https://wa.me/5581981368793" target="_blank" rel="noopener" aria-label="WhatsApp">{i:whatsapp}<span>(81) 98136-8793</span></a>
+          <a class="ct-li" href="https://www.linkedin.com/in/rodrigolyragti/" target="_blank" rel="noopener" aria-label="LinkedIn">{i:linkedin}<span>in/rodrigolyragti</span></a>
+          <a class="ct-gh" href="https://github.com/rodrigolyragti" target="_blank" rel="noopener" aria-label="GitHub">{i:github}<span>rodrigolyragti</span></a>
+          <a class="ct-ig" href="https://www.instagram.com/rodrigo_lyra/" target="_blank" rel="noopener" aria-label="Instagram">{i:instagram}<span>@rodrigo_lyra</span></a>
+          <a class="ct-em" href="mailto:rodrigolyragti@gmail.com" aria-label="E-mail">{i:mail}<span>rodrigolyragti@gmail.com</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco">
+  <div class="container">
+    <span class="etiqueta">dúvidas frequentes</span>
+    <h2>Perguntas comuns</h2>
+    <details><summary>Preciso saber usar planilha antes?</summary><p>Não. O básico (digitar, ordenar, filtrar, SOMA e MÉDIA) está no <a href="{{RAIZ}}antes-do-curso.html">material de nivelamento</a>, que leva de 30 a 40 minutos. No primeiro encontro há um teste rápido, que não vale nota e serve só para formar duplas equilibradas.</p></details>
+    <details><summary>O curso ensina a coletar dados?</summary><p>Não. Para ganhar tempo, trabalhamos com bases prontas e focamos em tratar, analisar e visualizar. A coleta (formulários, exportações de sistemas, dados abertos) é o passo que você vai aplicar nos seus próprios trabalhos depois do curso, com o mesmo método.</p></details>
+    <details><summary>Preciso saber programar ou estatística?</summary><p>Não. O curso usa planilha e IA no chat, sem código. A estatística fica no básico: totais, médias e proporções.</p></details>
+    <details><summary>Preciso pagar pelo Claude?</summary><p>Não. O plano gratuito do Claude basta para o curso. Ele tem um limite de uso por sessão: por isso usamos prompts objetivos e evitamos reenviar o mesmo arquivo. Se o limite acabar durante a aula, você acompanha a demonstração do professor.</p></details>
+    <details><summary>Posso usar ChatGPT, Gemini ou outra IA?</summary><p>Em sala usamos o Claude, para todos seguirem os mesmos passos. Os princípios — contexto claro, nada de dados pessoais e conferir tudo — valem para qualquer IA.</p></details>
+    <details><summary>Meus dados vão para a IA?</summary><p>Só o que você colar no chat. A base do curso é fictícia, mas treinamos como se fosse real: antes de enviar qualquer trecho, tiramos nome, e-mail e telefone, como pede a LGPD.</p></details>
+    <details><summary>Que computador eu preciso?</summary><p>Qualquer computador com navegador atualizado e internet. Em sala usamos os computadores do laboratório. Celular não serve para as atividades.</p></details>
+    <details><summary>Perdi um encontro. E agora?</summary><p>Abra a página do encontro: estão lá os slides, as fórmulas, os prompts e as atividades. Se perdeu o Encontro 2, use a <a href="{{RAIZ}}downloads/base-exercicio-limpa.xlsx" download>base de exercício já limpa</a> para seguir no Encontro 3. Lembre: o certificado exige 75% de frequência.</p></details>
+    <details><summary>Onde meu progresso fica salvo?</summary><p>Só neste navegador, neste computador. Se trocar de navegador ou limpar os dados, o progresso começa do zero. Não há login nem nota.</p>
+      <p><button class="botao secundario pequeno" type="button" data-apagar-progresso>Apagar meu progresso neste navegador</button></p></details>
+  </div>
+</section>

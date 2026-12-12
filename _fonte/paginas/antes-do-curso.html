@@ -1,0 +1,75 @@
+<section class="cab-aula"><div class="container">
+  <div class="migalhas"><a href="{{RAIZ}}index.html">Início</a> · antes do curso</div>
+  <h1>Prepare-se para o primeiro encontro</h1>
+  <p>Três coisas antes do Encontro 1: uma <strong>conta Google</strong>, uma <strong>conta no Claude</strong> e o <strong>nivelamento de planilha</strong>, que leva de 30 a 40 minutos com exercício. Não precisa instalar nada.</p>
+  <div class="acoes"><a class="botao primario" href="{{RAIZ}}downloads/nivelamento.xlsx" download>Baixar o exercício de nivelamento</a></div>
+</div></section>
+
+<div class="container" style="padding:36px 22px 60px;max-width:900px">
+  <div class="grade g2">
+    <div class="cartao"><h3>💻 O que você precisa</h3><ul class="checklist">
+      <li>Computador com navegador atualizado (Chrome, Edge ou Firefox)</li>
+      <li>Internet</li>
+      <li>Ter 18 anos ou mais (exigência do curso e do Claude)</li>
+      <li>Nenhum programa instalado: tudo roda no navegador</li></ul></div>
+    <div class="cartao"><h3>✅ Checklist do dia 1</h3><ul class="checklist">
+      <li>Consigo entrar no Google Drive</li>
+      <li>Consigo entrar no claude.ai e mandar uma mensagem</li>
+      <li>Fiz o exercício de nivelamento</li></ul>
+      <p style="color:var(--suave);font-size:15px">Os três ok? Você está pronto para o Encontro 1.</p></div>
+  </div>
+
+  <ol class="passos" style="margin-top:28px">
+    <li>
+      <h3>Crie (ou confira) sua conta Google</h3>
+      <p>Com uma conta Google você usa o <strong>Google Drive</strong> e o <strong>Google Planilhas</strong> de graça. Se já tem Gmail, já tem conta. Se não tem, crie em <a href="https://accounts.google.com/signup" rel="noopener">accounts.google.com/signup</a>.</p>
+      <div class="dica"><strong>Anote a senha</strong> e confira se consegue entrar em <a href="https://drive.google.com" rel="noopener">drive.google.com</a>. No laboratório, você vai entrar na sua conta e sair dela ao fim de cada encontro.</div>
+    </li>
+    <li>
+      <h3>Crie sua conta no Claude</h3>
+      <p>Acesse <a href="https://claude.ai" rel="noopener">claude.ai</a> e crie a conta com seu e-mail ou com a conta Google. O <strong>plano gratuito</strong> é suficiente para o curso. Mande uma mensagem de teste, por exemplo: <em>“Explique em duas frases o que é uma planilha.”</em></p>
+      <div class="nota"><strong>Sobre o limite de uso:</strong> o plano gratuito tem um limite de mensagens por sessão, que reinicia depois de algumas horas (<a href="https://support.claude.com/en/articles/8602283-about-free-claude-usage" rel="noopener">Central de Ajuda do Claude</a>). Em sala, prompts objetivos e sem reenviar o mesmo arquivo evitam que o limite acabe no meio da aula.</div>
+    </li>
+    <li>
+      <h3>Aprenda a abrir um arquivo .xlsx no Google Planilhas</h3>
+      <p>As bases do curso vêm em <code>.xlsx</code> (formato do Excel). Para abrir no Google Planilhas:</p>
+      <ul>
+        <li>No <a href="https://drive.google.com" rel="noopener">Google Drive</a>, clique em <strong>Novo → Upload de arquivo</strong> e escolha o arquivo.</li>
+        <li>Clique com o botão direito no arquivo enviado → <strong>Abrir com → Planilhas Google</strong>.</li>
+        <li>Para trabalhar no formato do Google, use <strong>Arquivo → Salvar como Planilhas Google</strong>.</li>
+      </ul>
+      <div class="dica"><strong>Confira a localidade:</strong> em <strong>Arquivo → Configurações</strong>, a localidade deve ser <strong>Brasil</strong>. Assim as funções aparecem em português (SOMA, MÉDIA), a vírgula é o separador decimal e as datas ficam no formato dia/mês/ano.</div>
+    </li>
+    <li>
+      <h3>Nivelamento: o básico de planilha (20 a 25 min)</h3>
+      <p>Se você já usa planilha no dia a dia, leia por cima e vá direto ao exercício. Se nunca usou, faça com calma, testando cada item numa planilha em branco.</p>
+      <details open><summary>1 · Célula, linha, coluna e aba</summary>
+        <p>A planilha é uma grade. <strong>Colunas</strong> têm letras (A, B, C…), <strong>linhas</strong> têm números (1, 2, 3…) e cada <strong>célula</strong> tem um endereço: <code>B3</code> é a coluna B, linha 3. Um arquivo pode ter várias <strong>abas</strong> (as guias na parte de baixo). Um <strong>intervalo</strong> é um bloco de células: <code>A2:A20</code> vai de A2 até A20.</p></details>
+      <details><summary>2 · Digitar, editar e formatar</summary>
+        <p>Clique na célula e digite; <kbd>Enter</kbd> confirma. Para editar, dê dois cliques ou use <kbd>F2</kbd>. Números ficam alinhados à direita e textos à esquerda: isso ajuda a perceber quando um número foi gravado como texto. Para mostrar como dinheiro ou data, use <strong>Formatar → Número</strong>.</p></details>
+      <details><summary>3 · Fórmulas e referências</summary>
+        <p>Toda fórmula começa com <code>=</code>. Exemplo: <code>=D2*E2</code> multiplica as células D2 e E2. Ao <strong>arrastar</strong> a fórmula para baixo (pelo quadradinho no canto da célula), ela se ajusta sozinha: na linha 3 vira <code>=D3*E3</code>. Na planilha em português, os argumentos das funções são separados por <code>;</code>.</p></details>
+      <details><summary>4 · SOMA e MÉDIA</summary>
+        <p><code>=SOMA(D2:D17)</code> soma o intervalo. <code>=MÉDIA(E2:E17)</code> calcula a média. Também existem <code>MÍNIMO</code>, <code>MÁXIMO</code> e <code>CONT.NÚM</code> (conta quantos números há no intervalo).</p></details>
+      <details><summary>5 · Ordenar</summary>
+        <p>Clique em qualquer célula da coluna → <strong>Dados → Classificar página</strong> (de A a Z ou de Z a A). Para ordenar com segurança, a tabela não pode ter linhas ou colunas vazias no meio, e a linha de cabeçalho precisa ficar congelada (<strong>Ver → Congelar → 1 linha</strong>).</p></details>
+      <details><summary>6 · Filtrar</summary>
+        <p>Selecione a tabela → <strong>Dados → Criar um filtro</strong>. Aparecem setinhas no cabeçalho: clique e escolha quais valores mostrar. O filtro só esconde linhas, não apaga nada. Para tirar, <strong>Dados → Remover filtro</strong>.</p></details>
+      <p class="obs">Os nomes dos menus podem mudar um pouco quando o Google atualiza o Planilhas. Se não achar um item, use a busca do menu <strong>Ajuda</strong>.</p>
+    </li>
+    <li>
+      <h3>Exercício de nivelamento (cerca de 15 min)</h3>
+      <p>Baixe o <a href="{{RAIZ}}downloads/nivelamento.xlsx" download>nivelamento.xlsx</a>, abra no Google Planilhas e siga a aba <strong>Tarefas</strong>. São 6 tarefas com a tabela de estoque das Lojas Baobá. Depois confira:</p>
+      <details><summary>Ver as respostas</summary>
+        <ol>
+          <li>Produto mais caro: <strong>Air fryer 4L</strong> (R$ 449,90).</li>
+          <li>Produtos da categoria Cozinha: <strong>3</strong>.</li>
+          <li>Estoque total (SOMA): <strong>314</strong> unidades.</li>
+          <li>Preço médio (MÉDIA): <strong>R$ 158,03</strong>.</li>
+          <li>Coluna Valor em estoque: <code>=D2*E2</code> arrastada até a linha 17.</li>
+          <li>Maior valor em estoque: <strong>Jogo de panelas 5 peças</strong> (R$ 10.137,40).</li>
+        </ol></details>
+      <div class="nota">No começo do Encontro 1 há um <strong>teste rápido de 5 minutos</strong> sobre esse básico. Ele <strong>não vale nota</strong>: serve só para formar duplas que misturam quem já usa planilha com quem está começando.</div>
+    </li>
+  </ol>
+</div>

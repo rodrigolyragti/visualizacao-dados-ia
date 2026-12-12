@@ -1,0 +1,554 @@
+[
+ {
+  "aula": "01",
+  "tipo": "mc",
+  "q": "Qual opção é informação, e não apenas dado?",
+  "why": "Valores soltos são dados. Informação é o dado organizado que responde a uma pergunta: quanto cada loja representa no faturamento.",
+  "opts": [
+   "`449,90`",
+   "`Boa Viagem`",
+   "Boa Viagem faturou 34% do total em 2025",
+   "`15/03/2025`"
+  ],
+  "a": 2
+ },
+ {
+  "aula": "01",
+  "tipo": "mc",
+  "q": "Numa base bem estruturada (formato tabular), cada linha deve representar…",
+  "why": "Uma linha por registro e uma coluna por variável. Totais e resumos ficam em outra aba ou na tabela dinâmica.",
+  "opts": [
+   "um mês inteiro de vendas",
+   "um registro, como um item vendido",
+   "uma loja com todas as suas vendas",
+   "um resumo com totais"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "01",
+  "tipo": "vf",
+  "q": "Antes de limpar uma base, o correto é trabalhar direto na aba Original para não perder tempo.",
+  "why": "A regra de ouro é preservar o original: duplique a aba e trabalhe na cópia. Assim dá para comparar e desfazer erros.",
+  "opts": [
+   "Verdadeiro",
+   "Falso"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "01",
+  "tipo": "mc",
+  "q": "Na coluna Loja aparecem `Olinda`, `olinda` e `OLINDA `. Que tipo de problema é esse?",
+  "why": "É o mesmo valor escrito de jeitos diferentes. Para a planilha, são três lojas distintas, e a tabela dinâmica separa o faturamento em três linhas.",
+  "opts": [
+   "Duplicata",
+   "Formatação inconsistente",
+   "Valor ausente",
+   "Erro de registro"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "01",
+  "tipo": "mc",
+  "q": "Uma linha tem Quantidade = `-2` e Valor_Total positivo. Que tipo de problema é esse?",
+  "why": "O valor existe e está no formato certo, mas é impossível pela regra do negócio: não se vende -2 unidades.",
+  "opts": [
+   "Duplicata",
+   "Formatação inconsistente",
+   "Valor ausente",
+   "Erro de registro"
+  ],
+  "a": 3
+ },
+ {
+  "aula": "01",
+  "tipo": "code",
+  "q": "O que esta fórmula mostra?",
+  "why": "ÚNICO lista os valores sem repetição, e CONT.VALORES conta quantos são. Se a rede tem 6 lojas e o resultado é 13, há grafias diferentes.",
+  "opts": [
+   "A soma das lojas",
+   "Quantos valores diferentes existem na coluna Loja",
+   "Quantas células vazias há na coluna C",
+   "A primeira loja da lista"
+  ],
+  "a": 1,
+  "code": "=CONT.VALORES(ÚNICO(C2:C247))"
+ },
+ {
+  "aula": "01",
+  "tipo": "code",
+  "q": "Numa coluna auxiliar você usou a fórmula abaixo. O resultado `2` em uma linha significa que…",
+  "why": "CONT.SE conta quantas vezes o ID da linha aparece no intervalo. Mais de 1 indica possível duplicata.",
+  "opts": [
+   "o pedido tem 2 unidades",
+   "o ID_Pedido aparece duas vezes na coluna A",
+   "a linha 2 está vazia",
+   "há 2 erros na linha"
+  ],
+  "a": 1,
+  "code": "=CONT.SE($A$2:$A$247;A2)"
+ },
+ {
+  "aula": "01",
+  "tipo": "mc",
+  "q": "Qual dessas colunas é dado pessoal pela LGPD?",
+  "why": "Dado pessoal é informação que identifica ou pode identificar uma pessoa: nome, e-mail, telefone, CPF.",
+  "opts": [
+   "Categoria",
+   "Valor_Total",
+   "Email do cliente",
+   "Desconto_%"
+  ],
+  "a": 2
+ },
+ {
+  "aula": "01",
+  "tipo": "mc",
+  "q": "Antes de colar uma amostra da base no Claude, o que fazer?",
+  "why": "Anonimizar e minimizar: tire nome, e-mail e telefone e envie só as linhas e colunas de que a tarefa precisa.",
+  "opts": [
+   "Nada: a IA guarda segredo",
+   "Remover ou trocar por códigos as colunas com dados pessoais e enviar só o necessário",
+   "Enviar a base inteira para ter mais precisão",
+   "Trocar os nomes das colunas"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "01",
+  "tipo": "mc",
+  "q": "Quais são as quatro partes de um bom prompt, no método do curso?",
+  "why": "Contexto (quem você é e o que tem), tarefa (o que quer), formato (como quer a resposta) e cuidados (o que evitar).",
+  "opts": [
+   "Contexto, tarefa, formato e cuidados",
+   "Pergunta, resposta, nota e fonte",
+   "Saudação, pedido, agradecimento e despedida",
+   "Dados, fórmula, gráfico e conclusão"
+  ],
+  "a": 0
+ },
+ {
+  "aula": "01",
+  "tipo": "vf",
+  "q": "Se o Claude explicou a fórmula com segurança, não é preciso testá-la na planilha.",
+  "why": "A IA pode errar fórmulas e contas com o mesmo tom de segurança. Toda resposta é testada em poucas linhas antes de ir para a base.",
+  "opts": [
+   "Verdadeiro",
+   "Falso"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "01",
+  "tipo": "mc",
+  "q": "Num prompt, por que dizer “uso o Google Planilhas em português do Brasil”?",
+  "why": "Sem essa informação, é comum vir SUM, VALUE e vírgula entre os argumentos, e a fórmula dá erro na planilha em português.",
+  "opts": [
+   "Para a resposta vir mais educada",
+   "Para as fórmulas virem com funções em português e ponto e vírgula",
+   "Não faz diferença",
+   "Para a IA usar dados do Brasil"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "02",
+  "tipo": "mc",
+  "q": "Onde fica a ferramenta para apagar linhas repetidas no Google Planilhas?",
+  "why": "Remover cópias fica em Dados → Limpeza de dados. Ela informa quantas linhas removeu: anote esse número.",
+  "opts": [
+   "Inserir → Tabela dinâmica",
+   "Dados → Limpeza de dados → Remover cópias",
+   "Formatar → Número",
+   "Editar → Desfazer"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "02",
+  "tipo": "code",
+  "q": "Qual é o resultado desta fórmula se C2 contém `  boa viagem `?",
+  "why": "ARRUMAR tira os espaços sobrando e PRI.MAIÚSCULA deixa a primeira letra de cada palavra em maiúscula.",
+  "opts": [
+   "`boa viagem`",
+   "`BOA VIAGEM`",
+   "`Boa Viagem`",
+   "`Boa viagem`"
+  ],
+  "a": 2,
+  "code": "=PRI.MAIÚSCULA(ARRUMAR(C2))"
+ },
+ {
+  "aula": "02",
+  "tipo": "mc",
+  "q": "`=PRI.MAIÚSCULA(ARRUMAR(C2))` não resolve qual destes casos?",
+  "why": "A fórmula não adiciona acentos nem expande abreviações. Para isso use Localizar e substituir ou uma tabela de-para.",
+  "opts": [
+   "`olinda`",
+   "` Caruaru`",
+   "`Jaboatao` (sem acento)",
+   "`CASA FORTE`"
+  ],
+  "a": 2
+ },
+ {
+  "aula": "02",
+  "tipo": "code",
+  "q": "Por que a fórmula abaixo dá erro `#NOME?` no Google Planilhas em português?",
+  "why": "Na planilha em português, as funções têm nome em português (SOMA) e os argumentos são separados por ponto e vírgula.",
+  "opts": [
+   "Porque falta um parêntese",
+   "Porque SUM e a vírgula são do padrão em inglês",
+   "Porque a coluna M está vazia",
+   "Porque M2:M247 é grande demais"
+  ],
+  "a": 1,
+  "code": "=SUM(M2:M247, 0)"
+ },
+ {
+  "aula": "02",
+  "tipo": "mc",
+  "q": "A coluna Vendedor tem 3 células vazias e não há como descobrir quem vendeu. A decisão mais adequada é…",
+  "why": "Preencher com um rótulo claro mantém as vendas no faturamento e deixa a lacuna visível. Inventar dado é pior do que ter dado ausente.",
+  "opts": [
+   "Apagar as 3 linhas",
+   "Inventar um vendedor da mesma loja",
+   "Preencher com Não informado e registrar a decisão",
+   "Deixar vazio e não contar a ninguém"
+  ],
+  "a": 2
+ },
+ {
+  "aula": "02",
+  "tipo": "mc",
+  "q": "Quantidade vazia, Valor_Total = 239,80, Preço = 119,90 e Desconto = 0. Qual a quantidade?",
+  "why": "Quantidade = Valor_Total ÷ (Preço × (1 − Desconto/100)) = 239,80 ÷ 119,90 = 2.",
+  "opts": [
+   "1",
+   "2",
+   "3",
+   "Não dá para saber"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "02",
+  "tipo": "code",
+  "q": "O que esta fórmula faz com `-3`?",
+  "why": "ABS devolve o valor absoluto (sem sinal). Usamos porque o total da linha está positivo, então o sinal foi erro de digitação.",
+  "opts": [
+   "Devolve -3",
+   "Devolve 3",
+   "Devolve 0",
+   "Dá erro"
+  ],
+  "a": 1,
+  "code": "=ABS(J2)"
+ },
+ {
+  "aula": "02",
+  "tipo": "vf",
+  "q": "Depois de aplicar fórmulas de limpeza, vale usar Colar especial → Somente valores para fixar o resultado.",
+  "why": "Assim a coluna limpa não depende mais das colunas originais e não muda se você apagar ou ordenar algo.",
+  "opts": [
+   "Verdadeiro",
+   "Falso"
+  ],
+  "a": 0
+ },
+ {
+  "aula": "02",
+  "tipo": "mc",
+  "q": "Na tabela dinâmica de faturamento, por que filtrar Status = Concluído?",
+  "why": "Venda cancelada não entra no faturamento. Sem o filtro, o total fica maior do que o real.",
+  "opts": [
+   "Para a tabela ficar menor",
+   "Porque itens cancelados não geraram receita",
+   "Porque o Google exige",
+   "Para remover duplicatas"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "02",
+  "tipo": "mc",
+  "q": "Você quer a participação de cada categoria no faturamento. Na tabela dinâmica, o que usar em Valores?",
+  "why": "SOMA do Valor_Total dá o faturamento; mostrar como % do total transforma em participação.",
+  "opts": [
+   "CONT de Categoria",
+   "Valor_Total resumido por SOMA e mostrado como % do total geral",
+   "MÉDIA de Desconto_%",
+   "MÁXIMO de Preco_Unitario"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "02",
+  "tipo": "mc",
+  "q": "O Claude sugeriu uma fórmula de limpeza. Qual é o próximo passo?",
+  "why": "Teste em amostra, com casos problemáticos e casos normais. Só depois aplique na base toda.",
+  "opts": [
+   "Aplicar na coluna inteira",
+   "Testar em 5 a 10 linhas, incluindo linhas com problema, e conferir o resultado",
+   "Pedir outra fórmula",
+   "Copiar para o relatório"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "03",
+  "tipo": "mc",
+  "q": "Qual gráfico mostra melhor o faturamento mês a mês (tendência)?",
+  "why": "Tendência no tempo pede linha, com os meses em ordem no eixo horizontal.",
+  "opts": [
+   "Pizza",
+   "Linha",
+   "Barras empilhadas",
+   "Dispersão sem ordem"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "03",
+  "tipo": "mc",
+  "q": "Para comparar o faturamento das 6 lojas, a melhor escolha é…",
+  "why": "Comparação entre categorias: colunas ou barras. Ordenar facilita ver quem está na frente.",
+  "opts": [
+   "Colunas ou barras ordenadas do maior para o menor",
+   "Pizza com 6 fatias",
+   "Linha",
+   "Histograma"
+  ],
+  "a": 0
+ },
+ {
+  "aula": "03",
+  "tipo": "mc",
+  "q": "Quando a pizza (ou rosca) é uma boa escolha?",
+  "why": "Pizza mostra composição. Com muitas fatias, fica difícil comparar os tamanhos: prefira barras.",
+  "opts": [
+   "Para mostrar evolução no tempo",
+   "Para mostrar partes de um todo com poucas fatias, até umas 5",
+   "Para comparar 15 produtos",
+   "Para mostrar a distribuição dos valores"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "03",
+  "tipo": "mc",
+  "q": "Você quer saber se a maioria das vendas é de valores baixos ou altos. Que propósito é esse?",
+  "why": "Como os valores se espalham entre faixas é uma pergunta de distribuição: histograma.",
+  "opts": [
+   "Comparação",
+   "Composição",
+   "Distribuição",
+   "Tendência"
+  ],
+  "a": 2
+ },
+ {
+  "aula": "03",
+  "tipo": "vf",
+  "q": "Num gráfico de colunas, o eixo de valores pode começar em 15.000 para destacar diferenças pequenas.",
+  "why": "Em colunas e barras, o tamanho da barra é a mensagem. Cortar o eixo exagera as diferenças e engana quem lê.",
+  "opts": [
+   "Verdadeiro",
+   "Falso"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "03",
+  "tipo": "mc",
+  "q": "Qual título é melhor para um gráfico de faturamento por loja?",
+  "why": "O melhor título diz a conclusão. Quem lê entende a mensagem antes de olhar as barras.",
+  "opts": [
+   "Gráfico 1",
+   "Faturamento por loja",
+   "Boa Viagem fatura mais que o dobro de Casa Forte",
+   "Dados das lojas 2025"
+  ],
+  "a": 2
+ },
+ {
+  "aula": "03",
+  "tipo": "mc",
+  "q": "Onde se cria um gráfico no Google Planilhas?",
+  "why": "Selecione os dados e use Inserir → Gráfico. O Editor de gráficos abre com as abas Configurar e Personalizar.",
+  "opts": [
+   "Dados → Gráfico",
+   "Inserir → Gráfico",
+   "Formatar → Gráfico",
+   "Extensões → Gráfico"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "03",
+  "tipo": "vf",
+  "q": "Efeito 3D deixa o gráfico mais fácil de ler.",
+  "why": "O 3D distorce tamanhos e ângulos. Gráfico claro é plano, com poucas cores e rótulos legíveis.",
+  "opts": [
+   "Verdadeiro",
+   "Falso"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "03",
+  "tipo": "mc",
+  "q": "Um gráfico tem 8 cores diferentes e legenda longa. O que melhora a leitura?",
+  "why": "Use cor com propósito: tudo em tom neutro e a cor de destaque só no ponto da conclusão.",
+  "opts": [
+   "Mais cores",
+   "Uma cor neutra e uma cor de destaque para o que importa",
+   "Fonte menor na legenda",
+   "Fundo colorido"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "03",
+  "tipo": "mc",
+  "q": "O Claude sugeriu o título “Online cresce 40% no ano”. O que fazer antes de usar?",
+  "why": "Números de títulos e conclusões vêm da sua planilha. A IA ajuda na redação, não é fonte de dados.",
+  "opts": [
+   "Usar, porque a IA calculou",
+   "Conferir na tabela dinâmica se o número é verdadeiro",
+   "Trocar 40% por 50%",
+   "Tirar o número"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "04",
+  "tipo": "mc",
+  "q": "Quais dois critérios da rubrica são obrigatórios para o certificado?",
+  "why": "Além de 75% de frequência, a dupla precisa do mínimo em pelo menos 3 dos 6 critérios, incluindo Uso crítico da IA e Visualização.",
+  "opts": [
+   "Diagnóstico e Limpeza",
+   "Uso crítico da IA e Visualização",
+   "Análise e Conclusões",
+   "Limpeza e Análise"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "04",
+  "tipo": "mc",
+  "q": "O que conta como evidência no critério Uso crítico da IA?",
+  "why": "O que se avalia é a conferência: o que vocês fizeram para saber se a resposta estava certa.",
+  "opts": [
+   "Ter usado o Claude muitas vezes",
+   "Pelo menos 2 prompts registrados, cada um com a verificação feita na resposta",
+   "Copiar a resposta da IA na apresentação",
+   "Usar a IA para fazer os gráficos"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "04",
+  "tipo": "mc",
+  "q": "Qual conclusão está mais bem escrita?",
+  "why": "Afirmação + número + comparação. As outras são vagas e não dá para conferir.",
+  "opts": [
+   "As vendas foram boas",
+   "Pix é muito usado",
+   "Em 2025, o cartão de crédito respondeu por cerca de 39% dos itens vendidos, à frente do Pix (27%)",
+   "Os clientes gostam de pagar"
+  ],
+  "a": 2
+ },
+ {
+  "aula": "04",
+  "tipo": "mc",
+  "q": "Qual destas é uma limitação legítima da análise das Lojas Baobá?",
+  "why": "Limitação é o que os dados não permitem afirmar. Faturamento não é lucro: a base não tem custos.",
+  "opts": [
+   "O gráfico ficou bonito",
+   "A base não tem custo dos produtos, então não dá para falar de lucro",
+   "A tabela dinâmica funcionou",
+   "Usamos o Claude"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "04",
+  "tipo": "vf",
+  "q": "Se uma dupla não atingir o mínimo no critério Visualização, ela não recebe o certificado, mesmo indo bem nos outros cinco.",
+  "why": "Visualização e Uso crítico da IA são obrigatórios. Os outros quatro entram na conta de pelo menos 3 dos 6.",
+  "opts": [
+   "Verdadeiro",
+   "Falso"
+  ],
+  "a": 0
+ },
+ {
+  "aula": "04",
+  "tipo": "mc",
+  "q": "Quanto tempo cada dupla tem para apresentar?",
+  "why": "Até 4 minutos: pergunta, limpeza, gráficos, 3 conclusões e limitação.",
+  "opts": [
+   "Até 2 minutos",
+   "Até 4 minutos",
+   "Até 10 minutos",
+   "Sem limite"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "04",
+  "tipo": "mc",
+  "q": "Em que ordem as abas do projeto devem ser preenchidas?",
+  "why": "É o método do curso: diagnosticar, tratar, analisar e comunicar. O Registro de IA acompanha o trabalho todo.",
+  "opts": [
+   "Gráficos → Conclusões → Base limpa",
+   "Diagnóstico → Base limpa → Registro de IA → Análise → Gráficos → Conclusões",
+   "Conclusões → Análise → Diagnóstico",
+   "Qualquer ordem"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "04",
+  "tipo": "mc",
+  "q": "Suponha que um vendedor dê mais desconto que os colegas e tenha ticket médio menor. Que conclusão é segura?",
+  "why": "Os dados mostram que duas coisas andam juntas, não que uma causa a outra. Afirmar causa exige mais informação.",
+  "opts": [
+   "O desconto causa vendas menores",
+   "Esse vendedor é ruim",
+   "Há uma associação entre mais desconto e ticket menor nesse vendedor; a base não mostra a causa",
+   "O desconto deve acabar"
+  ],
+  "a": 2
+ },
+ {
+  "aula": "02",
+  "tipo": "mc",
+  "q": "Você pediu ao Claude uma tabela de-para para a coluna Loja. O que conferir antes de usar?",
+  "why": "A tabela precisa cobrir todos os valores que o ÚNICO encontrou e levar cada um para um valor oficial. Valor novo inventado ou valor que ficou de fora estragam a padronização.",
+  "opts": [
+   "Se a resposta veio rápido",
+   "Se cada valor do ÚNICO aparece na tabela e só foi levado para valores oficiais",
+   "Se a tabela está em ordem alfabética",
+   "Nada: tabela de-para não tem erro"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "03",
+  "tipo": "mc",
+  "q": "O Claude desenhou na conversa um rascunho do gráfico. Qual é o próximo passo?",
+  "why": "O rascunho ajuda a testar a ideia. O gráfico do projeto é feito no Google Planilhas, a partir da tabela dinâmica, e os números do rascunho precisam bater com ela.",
+  "opts": [
+   "Usar o rascunho como gráfico final do projeto",
+   "Conferir os números com a tabela e montar o gráfico no Google Planilhas",
+   "Pedir mais cores",
+   "Apagar a tabela dinâmica"
+  ],
+  "a": 1
+ }
+]

@@ -1,0 +1,433 @@
+{
+  "titulo": "Tratamento e Visualização de Dados com IA",
+  "professor": "Prof. Rodrigo Lyra",
+  "url": "https://rodrigolyragti.github.io/dados-ia",
+  "descricao": "Página de apoio ao curso Tratamento e Visualização de Dados com IA na Treina Recife: slides, fórmulas, prompts, bases para praticar, projeto integrador e quiz.",
+  "carga_horaria": "12h",
+  "encontros": [
+    {
+      "num": "01",
+      "titulo": "Dados, qualidade e IA com responsabilidade",
+      "resumo": "Dado e informação, estrutura tabular, os quatro tipos de problema de qualidade, prompts, LGPD e conferência das respostas da IA.",
+      "descricao": "Antes de limpar, é preciso enxergar o problema: o que é um dado bem organizado, quais erros aparecem numa base real e como usar o Claude sem expor dados pessoais e sem aceitar resposta errada.",
+      "entrega": "diagnóstico da base de exercício",
+      "base": {
+        "arquivo": "base-exercicio.xlsx",
+        "descricao": "vendas fictícias das Lojas Baobá em 2025, com 246 linhas e problemas inseridos de propósito:"
+      },
+      "vimos": [
+        "<b>Dado</b> é o registro bruto; <b>informação</b> é o dado organizado que responde a uma pergunta",
+        "Estrutura tabular: <b>uma linha por registro</b>, <b>uma coluna por variável</b> e um só tipo de dado por coluna",
+        "O <b>dicionário de dados</b> diz o que cada coluna significa (está na aba Leia-me das bases)",
+        "Regra de ouro: <b>nunca altere o original</b>. Duplique a aba e trabalhe na cópia",
+        "Os quatro tipos de problema: <b>duplicatas</b>, <b>formatação inconsistente</b>, <b>valores ausentes</b> e <b>erros de registro</b>",
+        "Ferramentas de diagnóstico: filtro, ordenar, <code>ÚNICO</code>, <code>CONT.SE</code> e <code>CONTAR.VAZIO</code>",
+        "Prompt bom tem quatro partes: <b>contexto</b>, <b>tarefa</b>, <b>formato</b> da resposta e <b>cuidados</b>",
+        "LGPD: nome, e-mail e telefone são dados pessoais. Antes de usar IA, <b>remova ou troque por códigos</b> e envie só o necessário",
+        "A IA erra fórmulas e contas: <b>toda resposta é conferida</b> em uma amostra antes de ser usada"
+      ],
+      "codigos": [
+        {
+          "titulo": "Quais valores diferentes existem na coluna Loja?",
+          "codigo": "=ÚNICO(C2:C247)",
+          "obs": "A rede tem 6 lojas. Se aparecerem mais de 6 valores, há formatação inconsistente."
+        },
+        {
+          "titulo": "Quantos valores diferentes, em número",
+          "codigo": "=CONT.VALORES(ÚNICO(C2:C247))"
+        },
+        {
+          "titulo": "Marcar IDs repetidos (coluna auxiliar)",
+          "codigo": "=CONT.SE($A$2:$A$247;A2)",
+          "obs": "Resultado 2 ou mais: o ID aparece mais de uma vez. Use o filtro nessa coluna para ver só os repetidos."
+        },
+        {
+          "titulo": "Quantas células vazias tem a coluna Vendedor",
+          "codigo": "=CONTAR.VAZIO(D2:D247)"
+        },
+        {
+          "titulo": "Código no lugar do nome do cliente (anonimizar)",
+          "codigo": "=\"C\"&TEXTO(LIN()-1;\"000\")",
+          "obs": "Gera C001, C002… Depois use Colar especial → Somente valores e apague as colunas Cliente, Email e Telefone da cópia."
+        },
+        {
+          "titulo": "Diagnóstico de uma amostra (já sem dados pessoais)",
+          "tipo": "prompt",
+          "codigo": "Contexto: sou iniciante em análise de dados e uso o Google Planilhas em português do Brasil. Tenho uma base de vendas de uma rede de lojas. Cada linha é um item vendido.\n\nTarefa: analise a amostra abaixo e liste os problemas de qualidade que você encontrar, separando em quatro tipos: duplicatas, formatação inconsistente, valores ausentes e erros de registro.\n\nFormato: uma tabela com as colunas Tipo | Coluna | ID_Pedido de exemplo | Por que é um problema.\n\nCuidados: não invente linhas que não estão na amostra. Se não tiver certeza, diga que não tem certeza.\n\n[cole aqui 20 a 30 linhas, com cabeçalho, sem as colunas Cliente, Email e Telefone]"
+        },
+        {
+          "titulo": "Conferir uma resposta da IA",
+          "tipo": "prompt",
+          "codigo": "Você disse que a linha com ID_Pedido [ID] tem [problema]. Mostre exatamente qual valor dessa linha indica o problema e explique como eu confiro isso na planilha, sem usar IA."
+        }
+      ],
+      "exercicios": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09*"
+      ],
+      "frase": "Dado sujo é como feijão antes de catar: dá para cozinhar, mas alguém vai morder uma pedra. Diagnosticar é catar o feijão antes de pôr na panela.",
+      "status": "disponivel",
+      "temas_capa": [
+        [
+          "sheet",
+          "Dados tabulares"
+        ],
+        [
+          "search",
+          "Diagnóstico"
+        ],
+        [
+          "spark",
+          "Prompts"
+        ],
+        [
+          "shield",
+          "LGPD"
+        ]
+      ]
+    },
+    {
+      "num": "02",
+      "titulo": "Limpeza, transformação e tabela dinâmica",
+      "resumo": "Remover duplicatas, padronizar textos, datas e números, tratar valores ausentes e responder perguntas com tabela dinâmica.",
+      "descricao": "Do diagnóstico à base limpa: ferramentas de limpeza do Google Planilhas, fórmulas geradas e explicadas pelo Claude e testadas em amostra, e a primeira tabela dinâmica para transformar a base em respostas.",
+      "entrega": "base de exercício limpa e uma tabela dinâmica",
+      "base": {
+        "arquivo": "base-exercicio.xlsx",
+        "descricao": "continue na mesma base do Encontro 1, na sua aba de trabalho:"
+      },
+      "vimos": [
+        "<b>Dados → Limpeza de dados → Remover cópias</b> apaga linhas repetidas (confira quantas foram removidas)",
+        "<b>Dados → Limpeza de dados → Cortar espaços em branco</b> e a função <code>ARRUMAR</code> tiram espaços sobrando",
+        "Padronizar texto: <code>PRI.MAIÚSCULA</code>, <b>Localizar e substituir</b> (<kbd>Ctrl</kbd>+<kbd>H</kbd>) ou uma tabela de-para com <code>PROCV</code>",
+        "<b>Normalizar com IA</b>: cole no Claude a lista do <code>ÚNICO</code> (sem dados pessoais) e peça a <b>tabela de-para</b> pronta; confira se cada valor foi levado para um valor oficial e se nada foi inventado",
+        "Datas gravadas como texto viram datas com <code>DATA</code>, <code>ESQUERDA</code>, <code>EXT.TEXTO</code> e <code>DIREITA</code>",
+        "Números gravados como texto (“R$ 59,80”) viram números com <code>SUBSTITUIR</code> e <code>VALOR</code>",
+        "Valor ausente pede uma decisão registrada: <b>recalcular</b> (quando dá), <b>“Não informado”</b> (quando não dá) ou excluir (último caso)",
+        "Erro de registro se encontra com <b>regra de negócio</b>: quantidade negativa, preço fora da tabela, ano impossível, total que não confere",
+        "Fórmula do Claude é <b>testada em 5 a 10 linhas</b> antes de ir para a base toda. Depois, <b>Colar especial → Somente valores</b>",
+        "<b>Tabela dinâmica</b>: Linhas, Colunas, Valores (SOMA, MÉDIA, CONT) e Filtros. Faturamento só com <b>Status = Concluído</b>",
+        "Proporção: em Valores, <b>Mostrar como → % do total geral</b>. Variação no tempo: coluna auxiliar com <code>MÊS</code>"
+      ],
+      "codigos": [
+        {
+          "titulo": "Tirar espaços e padronizar maiúsculas",
+          "codigo": "=PRI.MAIÚSCULA(ARRUMAR(C2))",
+          "obs": "Resolve “boa viagem” e “ Boa viagem”, mas não resolve “Jaboatao” sem acento nem “B. Viagem”. Por isso a tabela de-para."
+        },
+        {
+          "titulo": "Tabela de-para: troca o valor errado pelo certo",
+          "codigo": "=SEERRO(PROCV(ARRUMAR(C2);DePara!$A:$B;2;FALSO);ARRUMAR(C2))",
+          "obs": "Numa aba DePara, coluna A com o valor errado e coluna B com o valor certo. Se não achar, mantém o original."
+        },
+        {
+          "titulo": "Data em texto (15.03.2025 ou 2025/03/15) para data",
+          "codigo": "=SE(ÉNÚM(B2);B2;SE(EXT.TEXTO(B2;3;1)=\".\";DATA(DIREITA(B2;4);EXT.TEXTO(B2;4;2);ESQUERDA(B2;2));DATA(ESQUERDA(B2;4);EXT.TEXTO(B2;6;2);DIREITA(B2;2))))",
+          "obs": "Se a célula já é data (número), mantém. Senão, monta a data pelo formato."
+        },
+        {
+          "titulo": "Ano digitado errado (2052 em vez de 2025)",
+          "codigo": "=SE(ANO(N2)>2025;DATA(2025;MÊS(N2);DIA(N2));N2)",
+          "obs": "N2 é a coluna de data já convertida pela fórmula anterior."
+        },
+        {
+          "titulo": "Valor em texto (“R$ 1.234,50”) para número",
+          "codigo": "=SE(ÉNÚM(M2);M2;VALOR(ARRUMAR(SUBSTITUIR(SUBSTITUIR(M2;\"R$\";\"\");\".\";\"\"))))",
+          "obs": "Funciona com a planilha na localidade Brasil (Arquivo → Configurações), onde a vírgula é o separador decimal."
+        },
+        {
+          "titulo": "Quantidade vazia ou negativa",
+          "codigo": "=SE(ÉCÉL.VAZIA(J2);ARRED(M2/(K2*(1-L2/100));0);ABS(J2))",
+          "obs": "Vazia: recalcula pelo total. Negativa: usa o valor absoluto, porque o total está positivo."
+        },
+        {
+          "titulo": "Conferir se o total bate",
+          "codigo": "=SE(ABS(M2-ARRED(J2*K2*(1-L2/100);2))>0,01;\"CONFERIR\";\"ok\")",
+          "obs": "Filtre por CONFERIR: são os erros de registro de total (e os de preço, se ainda não corrigiu)."
+        },
+        {
+          "titulo": "Mês da venda (para a tabela dinâmica)",
+          "codigo": "=MÊS(B2)"
+        },
+        {
+          "titulo": "Normalizar uma coluna: o Claude monta a tabela de-para",
+          "tipo": "prompt",
+          "codigo": "Contexto: uso o Google Planilhas em português do Brasil. A coluna Loja da minha base deveria ter só estes 6 valores oficiais: Boa Viagem, Casa Forte, Olinda, Jaboatão, Caruaru, Online. Com =ÚNICO(C2:C247) encontrei os valores listados abaixo.\n\nTarefa: monte uma tabela de-para que leve cada valor encontrado para um dos valores oficiais.\n\nFormato: duas colunas separadas por tabulação, sem texto antes ou depois: Valor encontrado | Valor padronizado. Uma linha para cada valor encontrado, inclusive os que já estão certos.\n\nCuidados: na segunda coluna, use só os valores oficiais. Se um valor não tiver correspondência clara, escreva REVISAR em vez de adivinhar.\n\n[cole aqui a lista que o ÚNICO devolveu]",
+          "obs": "Cole a resposta na aba DePara (colunas A e B) e use a fórmula de-para acima. Confira: a tabela tem o mesmo número de linhas que o ÚNICO? Algum valor oficial foi inventado? Depois de aplicar, o ÚNICO mostra só os valores oficiais? Serve igual para Categoria e Pagamento, trocando a lista de valores oficiais."
+        },
+        {
+          "titulo": "Plano de normalização da base inteira",
+          "tipo": "prompt",
+          "codigo": "Contexto: sou iniciante e uso o Google Planilhas em português do Brasil (funções em português, ponto e vírgula entre os argumentos). Minha base de vendas tem as colunas do dicionário abaixo e este diagnóstico de problemas.\n\n[cole o dicionário de dados e a tabela da sua aba Diagnóstico, sem dados pessoais]\n\nTarefa: proponha um plano para normalizar a base, coluna por coluna, nesta ordem: duplicatas, textos, datas e números, valores ausentes, erros de registro.\n\nFormato: tabela com Ordem | Coluna | Problema | Ferramenta do menu ou fórmula | Como conferir o resultado.\n\nCuidados: prefira as ferramentas do menu Dados quando existirem. Não invente problemas que não estão no diagnóstico. Não use Apps Script. Para valores ausentes, não sugira inventar valores.",
+          "obs": "O plano é um roteiro, não a limpeza feita: cada passo continua sendo testado em poucas linhas antes de ir para a base toda."
+        },
+        {
+          "titulo": "Pedir uma fórmula ao Claude",
+          "tipo": "prompt",
+          "codigo": "Contexto: uso o Google Planilhas em português do Brasil (funções em português e ponto e vírgula entre os argumentos). Na coluna B tenho datas; a maioria é data de verdade, mas algumas estão como texto nos formatos 15.03.2025 e 2025/03/15.\n\nTarefa: escreva uma fórmula para a coluna N que devolva sempre uma data válida.\n\nFormato: a fórmula em uma linha e, abaixo, a explicação de cada parte em linguagem simples.\n\nCuidados: não use Apps Script nem funções que não existem no Google Planilhas. Diga como eu testo a fórmula em poucas linhas antes de aplicar na base toda."
+        },
+        {
+          "titulo": "Pedir explicação de um erro",
+          "tipo": "prompt",
+          "codigo": "No Google Planilhas em português, a fórmula abaixo deu o erro [cole o erro, ex.: #VALOR!]. Explique em linguagem simples o que causa esse erro e como corrigir. Não reescreva a fórmula inteira se uma mudança pequena resolver.\n\n[cole a fórmula]"
+        }
+      ],
+      "exercicios": [
+        "L01",
+        "L02",
+        "L03",
+        "L04",
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L09",
+        "L10*",
+        "L11*"
+      ],
+      "frase": "Limpar dados é como arrumar a mesa antes do almoço: ninguém elogia, mas sem isso a refeição vira bagunça. A tabela dinâmica é servir o prato.",
+      "status": "disponivel",
+      "temas_capa": [
+        [
+          "broom",
+          "Limpeza"
+        ],
+        [
+          "calendar",
+          "Datas e números"
+        ],
+        [
+          "spark",
+          "Fórmulas com IA"
+        ],
+        [
+          "pivot",
+          "Tabela dinâmica"
+        ]
+      ]
+    },
+    {
+      "num": "03",
+      "titulo": "Visualização: o gráfico certo para cada pergunta",
+      "resumo": "Comparação, composição, distribuição e tendência; boas práticas de clareza; início do projeto integrador com o sorteio das perguntas.",
+      "descricao": "Um gráfico é uma resposta desenhada. Vamos escolher o tipo pelo propósito, construir gráficos claros no Google Planilhas e começar o projeto integrador: sorteio da pergunta de negócio e diagnóstico da base.",
+      "entrega": "3 gráficos de exercício e o diagnóstico da base do projeto",
+      "base": {
+        "arquivo": "base-exercicio-limpa.xlsx",
+        "descricao": "use a sua base limpa do Encontro 2. Faltou? Use a versão já limpa:"
+      },
+      "vimos": [
+        "Primeiro a pergunta, depois o gráfico. O tipo depende do <b>propósito</b>",
+        "<b>Comparação</b> entre categorias: colunas ou barras (barras quando os nomes são longos)",
+        "<b>Composição</b> (partes de um todo): pizza ou rosca só com até 5 fatias; acima disso, barras ou barras 100%",
+        "<b>Distribuição</b> (como os valores se espalham): histograma",
+        "<b>Tendência</b> no tempo: linha, com os meses em ordem no eixo horizontal",
+        "A <a href=\"../../graficos.html\">galeria de gráficos</a> mostra 10 padrões com exemplos da base: colunas, barras, linha, colunas agrupadas, barras 100%, rosca, histograma, dispersão, indicador e tabela com escala de cores",
+        "Clareza: título que diz a conclusão, eixos rotulados, barras começando no zero, barras ordenadas, uma cor de destaque, nada de 3D",
+        "No Google Planilhas: selecione os dados → <b>Inserir → Gráfico</b> → Editor de gráficos (abas <b>Configurar</b> e <b>Personalizar</b>)",
+        "Gráfico feito a partir da tabela dinâmica acompanha os filtros dela",
+        "Prompts para visualizar: pedir ao Claude o <b>passo a passo do gráfico</b> no Google Planilhas, um <b>rascunho</b> desenhado na conversa e a <b>revisão</b> do gráfico pela lista de clareza",
+        "O Claude ajuda a escolher o tipo e a escrever títulos, mas os números do gráfico vêm da sua planilha",
+        "Projeto: cada dupla sorteia uma pergunta, copia a planilha modelo e preenche a aba Diagnóstico"
+      ],
+      "codigos": [
+        {
+          "titulo": "Escolher o gráfico",
+          "tipo": "prompt",
+          "codigo": "Contexto: tenho uma tabela dinâmica no Google Planilhas com [descreva: ex.: faturamento por mês de 2025, 12 linhas].\n\nTarefa: qual tipo de gráfico mostra melhor [a pergunta: ex.: se as vendas sobem ou caem ao longo do ano]?\n\nFormato: indique um tipo principal e uma alternativa, com uma frase de justificativa para cada.\n\nCuidados: considere que o público não é especialista. Não use gráficos 3D."
+        },
+        {
+          "titulo": "Título que diz a conclusão",
+          "tipo": "prompt",
+          "codigo": "Meu gráfico mostra [descreva o que o gráfico mostra, com os números principais]. Sugira 3 títulos curtos (até 10 palavras) que digam a conclusão principal, e não só o assunto. Exemplo de título de assunto: \"Faturamento por loja\". Exemplo de título de conclusão: \"Boa Viagem fatura mais que o dobro de Casa Forte\"."
+        },
+        {
+          "titulo": "Do resumo ao gráfico: passo a passo no Google Planilhas",
+          "tipo": "prompt",
+          "codigo": "Contexto: uso o Google Planilhas em português do Brasil. Tenho esta tabela dinâmica, sem dados pessoais:\n\n[cole a tabela, ex.: Mês | Faturamento, com os 12 meses]\n\nQuero responder à pergunta: [ex.: as vendas sobem ou caem ao longo do ano?]\n\nTarefa: diga qual gráfico usar e me guie para criá-lo no Google Planilhas.\n\nFormato: 1) tipo de gráfico e por quê, em uma frase; 2) passos em Inserir → Gráfico, na aba Configurar (tipo, eixo X, série); 3) ajustes na aba Personalizar (título que diga a conclusão, títulos dos eixos com a unidade, cor de destaque, rótulos de dados).\n\nCuidados: use só os números da tabela, sem calcular números novos. Se não tiver certeza do nome de um menu, diga que não tem certeza.",
+          "obs": "Siga os passos na sua planilha. Se um menu tiver outro nome, procure pelo mais parecido e anote a diferença no Registro de IA."
+        },
+        {
+          "titulo": "Rascunho do gráfico na conversa",
+          "tipo": "prompt",
+          "codigo": "Com os números da tabela abaixo, desenhe aqui na conversa um rascunho de gráfico de [colunas / linha / rosca], com título que diga a conclusão e eixos rotulados com a unidade. Use exatamente os números da tabela, sem acrescentar nem arredondar dados.\n\n[cole a tabela resumida]",
+          "obs": "Bom para testar ideias rápido. O gráfico que vale no projeto é o do Google Planilhas (aba Gráficos). Confira se cada número do rascunho bate com a sua tabela."
+        },
+        {
+          "titulo": "Revisar o gráfico pela lista de clareza",
+          "tipo": "prompt",
+          "codigo": "Vou descrever meu gráfico [ou anexe um print dele]: tipo [..], título [..], eixo X [..], eixo Y [..], quantidade de categorias [..], cores [..].\n\nAvalie com esta lista: título diz a conclusão; eixos rotulados com a unidade; colunas e barras começam no zero; barras ordenadas (exceto ordem natural, como meses); uma cor de destaque; sem 3D; tipo de gráfico adequado ao propósito.\n\nFormato: para cada item, \"ok\" ou \"ajustar\", com uma sugestão curta.",
+          "obs": "A decisão final é sua: se discordar de uma sugestão, mantenha e saiba explicar por quê."
+        },
+        {
+          "titulo": "Faixa de valores para histograma (coluna auxiliar)",
+          "codigo": "=SE(M2<100;\"0–99\";SE(M2<200;\"100–199\";SE(M2<400;\"200–399\";\"400 ou mais\")))",
+          "obs": "Alternativa ao tipo Histograma do Google Planilhas: conte as faixas numa tabela dinâmica e faça um gráfico de colunas."
+        }
+      ],
+      "exercicios": [
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05",
+        "V06",
+        "V08*",
+        "V07*"
+      ],
+      "frase": "Gráfico é tradução: a tabela fala a língua dos números, o gráfico fala a língua de quem decide. Escolha o tipo pela pergunta, não pela beleza.",
+      "status": "disponivel",
+      "temas_capa": [
+        [
+          "chart",
+          "Comparação"
+        ],
+        [
+          "pie",
+          "Composição"
+        ],
+        [
+          "dist",
+          "Distribuição"
+        ],
+        [
+          "trend",
+          "Tendência"
+        ]
+      ]
+    },
+    {
+      "num": "04",
+      "titulo": "Projeto integrador: da base bruta às conclusões",
+      "resumo": "Conclusão do projeto em duplas, apresentação de até 4 minutos, rubrica e encerramento do curso.",
+      "descricao": "O fluxo completo em uma tarde: terminar a limpeza, responder à pergunta com tabela dinâmica e gráficos, escrever três conclusões sustentadas pelos dados e apresentar para a turma.",
+      "entrega": "planilha do projeto e apresentação da dupla",
+      "base": {
+        "arquivo": "modelo-projeto.xlsx",
+        "descricao": "a planilha modelo do projeto, com a base das Lojas Baobá 2026 na aba Original:"
+      },
+      "vimos": [
+        "O projeto tem seis abas, uma para cada critério da rubrica: Diagnóstico, Base limpa, Registro de IA, Análise, Gráficos e Conclusões",
+        "Certificado: <b>75% de frequência</b> e o mínimo em <b>pelo menos 3 dos 6 critérios</b>, sendo obrigatórios <b>Uso crítico da IA</b> e <b>Visualização</b>",
+        "Conclusão boa = <b>afirmação + número + comparação</b> (ex.: “Em 2025, Boa Viagem faturou 34% do total, mais que Olinda e Caruaru juntas”)",
+        "Toda análise tem <b>limitação</b>: o que a base não permite afirmar, ou um erro da IA que vocês corrigiram",
+        "Apresentação de até 4 minutos: pergunta → como limparam → gráficos → 3 conclusões → limitação",
+        "Feedback pela rubrica: o que ficou forte e o que melhorar"
+      ],
+      "codigos": [
+        {
+          "titulo": "Revisar as conclusões",
+          "tipo": "prompt",
+          "codigo": "Somos uma dupla de iniciantes em análise de dados. Nossa pergunta de negócio é: [pergunta]. Estas são as nossas 3 conclusões e os números da nossa tabela dinâmica: [cole as conclusões e a tabela resumida, sem dados pessoais].\n\nTarefa: verifique se cada conclusão é sustentada pelos números mostrados. Aponte qualquer conclusão que diga mais do que os dados permitem.\n\nFormato: para cada conclusão, responda Sustentada / Parcialmente / Não sustentada, com uma frase de motivo.\n\nCuidados: não recalcule nada que não esteja na tabela. Se faltar informação, diga o que falta."
+        },
+        {
+          "titulo": "Roteiro da apresentação",
+          "tipo": "prompt",
+          "codigo": "Monte um roteiro de fala de até 4 minutos para duas pessoas apresentarem esta análise: [pergunta, 3 conclusões e a limitação]. Divida o tempo entre as duas pessoas e use frases simples, sem jargão."
+        }
+      ],
+      "exercicios": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07*"
+      ],
+      "frase": "Dado sem conclusão é arquivo; conclusão sem dado é opinião. O projeto junta as duas coisas em quatro minutos.",
+      "status": "disponivel",
+      "temas_capa": [
+        [
+          "db",
+          "Base bruta"
+        ],
+        [
+          "broom",
+          "Limpeza"
+        ],
+        [
+          "pivot",
+          "Análise"
+        ],
+        [
+          "board",
+          "Apresentação"
+        ]
+      ]
+    }
+  ],
+  "perguntas": [
+    [
+      "P1",
+      "Desempenho das lojas",
+      "Qual loja mais faturou em 2026 e como o faturamento de cada loja evoluiu mês a mês?"
+    ],
+    [
+      "P2",
+      "Mix de produtos",
+      "Quais categorias e produtos puxam o faturamento da rede, e qual a participação de cada categoria no total?"
+    ],
+    [
+      "P3",
+      "Sazonalidade",
+      "Em quais meses a rede vende mais e menos? O aumento vem de mais vendas ou de vendas maiores (ticket médio)?"
+    ],
+    [
+      "P4",
+      "Formas de pagamento",
+      "Como os clientes pagam? O ticket médio muda conforme a forma de pagamento?"
+    ],
+    [
+      "P5",
+      "Vendedores e descontos",
+      "Quais vendedores mais faturam? Dar mais desconto está ligado a vendas maiores?"
+    ],
+    [
+      "P6",
+      "Canais e cancelamentos",
+      "Como o canal Online se compara às lojas físicas em faturamento, ticket médio e cancelamentos?"
+    ]
+  ],
+  "rubrica": [
+    {
+      "criterio": "1. Diagnóstico",
+      "minimo": "3 tipos de problema identificados, cada um com um exemplo",
+      "evidencia": "Aba Diagnóstico"
+    },
+    {
+      "criterio": "2. Limpeza",
+      "minimo": "Problemas identificados corrigidos, com a base original preservada",
+      "evidencia": "Abas Original e Base limpa"
+    },
+    {
+      "criterio": "3. Uso crítico da IA",
+      "minimo": "Pelo menos 2 prompts registrados, cada um com a verificação feita na resposta",
+      "evidencia": "Aba Registro de IA",
+      "obrigatorio": true
+    },
+    {
+      "criterio": "4. Análise",
+      "minimo": "Pelo menos 1 tabela dinâmica que responde à pergunta de negócio",
+      "evidencia": "Aba Análise"
+    },
+    {
+      "criterio": "5. Visualização",
+      "minimo": "3 gráficos de tipos diferentes, com título e eixos rotulados, adequados ao propósito",
+      "evidencia": "Aba Gráficos",
+      "obrigatorio": true
+    },
+    {
+      "criterio": "6. Conclusões",
+      "minimo": "3 conclusões sustentadas pelos dados e 1 limitação ou erro da IA apontado",
+      "evidencia": "Apresentação da dupla (até 4 min) e aba Conclusões"
+    }
+  ]
+}

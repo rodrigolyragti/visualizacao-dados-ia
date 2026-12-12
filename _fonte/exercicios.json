@@ -1,0 +1,177 @@
+{
+"D01": {
+"t": "Conheça a base",
+"body": "Abra a <code>base-exercicio.xlsx</code> no Google Planilhas e leia a aba <b>Leia-me</b>. Responda: o que cada linha representa? Quantas linhas de dados e quantas colunas a aba Original tem?",
+"confira": "cada linha é um item vendido; são 246 linhas de dados e 15 colunas."
+},
+"D02": {
+"t": "Proteja o original",
+"body": "Clique com o botão direito na aba Original → <b>Duplicar</b>. Renomeie a cópia para <b>Trabalho</b>. Daqui em diante, só a aba Trabalho é alterada.",
+"confira": "a aba Original continua igual ao arquivo baixado."
+},
+"D03": {
+"t": "Quantas lojas a rede tem?",
+"body": "A rede tem 6 lojas (5 físicas e a Online). Numa célula vazia, use <code>=ÚNICO(C2:C247)</code> e depois <code>=CONT.VALORES(ÚNICO(C2:C247))</code>. Anote quais valores são, na verdade, a mesma loja escrita de outro jeito.",
+"confira": "aparecem 13 valores diferentes para 6 lojas."
+},
+"D04": {
+"t": "Caça às duplicatas",
+"body": "Crie uma coluna auxiliar com <code>=CONT.SE($A$2:$A$247;A2)</code> e arraste até o fim. Filtre essa coluna pelos valores maiores que 1. Confira se as linhas repetidas são cópias exatas.",
+"confira": "6 linhas aparecem duas vezes (12 linhas marcadas com 2)."
+},
+"D05": {
+"t": "Onde faltam dados",
+"body": "Use <code>CONTAR.VAZIO</code> nas colunas Vendedor, Quantidade e Pagamento. Para cada uma, decida: dá para descobrir o valor que falta usando as outras colunas?",
+"confira": "3 vazios em Vendedor, 2 em Quantidade e 3 em Pagamento. Só a Quantidade dá para recalcular."
+},
+"D06": {
+"t": "Valores impossíveis",
+"body": "Ordene (numa cópia) ou filtre as colunas Quantidade, Preco_Unitario e Data. Procure quantidades negativas, preços muito acima da tabela e anos que não existem na base.",
+"confira": "2 quantidades negativas, 2 preços 100 vezes maiores e 2 datas no ano 2052."
+},
+"D07": {
+"t": "Anonimize uma amostra",
+"body": "Copie as 30 primeiras linhas da aba Trabalho para uma aba nova chamada <b>Amostra IA</b>. Nessa aba, apague as colunas Cliente, Email e Telefone. Se precisar identificar clientes, use um código (<code>C001</code>, <code>C002</code>…).",
+"confira": "a aba Amostra IA não tem nenhum nome, e-mail ou telefone."
+},
+"D08": {
+"t": "Primeiro prompt e primeira conferência",
+"body": "Cole a Amostra IA no Claude com o prompt de diagnóstico do encontro. Escolha <b>uma</b> afirmação da resposta e confira na planilha se ela é verdadeira. Anote o prompt, a afirmação e o que você encontrou.",
+"confira": "você sabe dizer se o Claude acertou ou errou aquela afirmação, e como verificou."
+},
+"D09": {
+"t": "Tabela de diagnóstico completa",
+"body": "Numa aba <b>Diagnóstico</b>, monte uma tabela com Tipo de problema | Coluna | Exemplo (ID_Pedido) | Quantidade. Inclua os quatro tipos. Não esqueça os textos fora do padrão em Categoria e Pagamento e as datas e valores gravados como texto.",
+"confira": "Categoria tem 9 grafias para 5 categorias; Pagamento tem 9 grafias (e vazios) para 5 formas; há 3 datas e 3 valores gravados como texto."
+},
+"L01": {
+"t": "Remover cópias",
+"body": "Na aba Trabalho, selecione todos os dados → <b>Dados → Limpeza de dados → Remover cópias</b>, com a opção de que os dados têm linha de cabeçalho. Anote quantas linhas foram removidas.",
+"confira": "6 linhas removidas; ficam 240 linhas de dados."
+},
+"L02": {
+"t": "Padronize a coluna Loja",
+"body": "Use <b>Cortar espaços em branco</b> e depois uma tabela de-para (aba DePara + <code>PROCV</code>) ou <b>Localizar e substituir</b>. Confira com <code>ÚNICO</code>.",
+"confira": "<code>ÚNICO</code> mostra só 6 lojas."
+},
+"L03": {
+"t": "Padronize Categoria e Pagamento",
+"body": "Mesmo processo da coluna Loja. Experimente o prompt <b>Normalizar uma coluna</b>: cole a lista do <code>ÚNICO</code> no Claude, peça a tabela de-para e cole a resposta na aba DePara. Antes de aplicar na coluna inteira, teste em 5 linhas que tenham problema.",
+"confira": "5 categorias e 5 formas de pagamento (além dos vazios, que você vai tratar no L06)."
+},
+"L04": {
+"t": "Datas de verdade",
+"body": "Crie uma coluna de data corrigida com a fórmula do encontro (ou com uma fórmula pedida ao Claude). Corrija também o ano 2052. Formate a coluna como data (<b>Formatar → Número → Data</b>).",
+"confira": "todas as 240 datas estão entre 01/01/2025 e 31/12/2025."
+},
+"L05": {
+"t": "Valores de verdade",
+"body": "Converta os 3 valores gravados como texto (“R$ …”) em números. Dica: números ficam alinhados à direita da célula; textos, à esquerda.",
+"confira": "a soma da coluna Valor_Total passa a considerar todas as linhas."
+},
+"L06": {
+"t": "Trate os vazios e registre a decisão",
+"body": "Quantidade vazia: recalcule pelo total. Vendedor e Pagamento vazios: preencha com <b>Não informado</b>. Numa aba <b>Decisões</b>, escreva o que fez e por quê.",
+"confira": "<code>CONTAR.VAZIO</code> dá 0 nas três colunas."
+},
+"L07": {
+"t": "Corrija os erros de registro",
+"body": "Quantidade negativa: valor absoluto. Preço 100 vezes maior: divida por 100 (compare com outros itens do mesmo produto). Depois, crie a coluna de conferência do total e corrija o que aparecer como CONFERIR.",
+"confira": "nenhuma linha com CONFERIR."
+},
+"L08": {
+"t": "Primeira tabela dinâmica: faturamento por loja",
+"body": "Selecione a base limpa → <b>Inserir → Tabela dinâmica</b> → nova página. Linhas: Loja. Valores: Valor_Total (SOMA). Filtro: Status = Concluído. Classifique do maior para o menor.",
+"confira": "total geral de R$ 58.800,25 e Boa Viagem em primeiro, com R$ 20.000,38. Deu diferente? Algum passo da limpeza ficou para trás."
+},
+"L09": {
+"t": "Participação por categoria",
+"body": "Nova tabela dinâmica: Linhas = Categoria; Valores = Valor_Total (SOMA), mostrado como <b>% do total geral</b>; filtro Status = Concluído.",
+"confira": "Eletroportáteis responde por 45,5% do faturamento."
+},
+"L10": {
+"t": "Variação no tempo",
+"body": "Crie a coluna Mês com <code>=MÊS(B2)</code> (use a coluna de data corrigida). Faça uma tabela dinâmica com o faturamento e o ticket médio (MÉDIA de Valor_Total) por mês.",
+"confira": "março tem o maior faturamento (R$ 7.388,17); dezembro tem mais itens vendidos (31), mas o menor ticket médio."
+},
+"L11": {
+"t": "Ache o erro da IA",
+"body": "Peça ao Claude uma fórmula para converter os valores em texto <b>sem dizer</b> que sua planilha está em português. Teste a fórmula. Funcionou? Se não, descubra o porquê e registre o que aprendeu.",
+"confira": "você consegue explicar a diferença entre a fórmula em inglês (SUBSTITUTE, VALUE, vírgula) e a em português (SUBSTITUIR, VALOR, ponto e vírgula)."
+},
+"V01": {
+"t": "Comparação: faturamento por loja",
+"body": "A partir da tabela dinâmica do L08, faça um gráfico de colunas ou de barras, ordenado do maior para o menor. Escreva um título que diga a conclusão.",
+"confira": "o eixo de valores começa no zero e o título não é só “Faturamento por loja”."
+},
+"V02": {
+"t": "Composição: formas de pagamento",
+"body": "Tabela dinâmica com a contagem de itens por Pagamento (Status = Concluído) e gráfico de pizza ou rosca, com os percentuais nas fatias. Fatias muito pequenas atrapalham: experimente juntar Boleto e Não informado em <b>Outros</b>, ou troque a pizza por barras.",
+"confira": "Cartão de crédito é a maior fatia, com cerca de 39% dos itens; Boleto e Não informado juntos não chegam a 2%."
+},
+"V03": {
+"t": "Tendência: faturamento mês a mês",
+"body": "Gráfico de linha com o faturamento por mês (use a tabela do L10). Os meses precisam estar em ordem, de 1 a 12.",
+"confira": "a linha mostra o pico em março e a queda em fevereiro."
+},
+"V04": {
+"t": "Distribuição: o tamanho das vendas",
+"body": "Crie a coluna Faixa com a fórmula do encontro, conte os itens por faixa numa tabela dinâmica e faça um gráfico de colunas (ou use o tipo Histograma direto na coluna Valor_Total).",
+"confira": "a faixa de 0 a 99 reais é a mais frequente, com 75 itens concluídos."
+},
+"V05": {
+"t": "Conserte o gráfico",
+"body": "Pegue um dos seus gráficos e aplique a lista de clareza: título com conclusão, eixos rotulados, sem legenda desnecessária, uma cor de destaque. Compare o antes e o depois.",
+"confira": "alguém que não viu a tabela entende a mensagem em 5 segundos."
+},
+"V06": {
+"t": "Comece o projeto",
+"body": "Com sua dupla: anote a pergunta sorteada, faça uma cópia da <code>modelo-projeto.xlsx</code> no Google Drive, compartilhe com o professor e preencha a aba <b>Diagnóstico</b> com pelo menos 3 tipos de problema.",
+"confira": "a aba Diagnóstico tem 3 ou mais tipos, cada um com um exemplo de ID_Pedido."
+},
+"V07": {
+"t": "Títulos com ajuda do Claude",
+"body": "Use o prompt de títulos do encontro em um dos seus gráficos. Escolha um dos títulos sugeridos e confira se o número citado está correto na sua tabela.",
+"confira": "o título escolhido diz uma conclusão que a sua tabela confirma."
+},
+"P01": {
+"t": "Base limpa",
+"body": "Termine a limpeza na aba <b>Base limpa</b>, sem mexer na aba Original. Use as mesmas técnicas do Encontro 2.",
+"confira": "<code>ÚNICO</code> nas colunas de texto mostra só valores padronizados e não sobram linhas repetidas."
+},
+"P02": {
+"t": "Registro de IA",
+"body": "Na aba <b>Registro de IA</b>, registre pelo menos 2 prompts que vocês usaram, o que o Claude respondeu e <b>como vocês conferiram</b> cada resposta.",
+"confira": "a coluna “Como eu conferi” está preenchida nas duas linhas (critério obrigatório)."
+},
+"P03": {
+"t": "Análise",
+"body": "Na aba <b>Análise</b>, escreva a pergunta sorteada e monte a tabela dinâmica (ou as tabelas) que a respondem. Lembre do filtro Status = Concluído para faturamento.",
+"confira": "olhando só a tabela, dá para responder à pergunta."
+},
+"P04": {
+"t": "Três gráficos",
+"body": "Na aba <b>Gráficos</b>, 3 gráficos de tipos diferentes, com título e eixos rotulados. Preencha a tabela dizendo o propósito de cada um.",
+"confira": "três tipos diferentes e cada um combina com o propósito escrito (critério obrigatório)."
+},
+"P05": {
+"t": "Conclusões e limitação",
+"body": "Na aba <b>Conclusões</b>, escreva 3 conclusões no formato afirmação + número + comparação, e 1 limitação da análise ou um erro da IA que vocês corrigiram.",
+"confira": "cada conclusão tem pelo menos um número que está na aba Análise."
+},
+"P06": {
+"t": "Ensaie a apresentação",
+"body": "Ensaie com cronômetro: pergunta, como limparam, gráficos, 3 conclusões e limitação, em até 4 minutos, com as duas pessoas falando.",
+"confira": "o ensaio coube em 4 minutos."
+},
+"P07": {
+"t": "Autoavaliação pela rubrica",
+"body": "Antes de apresentar, leiam a rubrica na página Projeto e marquem quais critérios vocês acham que atingiram. Depois comparem com o retorno do professor.",
+"confira": "vocês sabem dizer, critério por critério, onde está a evidência."
+},
+"V08": {
+"t": "Do prompt ao gráfico",
+"body": "Use o prompt <b>Do resumo ao gráfico</b> com a tabela do V03 e siga o passo a passo do Claude no Google Planilhas. Depois, use o prompt <b>Revisar o gráfico</b> e aplique as sugestões com que concordar. Anote no seu registro o que o Claude acertou e o que você precisou ajustar.",
+"confira": "o gráfico final está na sua planilha, com os mesmos números da tabela dinâmica."
+}
+}
