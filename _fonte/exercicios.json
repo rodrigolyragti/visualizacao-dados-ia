@@ -36,7 +36,7 @@
 },
 "D08": {
 "t": "Primeiro prompt e primeira conferência",
-"body": "Cole a Amostra IA no Claude com o prompt de diagnóstico do encontro. Escolha <b>uma</b> afirmação da resposta e confira na planilha se ela é verdadeira. Anote o prompt, a afirmação e o que você encontrou.",
+"body": "Cole a Amostra IA no Claude com o prompt de diagnóstico da aula. Escolha <b>uma</b> afirmação da resposta e confira na planilha se ela é verdadeira. Anote o prompt, a afirmação e o que você encontrou.",
 "confira": "você sabe dizer se o Claude acertou ou errou aquela afirmação, e como verificou."
 },
 "D09": {
@@ -61,7 +61,7 @@
 },
 "L04": {
 "t": "Datas de verdade",
-"body": "Crie uma coluna de data corrigida com a fórmula do encontro (ou com uma fórmula pedida ao Claude). Corrija também o ano 2052. Formate a coluna como data (<b>Formatar → Número → Data</b>).",
+"body": "Crie uma coluna de data corrigida com a fórmula da aula (ou com uma fórmula pedida ao Claude). Corrija também o ano 2052. Formate a coluna como data (<b>Formatar → Número → Data</b>).",
 "confira": "todas as 240 datas estão entre 01/01/2025 e 31/12/2025."
 },
 "L05": {
@@ -116,7 +116,7 @@
 },
 "V04": {
 "t": "Distribuição: o tamanho das vendas",
-"body": "Crie a coluna Faixa com a fórmula do encontro, conte os itens por faixa numa tabela dinâmica e faça um gráfico de colunas (ou use o tipo Histograma direto na coluna Valor_Total).",
+"body": "Crie a coluna Faixa com a fórmula da aula, conte os itens por faixa numa tabela dinâmica e faça um gráfico de colunas (ou use o tipo Histograma direto na coluna Valor_Total).",
 "confira": "a faixa de 0 a 99 reais é a mais frequente, com 75 itens concluídos."
 },
 "V05": {
@@ -131,12 +131,12 @@
 },
 "V07": {
 "t": "Títulos com ajuda do Claude",
-"body": "Use o prompt de títulos do encontro em um dos seus gráficos. Escolha um dos títulos sugeridos e confira se o número citado está correto na sua tabela.",
+"body": "Use o prompt de títulos da aula em um dos seus gráficos. Escolha um dos títulos sugeridos e confira se o número citado está correto na sua tabela.",
 "confira": "o título escolhido diz uma conclusão que a sua tabela confirma."
 },
 "P01": {
 "t": "Base limpa",
-"body": "Termine a limpeza na aba <b>Base limpa</b>, sem mexer na aba Original. Use as mesmas técnicas do Encontro 2.",
+"body": "Termine a limpeza na aba <b>Base limpa</b>, sem mexer na aba Original. Use as mesmas técnicas da Aula 2.",
 "confira": "<code>UNIQUE</code> nas colunas de texto mostra só valores padronizados e não sobram linhas repetidas."
 },
 "P02": {

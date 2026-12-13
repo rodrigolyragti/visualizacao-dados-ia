@@ -256,6 +256,12 @@ body.com-notas .notas { display: block; }
   .fragmento { opacity: 1 !important; transform: none !important; }
   .s-ui, .s-barra, .s-relogio, .notas, .s-nav { display: none !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* cartas: no PDF aparecem a pergunta e a resposta, sem efeito 3D */
+  .virar { height: auto; perspective: none; }
+  .virar > div { transform: none !important; display: grid; gap: 6px; height: auto; }
+  .virar .frente, .virar .verso { position: static; transform: none; backface-visibility: visible; min-height: 64px; padding: 10px; }
+  .virar .frente { font-size: 20px; }
+  .virar .frente::after { content: none; }
 }
 [hidden] { display: none !important; }
 .card.navy code { background: rgba(255,255,255,.14); border: 0; color: #fff; }
@@ -300,3 +306,13 @@ body.com-notas .notas { display: block; }
 .eps > div:nth-child(9) { background: var(--p-teal); } .eps > div:nth-child(9) .rt { color: var(--c-teal); }
 .eps:has(> div:nth-child(7)) > div { padding: 16px 16px; } .eps:has(> div:nth-child(7)) p { font-size: 17px; }
 .eps:has(> div:nth-child(7)) .rt { letter-spacing: .12em; }
+/* botões da barra: tela cheia, cronômetro e PDF */
+.s-ui .ferr { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; text-decoration: none; }
+.s-ui .ferr svg { flex-shrink: 0; }
+.s-ui .ferr[aria-pressed="true"] { background: var(--laranja); border-color: var(--laranja); font-variant-numeric: tabular-nums; }
+.s-ui [data-s-crono][aria-pressed="true"] .rotulo-ferr { display: inline !important; min-width: 40px; }
+@media (max-width: 1180px) { .s-ui .rotulo-ferr { display: none; } }
+@media (max-width: 1180px) and (min-width: 1px) { .s-ui .atalhos { display: none; } }
+@media (max-width: 420px) { .s-ui { gap: 6px; padding: 0 8px; } .s-ui .ferr { padding: 7px 8px; } .s-contador { min-width: 40px; } }
+.s-relogio { right: 68px; }
+@media (max-width: 520px) { .s-ui .tema { display: none; } }

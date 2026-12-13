@@ -4,7 +4,7 @@
   "url": "https://rodrigolyragti.github.io/visualizacao-dados-ia",
   "descricao": "Página de apoio ao curso Tratamento e Visualização de Dados com IA na Treina Recife: slides, fórmulas, prompts, bases para praticar, projeto integrador e quiz.",
   "carga_horaria": "12h",
-  "encontros": [
+  "aulas": [
     {
       "num": "01",
       "titulo": "Dados, qualidade e IA com responsabilidade",
@@ -103,7 +103,7 @@
       "entrega": "base de exercício limpa e uma tabela dinâmica",
       "base": {
         "arquivo": "base-exercicio.xlsx",
-        "descricao": "continue na mesma base do Encontro 1, na sua aba de trabalho:"
+        "descricao": "continue na mesma base da Aula 1, na sua aba de trabalho:"
       },
       "vimos": [
         "<b>Dados → Limpeza de dados → Remover cópias</b> apaga linhas repetidas (confira quantas foram removidas)",
@@ -223,7 +223,7 @@
       "entrega": "3 gráficos de exercício e o diagnóstico da base do projeto",
       "base": {
         "arquivo": "base-exercicio-limpa.xlsx",
-        "descricao": "use a sua base limpa do Encontro 2. Faltou? Use a versão já limpa:"
+        "descricao": "use a sua base limpa da Aula 2. Faltou? Use a versão já limpa:"
       },
       "vimos": [
         "Primeiro a pergunta, depois o gráfico. O tipo depende do <b>propósito</b>",

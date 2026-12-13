@@ -1,4 +1,4 @@
-/* Quiz do curso de Dados com IA: perguntas por encontro, correção imediata e resultado. */
+/* Quiz do curso de Dados com IA: perguntas por aula, correção imediata e resultado. */
 (function () {
   var raiz = document.getElementById("quiz");
   if (!raiz) return;
@@ -22,13 +22,13 @@
   function embaralhar(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function ler() { try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch (e) { return {}; } }
   function gravar(d) { try { localStorage.setItem(CHAVE, JSON.stringify(d)); } catch (e) {} }
-  function nomeAula(n) { return n === "todas" ? "Todos os encontros" : "Encontro " + n + " · " + AULAS[n]; }
+  function nomeAula(n) { return n === "todas" ? "Todas as aulas" : "Aula " + n + " · " + AULAS[n]; }
 
   BANCO.forEach(function (q, i) { q.id = i; });
   var sel = { aula: "todas", qtd: 10 };
   var rodada = [], pos = 0, acertos = 0, erradas = [], respondida = false;
 
-  var m = location.hash.match(/encontro-(\d\d)/);
+  var m = location.hash.match(/aula-(\d\d)/);
   if (m && AULAS[m[1]]) sel.aula = m[1];
 
   function porAula(a) { return BANCO.filter(function (q) { return a === "todas" || q.aula === a; }); }
@@ -38,18 +38,18 @@
     var chips = ["todas"].concat(Object.keys(AULAS)).map(function (a) {
       var r = rec[a];
       return '<button type="button" class="qz-chip" data-aula="' + a + '" aria-pressed="' + (sel.aula === a) + '">' +
-        '<b>' + (a === "todas" ? "Todos" : "Encontro " + a) + '</b><span>' + (a === "todas" ? "todos os encontros" : esc(AULAS[a])) + '</span>' +
+        '<b>' + (a === "todas" ? "Todas" : "Aula " + a) + '</b><span>' + (a === "todas" ? "todas as aulas" : esc(AULAS[a])) + '</span>' +
         '<small>' + porAula(a).length + ' perguntas' + (r ? ' · recorde ' + r + '%' : '') + '</small></button>';
     }).join("");
     var qtds = [10, 20, 0].map(function (n) {
       return '<button type="button" class="qz-qtd" data-qtd="' + n + '" aria-pressed="' + (sel.qtd === n) + '">' + (n ? n + " perguntas" : "Todas") + '</button>';
     }).join("");
     raiz.innerHTML = '<div class="qz-cartao">' +
-      '<h2>1. Escolha o encontro</h2><div class="qz-chips">' + chips + '</div>' +
+      '<h2>1. Escolha a aula</h2><div class="qz-chips">' + chips + '</div>' +
       '<h2>2. Quantas perguntas?</h2><div class="qz-qtds">' + qtds + '</div>' +
       '<p class="qz-dica">As perguntas e as alternativas vêm em ordem aleatória a cada rodada. Depois de responder, aparece a explicação.</p>' +
       '<button type="button" class="botao primario" data-comecar>Começar o quiz →</button></div>';
-    raiz.querySelectorAll(".qz-chip").forEach(function (b) { b.onclick = function () { sel.aula = b.dataset.aula; history.replaceState(null, "", sel.aula === "todas" ? "#" : "#encontro-" + sel.aula); telaInicio(); }; });
+    raiz.querySelectorAll(".qz-chip").forEach(function (b) { b.onclick = function () { sel.aula = b.dataset.aula; history.replaceState(null, "", sel.aula === "todas" ? "#" : "#aula-" + sel.aula); telaInicio(); }; });
     raiz.querySelectorAll(".qz-qtd").forEach(function (b) { b.onclick = function () { sel.qtd = +b.dataset.qtd; telaInicio(); }; });
     raiz.querySelector("[data-comecar]").onclick = function () { comecar(porAula(sel.aula)); };
   }
@@ -74,7 +74,7 @@
     raiz.innerHTML = '<div class="qz-cartao">' +
       '<div class="qz-topo"><span>Pergunta ' + (pos + 1) + ' de ' + rodada.length + '</span><span>' + acertos + ' acerto' + (acertos === 1 ? '' : 's') + '</span></div>' +
       '<div class="progresso"><i style="width:' + (pos / rodada.length * 100) + '%"></i></div>' +
-      '<div class="qz-tag">Encontro ' + q.aula + ' · ' + esc(AULAS[q.aula]) + ' · ' + tipo + '</div>' +
+      '<div class="qz-tag">Aula ' + q.aula + ' · ' + esc(AULAS[q.aula]) + ' · ' + tipo + '</div>' +
       '<h2 class="qz-pergunta">' + texto(q.q) + '</h2>' +
       (q.code ? '<pre class="qz-codigo"><code>' + realce(q.code) + '</code></pre>' : '') +
       '<div class="qz-opcoes' + (q.tipo === "vf" ? ' vf' : '') + '">' + r.ordem.map(function (i, k) {
@@ -112,7 +112,7 @@
     var rec = ler();
     var antes = rec[sel.aula], novo = antes === undefined || pct > antes;
     if (rodada.length >= 10 && novo) { rec[sel.aula] = pct; gravar(rec); }
-    var msg = pct >= 90 ? "Excelente! Você domina esse conteúdo." : pct >= 70 ? "Muito bem! Revise as explicações das que errou." : pct >= 50 ? "Bom caminho. Releia os slides e tente de novo." : "Vale revisar o encontro e os slides antes da próxima rodada.";
+    var msg = pct >= 90 ? "Excelente! Você domina esse conteúdo." : pct >= 70 ? "Muito bem! Revise as explicações das que errou." : pct >= 50 ? "Bom caminho. Releia os slides e tente de novo." : "Vale revisar a aula e os slides antes da próxima rodada.";
     var lista = erradas.map(function (q) {
       return '<li><b>' + texto(q.q) + '</b>' + (q.code ? '<pre class="qz-codigo"><code>' + realce(q.code) + '</code></pre>' : '') + '<span>Resposta: ' + texto(q.opts[q.a]) + '. ' + texto(q.why) + '</span></li>';
     }).join("");
@@ -120,7 +120,7 @@
       '<div class="qz-nota"><b>' + pct + '%</b><span>' + acertos + ' de ' + rodada.length + ' acertos · ' + esc(nomeAula(sel.aula)) + '</span></div>' +
       '<p class="qz-msg">' + msg + (rodada.length >= 10 && antes !== undefined && pct > antes ? ' <strong>Novo recorde!</strong>' : '') + '</p>' +
       '<div class="qz-acoes">' + (erradas.length ? '<button type="button" class="botao primario" data-erradas>Refazer as ' + erradas.length + ' que errei</button>' : '') +
-      '<button type="button" class="botao secundario" data-nova>Nova rodada</button><button type="button" class="botao secundario" data-inicio>Escolher outro encontro</button></div>' +
+      '<button type="button" class="botao secundario" data-nova>Nova rodada</button><button type="button" class="botao secundario" data-inicio>Escolher outra aula</button></div>' +
       (lista ? '<h3>Para revisar</h3><ol class="qz-revisar">' + lista + '</ol>' : '') + '</div>';
     var e = raiz.querySelector("[data-erradas]");
     if (e) e.onclick = function () { var q = sel.qtd; sel.qtd = 0; comecar(erradas); sel.qtd = q; };

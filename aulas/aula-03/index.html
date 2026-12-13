@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 03 · Visualização: o gráfico certo para cada pergunta · Dados com IA</title>
+<meta name="description" content="Um gráfico é uma resposta desenhada. Vamos escolher o tipo pelo propósito, construir gráficos claros no Google Planilhas e começar o projeto integrador: sorteio da pergunta de negócio e diagnóstico da base.">
+<meta name="author" content="Prof. Rodrigo Lyra">
+<meta name="theme-color" content="#032a77">
+<link rel="canonical" href="https://rodrigolyragti.github.io/visualizacao-dados-ia/aulas/aula-03/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Aula 03 · Visualização: o gráfico certo para cada pergunta · Dados com IA">
+<meta property="og:description" content="Um gráfico é uma resposta desenhada. Vamos escolher o tipo pelo propósito, construir gráficos claros no Google Planilhas e começar o projeto integrador: sorteio da pergunta de negócio e diagnóstico da base.">
+<meta property="og:image" content="https://rodrigolyragti.github.io/visualizacao-dados-ia/assets/img/og.png">
+<meta property="og:image:alt" content="Tratamento e Visualização de Dados com IA · Prof. Rodrigo Lyra · Treina Recife">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/fontes.css">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/tema.js"></script>
+</head>
+<body data-aula="aula-03">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <div class="container">
+    <a class="marca" href="../../index.html"><img src="../../assets/img/treina-recife.png" alt="Treina Recife">
+      <span>Dados com IA<small>Prof. Rodrigo Lyra · Treina Recife</small></span></a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu ☰</button>
+    <nav class="menu" id="menu" aria-label="Principal"><a href="../../index.html">Início</a><a href="../../antes-do-curso.html">Antes do curso</a><a href="../../aulas/index.html" aria-current="page">Aulas</a><a href="../../projeto.html">Projeto</a><a href="../../graficos.html">Gráficos</a><a href="../../quiz.html">Quiz</a><a href="../../recursos.html">Recursos</a></nav>
+    <div class="tema" role="group" aria-label="Tema de cores">
+      <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+      <button type="button" data-tema="escuro" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+      <button type="button" data-tema="sistema" aria-pressed="false" title="Igual ao sistema" aria-label="Tema igual ao do sistema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<section class="cab-aula"><div class="container"><div>
+  <div class="migalhas"><a href="../index.html">Dados com IA</a> · aula 03 de 4</div>
+  <h1>Visualização: o gráfico certo para cada pergunta</h1>
+  <p>Um gráfico é uma resposta desenhada. Vamos escolher o tipo pelo propósito, construir gráficos claros no Google Planilhas e começar o projeto integrador: sorteio da pergunta de negócio e diagnóstico da base.</p>
+  <div class="meta"><span>3 horas</span><span>6 atividades + 2 opcionais</span><span>slides em HTML</span><span>entrega: 3 gráficos de exercício e o diagnóstico da base do projeto</span></div>
+  <div class="acoes">
+    <a class="botao primario" href="slides.html">▶ Abrir os slides</a>
+    <a class="botao secundario" href="#atividades">Atividades</a>
+    <a class="botao secundario" href="#formulas">Fórmulas e prompts</a>
+    <a class="botao secundario" href="../../quiz.html#aula-03">Quiz da aula</a>
+    <a class="botao secundario" href="../../downloads/base-exercicio-limpa.xlsx" download>Baixar a base (.xlsx)</a>
+  </div></div>
+  <div class="ilustra"><img src="../../assets/img/aulas/aula-03.svg" alt=""></div>
+</div></section>
+<div class="container layout-aula">
+<div class="conteudo">
+  <section id="vimos"><h2>O que vimos na aula</h2>
+    <div class="frase"><span class="lamp">💡</span><div><strong>Em uma frase</strong><p>Gráfico é tradução: a tabela fala a língua dos números, o gráfico fala a língua de quem decide. Escolha o tipo pela pergunta, não pela beleza.</p></div></div>
+    <ul class="vimos"><li>Primeiro a pergunta, depois o gráfico. O tipo depende do <b>propósito</b></li><li><b>Comparação</b> entre categorias: colunas ou barras (barras quando os nomes são longos)</li><li><b>Composição</b> (partes de um todo): pizza ou rosca só com até 5 fatias; acima disso, barras ou barras 100%</li><li><b>Distribuição</b> (como os valores se espalham): histograma</li><li><b>Tendência</b> no tempo: linha, com os meses em ordem no eixo horizontal</li><li>A <a href="../../graficos.html">galeria de gráficos</a> mostra 10 padrões com exemplos da base: colunas, barras, linha, colunas agrupadas, barras 100%, rosca, histograma, dispersão, indicador e tabela com escala de cores</li><li>Clareza: título que diz a conclusão, eixos rotulados, barras começando no zero, barras ordenadas, uma cor de destaque, nada de 3D</li><li>No Google Planilhas: selecione os dados → <b>Inserir → Gráfico</b> → Editor de gráficos (abas <b>Configuração</b> e <b>Personalizar</b>)</li><li>Gráfico feito a partir da tabela dinâmica acompanha os filtros dela</li><li>Prompts para visualizar: pedir ao Claude o <b>passo a passo do gráfico</b> no Google Planilhas, um <b>rascunho</b> desenhado na conversa e a <b>revisão</b> do gráfico pela lista de clareza</li><li>O Claude ajuda a escolher o tipo e a escrever títulos, mas os números do gráfico vêm da sua planilha</li><li>Projeto: cada dupla sorteia uma pergunta, copia a planilha modelo e preenche a aba Diagnóstico</li></ul></section>
+  <section id="formulas"><h2>Fórmulas e prompts da aula</h2>
+    <p>As fórmulas estão no padrão do <strong>Google Planilhas em português</strong>: nomes de funções em português e <code>;</code> separando os argumentos. Os prompts são modelos para colar no Claude: troque o que está entre colchetes e <strong>nunca</strong> cole dados pessoais.</p>
+    <h3><span class="etq-prompt">prompt</span> Escolher o gráfico</h3>
+<pre class="prompt"><code>Contexto: tenho uma tabela dinâmica no Google Planilhas com [descreva: ex.: faturamento por mês de 2025, 12 linhas].
+
+Tarefa: qual tipo de gráfico mostra melhor [a pergunta: ex.: se as vendas sobem ou caem ao longo do ano]?
+
+Formato: indique um tipo principal e uma alternativa, com uma frase de justificativa para cada.
+
+Cuidados: considere que o público não é especialista. Não use gráficos 3D.</code></pre>
+<h3><span class="etq-prompt">prompt</span> Título que diz a conclusão</h3>
+<pre class="prompt"><code>Meu gráfico mostra [descreva o que o gráfico mostra, com os números principais]. Sugira 3 títulos curtos (até 10 palavras) que digam a conclusão principal, e não só o assunto. Exemplo de título de assunto: &quot;Faturamento por loja&quot;. Exemplo de título de conclusão: &quot;Boa Viagem fatura mais que o dobro de Casa Forte&quot;.</code></pre>
+<h3><span class="etq-prompt">prompt</span> Do resumo ao gráfico: passo a passo no Google Planilhas</h3>
+<pre class="prompt"><code>Contexto: uso o Google Planilhas em português do Brasil. Tenho esta tabela dinâmica, sem dados pessoais:
+
+[cole a tabela, ex.: Mês | Faturamento, com os 12 meses]
+
+Quero responder à pergunta: [ex.: as vendas sobem ou caem ao longo do ano?]
+
+Tarefa: diga qual gráfico usar e me guie para criá-lo no Google Planilhas.
+
+Formato: 1) tipo de gráfico e por quê, em uma frase; 2) passos em Inserir → Gráfico, na aba Configuração (tipo, eixo X, série); 3) ajustes na aba Personalizar (título que diga a conclusão, títulos dos eixos com a unidade, cor de destaque, rótulos de dados).
+
+Cuidados: use só os números da tabela, sem calcular números novos. Se não tiver certeza do nome de um menu, diga que não tem certeza.</code></pre>
+<p class="obs">Siga os passos na sua planilha. Se um menu tiver outro nome, procure pelo mais parecido e anote a diferença no Registro de IA.</p>
+<h3><span class="etq-prompt">prompt</span> Rascunho do gráfico na conversa</h3>
+<pre class="prompt"><code>Com os números da tabela abaixo, desenhe aqui na conversa um rascunho de gráfico de [colunas / linha / rosca], com título que diga a conclusão e eixos rotulados com a unidade. Use exatamente os números da tabela, sem acrescentar nem arredondar dados.
+
+[cole a tabela resumida]</code></pre>
+<p class="obs">Bom para testar ideias rápido. O gráfico que vale no projeto é o do Google Planilhas (aba Gráficos). Confira se cada número do rascunho bate com a sua tabela.</p>
+<h3><span class="etq-prompt">prompt</span> Revisar o gráfico pela lista de clareza</h3>
+<pre class="prompt"><code>Vou descrever meu gráfico [ou anexe um print dele]: tipo [..], título [..], eixo X [..], eixo Y [..], quantidade de categorias [..], cores [..].
+
+Avalie com esta lista: título diz a conclusão; eixos rotulados com a unidade; colunas e barras começam no zero; barras ordenadas (exceto ordem natural, como meses); uma cor de destaque; sem 3D; tipo de gráfico adequado ao propósito.
+
+Formato: para cada item, &quot;ok&quot; ou &quot;ajustar&quot;, com uma sugestão curta.</code></pre>
+<p class="obs">A decisão final é sua: se discordar de uma sugestão, mantenha e saiba explicar por quê.</p>
+<h3><span class="etq-formula">fórmula</span> Faixa de valores para histograma (coluna auxiliar)</h3>
+<pre><code>=SE(M2&lt;100;&quot;0–99&quot;;SE(M2&lt;200;&quot;100–199&quot;;SE(M2&lt;400;&quot;200–399&quot;;&quot;400 ou mais&quot;)))</code></pre>
+<p class="obs">Alternativa ao tipo Histograma do Google Planilhas: conte as faixas numa tabela dinâmica e faça um gráfico de colunas.</p>
+</section>
+  <section id="atividades"><h2>Atividades da aula</h2>
+    <p>Faça pelo menos as 6 obrigatórias. As marcadas com ★ são opcionais, para quem quer ir além. A marcação não vale nota: serve só para você acompanhar seu progresso.</p>
+    <div class="dica"><strong>Base desta aula:</strong> use a sua base limpa da Aula 2. Faltou? Use a versão já limpa: <a href="../../downloads/base-exercicio-limpa.xlsx" download>base-exercicio-limpa.xlsx</a>. No Google Drive: <em>Novo → Upload de arquivo</em>, depois clique com o botão direito no arquivo → <em>Abrir com → Planilhas Google</em>.</div>
+<ul class="ex-lista"><li class="ex" data-ex="V01">
+  <div><span class="cod">V01</span><strong>Comparação: faturamento por loja</strong><p>A partir da tabela dinâmica do L08, faça um gráfico de colunas ou de barras, ordenado do maior para o menor. Escreva um título que diga a conclusão.</p><p class="confira">✔ <strong>Confira:</strong> o eixo de valores começa no zero e o título não é só “Faturamento por loja”.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="V02">
+  <div><span class="cod">V02</span><strong>Composição: formas de pagamento</strong><p>Tabela dinâmica com a contagem de itens por Pagamento (Status = Concluído) e gráfico de pizza ou rosca, com os percentuais nas fatias. Fatias muito pequenas atrapalham: experimente juntar Boleto e Não informado em <b>Outros</b>, ou troque a pizza por barras.</p><p class="confira">✔ <strong>Confira:</strong> Cartão de crédito é a maior fatia, com cerca de 39% dos itens; Boleto e Não informado juntos não chegam a 2%.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="V03">
+  <div><span class="cod">V03</span><strong>Tendência: faturamento mês a mês</strong><p>Gráfico de linha com o faturamento por mês (use a tabela do L10). Os meses precisam estar em ordem, de 1 a 12.</p><p class="confira">✔ <strong>Confira:</strong> a linha mostra o pico em março e a queda em fevereiro.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="V04">
+  <div><span class="cod">V04</span><strong>Distribuição: o tamanho das vendas</strong><p>Crie a coluna Faixa com a fórmula da aula, conte os itens por faixa numa tabela dinâmica e faça um gráfico de colunas (ou use o tipo Histograma direto na coluna Valor_Total).</p><p class="confira">✔ <strong>Confira:</strong> a faixa de 0 a 99 reais é a mais frequente, com 75 itens concluídos.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="V05">
+  <div><span class="cod">V05</span><strong>Conserte o gráfico</strong><p>Pegue um dos seus gráficos e aplique a lista de clareza: título com conclusão, eixos rotulados, sem legenda desnecessária, uma cor de destaque. Compare o antes e o depois.</p><p class="confira">✔ <strong>Confira:</strong> alguém que não viu a tabela entende a mensagem em 5 segundos.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="V06">
+  <div><span class="cod">V06</span><strong>Comece o projeto</strong><p>Com sua dupla: anote a pergunta sorteada, faça uma cópia da <code>modelo-projeto.xlsx</code> no Google Drive, compartilhe com o professor e preencha a aba <b>Diagnóstico</b> com pelo menos 3 tipos de problema.</p><p class="confira">✔ <strong>Confira:</strong> a aba Diagnóstico tem 3 ou mais tipos, cada um com um exemplo de ID_Pedido.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="V08*" data-opcional>
+  <div><span class="cod">V08</span><strong>Do prompt ao gráfico</strong><span class="opc">★ opcional</span><p>Use o prompt <b>Do resumo ao gráfico</b> com a tabela do V03 e siga o passo a passo do Claude no Google Planilhas. Depois, use o prompt <b>Revisar o gráfico</b> e aplique as sugestões com que concordar. Anote no seu registro o que o Claude acertou e o que você precisou ajustar.</p><p class="confira">✔ <strong>Confira:</strong> o gráfico final está na sua planilha, com os mesmos números da tabela dinâmica.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="V07*" data-opcional>
+  <div><span class="cod">V07</span><strong>Títulos com ajuda do Claude</strong><span class="opc">★ opcional</span><p>Use o prompt de títulos da aula em um dos seus gráficos. Escolha um dos títulos sugeridos e confira se o número citado está correto na sua tabela.</p><p class="confira">✔ <strong>Confira:</strong> o título escolhido diz uma conclusão que a sua tabela confirma.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li></ul>
+  </section>
+  <section id="quiz"><h2>Quiz da aula</h2>
+    <p>Teste o que ficou da aula com 12 perguntas de múltipla escolha, verdadeiro ou falso e leitura de fórmula. Cada resposta vem com a explicação.</p>
+    <p><a class="botao primario" href="../../quiz.html#aula-03">Fazer o quiz da aula 03 →</a></p>
+  </section>
+  <section id="metodo"><h2>O método em cinco passos</h2>
+    <p>Vale para os exercícios, para o projeto e para o seu trabalho. Repita sempre na mesma ordem.</p>
+    <ol><li><strong>Pergunta.</strong> Que decisão os dados vão ajudar a tomar? Sem pergunta, a análise não tem fim.</li>
+    <li><strong>Proteja o original.</strong> Duplique a aba e trabalhe na cópia. A aba Original nunca é alterada.</li>
+    <li><strong>Diagnostique.</strong> Procure os quatro tipos de problema: duplicatas, formatação inconsistente, valores ausentes e erros de registro.</li>
+    <li><strong>Trate e confira.</strong> Corrija com fórmulas ou ferramentas, com ou sem ajuda do Claude, e teste cada fórmula em poucas linhas antes de aplicar na base inteira.</li>
+    <li><strong>Analise e comunique.</strong> Tabela dinâmica para os números, gráfico para mostrar e uma frase com a conclusão.</li></ol>
+  </section>
+  <section id="travou"><h2>Travou? Faça nesta ordem</h2>
+    <ol><li><strong>Leia a mensagem de erro</strong> (o Google Planilhas mostra os códigos em inglês). <code>#NAME?</code>: nome de função errado (em inglês quando deveria ser em português, ou o contrário, como em <code>UNIQUE</code>; sem acento; ou <code>,</code> no lugar de <code>;</code>). <code>#VALUE!</code>: a fórmula recebeu texto onde esperava número. <code>#REF!</code>: a referência aponta para uma célula que não existe mais. <code>#N/A</code>: a busca não encontrou o valor.</li>
+    <li><strong>Peça ao Claude para explicar.</strong> Cole a fórmula e a mensagem de erro, diga que usa o Google Planilhas em português e peça a explicação, não só a correção. Sem dados pessoais.</li>
+    <li><strong>Compare com os slides e pergunte no grupo da turma.</strong> Mande o print da fórmula e do erro e conte o que você já tentou.</li></ol>
+  </section>
+  <section id="revisar"><h2>Slides para revisão</h2>
+    <p>Os slides são uma página web: use <kbd>→</kbd> e <kbd>←</kbd> para navegar, <kbd>F</kbd> para tela cheia. Para guardar em PDF, abra os slides e use <kbd>Ctrl</kbd> + <kbd>P</kbd> → “Salvar como PDF”.</p>
+    <p><a class="botao secundario" href="slides.html">Abrir os slides da aula 03</a></p>
+  </section>
+  <div class="nav-aulas"><a class="botao secundario" href="../aula-02/index.html">← Aula 02</a><a class="botao primario" href="../aula-04/index.html">Aula 04 →</a></div>
+</div>
+<aside>
+  <div class="painel"><h3>Seu progresso</h3>
+    <p class="sem-js aviso-js">Ative o JavaScript para marcar seu progresso.</p>
+    <div class="com-js" hidden><div class="grande" data-contador>0 / 6</div>
+    <div class="progresso"><i data-barra></i></div>
+    <div class="status" data-status>Ainda não começou</div></div>
+  </div>
+  <div class="painel"><h3>Nesta página</h3><ol>
+    <li><a href="#vimos">O que vimos</a></li><li><a href="#formulas">Fórmulas e prompts</a></li>
+    <li><a href="#atividades">Atividades</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#metodo">Método</a></li><li><a href="#travou">Travou?</a></li><li><a href="#revisar">Slides</a></li></ol></div>
+</aside>
+</div>
+</main>
+<footer class="rodape">
+  <div class="container">
+    <div class="esq"><img src="../../assets/img/treina-recife.png" alt="Treina Recife">
+      <div><strong>Tratamento e Visualização de Dados com IA</strong><br>Prof. Rodrigo Lyra · Treina Recife</div></div>
+    <div>Dúvidas? Pergunte no grupo da turma no WhatsApp.<br>
+      <a href="https://github.com/rodrigolyragti" rel="noopener">GitHub do professor</a> ·
+      <a href="https://www.instagram.com/treina_recife/" rel="noopener">@treina_recife</a> ·
+      <a href="https://treinarecife.com.br" rel="noopener">treinarecife.com.br</a></div>
+  </div>
+</footer>
+<script src="../../assets/js/realce.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

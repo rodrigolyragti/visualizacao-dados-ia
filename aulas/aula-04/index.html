@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 04 · Projeto integrador: da base bruta às conclusões · Dados com IA</title>
+<meta name="description" content="O fluxo completo em uma tarde: terminar a limpeza, responder à pergunta com tabela dinâmica e gráficos, escrever três conclusões sustentadas pelos dados e apresentar para a turma.">
+<meta name="author" content="Prof. Rodrigo Lyra">
+<meta name="theme-color" content="#032a77">
+<link rel="canonical" href="https://rodrigolyragti.github.io/visualizacao-dados-ia/aulas/aula-04/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Aula 04 · Projeto integrador: da base bruta às conclusões · Dados com IA">
+<meta property="og:description" content="O fluxo completo em uma tarde: terminar a limpeza, responder à pergunta com tabela dinâmica e gráficos, escrever três conclusões sustentadas pelos dados e apresentar para a turma.">
+<meta property="og:image" content="https://rodrigolyragti.github.io/visualizacao-dados-ia/assets/img/og.png">
+<meta property="og:image:alt" content="Tratamento e Visualização de Dados com IA · Prof. Rodrigo Lyra · Treina Recife">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/fontes.css">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/tema.js"></script>
+</head>
+<body data-aula="aula-04">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <div class="container">
+    <a class="marca" href="../../index.html"><img src="../../assets/img/treina-recife.png" alt="Treina Recife">
+      <span>Dados com IA<small>Prof. Rodrigo Lyra · Treina Recife</small></span></a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu ☰</button>
+    <nav class="menu" id="menu" aria-label="Principal"><a href="../../index.html">Início</a><a href="../../antes-do-curso.html">Antes do curso</a><a href="../../aulas/index.html" aria-current="page">Aulas</a><a href="../../projeto.html">Projeto</a><a href="../../graficos.html">Gráficos</a><a href="../../quiz.html">Quiz</a><a href="../../recursos.html">Recursos</a></nav>
+    <div class="tema" role="group" aria-label="Tema de cores">
+      <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+      <button type="button" data-tema="escuro" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+      <button type="button" data-tema="sistema" aria-pressed="false" title="Igual ao sistema" aria-label="Tema igual ao do sistema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<section class="cab-aula"><div class="container"><div>
+  <div class="migalhas"><a href="../index.html">Dados com IA</a> · aula 04 de 4</div>
+  <h1>Projeto integrador: da base bruta às conclusões</h1>
+  <p>O fluxo completo em uma tarde: terminar a limpeza, responder à pergunta com tabela dinâmica e gráficos, escrever três conclusões sustentadas pelos dados e apresentar para a turma.</p>
+  <div class="meta"><span>3 horas</span><span>6 atividades + 1 opcionais</span><span>slides em HTML</span><span>entrega: planilha do projeto e apresentação da dupla</span></div>
+  <div class="acoes">
+    <a class="botao primario" href="slides.html">▶ Abrir os slides</a>
+    <a class="botao secundario" href="#atividades">Atividades</a>
+    <a class="botao secundario" href="#formulas">Fórmulas e prompts</a>
+    <a class="botao secundario" href="../../quiz.html#aula-04">Quiz da aula</a>
+    <a class="botao secundario" href="../../downloads/modelo-projeto.xlsx" download>Baixar a base (.xlsx)</a>
+  </div></div>
+  <div class="ilustra"><img src="../../assets/img/aulas/aula-04.svg" alt=""></div>
+</div></section>
+<div class="container layout-aula">
+<div class="conteudo">
+  <section id="vimos"><h2>O que vimos na aula</h2>
+    <div class="frase"><span class="lamp">💡</span><div><strong>Em uma frase</strong><p>Dado sem conclusão é arquivo; conclusão sem dado é opinião. O projeto junta as duas coisas em quatro minutos.</p></div></div>
+    <ul class="vimos"><li>O projeto tem seis abas, uma para cada critério da rubrica: Diagnóstico, Base limpa, Registro de IA, Análise, Gráficos e Conclusões</li><li>Certificado: <b>75% de frequência</b> e o mínimo em <b>pelo menos 3 dos 6 critérios</b>, sendo obrigatórios <b>Uso crítico da IA</b> e <b>Visualização</b></li><li>Conclusão boa = <b>afirmação + número + comparação</b> (ex.: “Em 2025, Boa Viagem faturou 34% do total, mais que Olinda e Caruaru juntas”)</li><li>Toda análise tem <b>limitação</b>: o que a base não permite afirmar, ou um erro da IA que vocês corrigiram</li><li>Apresentação de até 4 minutos: pergunta → como limparam → gráficos → 3 conclusões → limitação</li><li>Feedback pela rubrica: o que ficou forte e o que melhorar</li></ul></section>
+  <section id="formulas"><h2>Fórmulas e prompts da aula</h2>
+    <p>As fórmulas estão no padrão do <strong>Google Planilhas em português</strong>: nomes de funções em português e <code>;</code> separando os argumentos. Os prompts são modelos para colar no Claude: troque o que está entre colchetes e <strong>nunca</strong> cole dados pessoais.</p>
+    <h3><span class="etq-prompt">prompt</span> Revisar as conclusões</h3>
+<pre class="prompt"><code>Somos uma dupla de iniciantes em análise de dados. Nossa pergunta de negócio é: [pergunta]. Estas são as nossas 3 conclusões e os números da nossa tabela dinâmica: [cole as conclusões e a tabela resumida, sem dados pessoais].
+
+Tarefa: verifique se cada conclusão é sustentada pelos números mostrados. Aponte qualquer conclusão que diga mais do que os dados permitem.
+
+Formato: para cada conclusão, responda Sustentada / Parcialmente / Não sustentada, com uma frase de motivo.
+
+Cuidados: não recalcule nada que não esteja na tabela. Se faltar informação, diga o que falta.</code></pre>
+<h3><span class="etq-prompt">prompt</span> Roteiro da apresentação</h3>
+<pre class="prompt"><code>Monte um roteiro de fala de até 4 minutos para duas pessoas apresentarem esta análise: [pergunta, 3 conclusões e a limitação]. Divida o tempo entre as duas pessoas e use frases simples, sem jargão.</code></pre>
+</section>
+  <section id="atividades"><h2>Atividades da aula</h2>
+    <p>Faça pelo menos as 6 obrigatórias. As marcadas com ★ são opcionais, para quem quer ir além. A marcação não vale nota: serve só para você acompanhar seu progresso.</p>
+    <div class="dica"><strong>Base desta aula:</strong> a planilha modelo do projeto, com a base das Lojas Baobá 2026 na aba Original: <a href="../../downloads/modelo-projeto.xlsx" download>modelo-projeto.xlsx</a>. No Google Drive: <em>Novo → Upload de arquivo</em>, depois clique com o botão direito no arquivo → <em>Abrir com → Planilhas Google</em>.</div>
+<ul class="ex-lista"><li class="ex" data-ex="P01">
+  <div><span class="cod">P01</span><strong>Base limpa</strong><p>Termine a limpeza na aba <b>Base limpa</b>, sem mexer na aba Original. Use as mesmas técnicas da Aula 2.</p><p class="confira">✔ <strong>Confira:</strong> <code>UNIQUE</code> nas colunas de texto mostra só valores padronizados e não sobram linhas repetidas.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="P02">
+  <div><span class="cod">P02</span><strong>Registro de IA</strong><p>Na aba <b>Registro de IA</b>, registre pelo menos 2 prompts que vocês usaram, o que o Claude respondeu e <b>como vocês conferiram</b> cada resposta.</p><p class="confira">✔ <strong>Confira:</strong> a coluna “Como eu conferi” está preenchida nas duas linhas (critério obrigatório).</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="P03">
+  <div><span class="cod">P03</span><strong>Análise</strong><p>Na aba <b>Análise</b>, escreva a pergunta sorteada e monte a tabela dinâmica (ou as tabelas) que a respondem. Lembre do filtro Status = Concluído para faturamento.</p><p class="confira">✔ <strong>Confira:</strong> olhando só a tabela, dá para responder à pergunta.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="P04">
+  <div><span class="cod">P04</span><strong>Três gráficos</strong><p>Na aba <b>Gráficos</b>, 3 gráficos de tipos diferentes, com título e eixos rotulados. Preencha a tabela dizendo o propósito de cada um.</p><p class="confira">✔ <strong>Confira:</strong> três tipos diferentes e cada um combina com o propósito escrito (critério obrigatório).</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="P05">
+  <div><span class="cod">P05</span><strong>Conclusões e limitação</strong><p>Na aba <b>Conclusões</b>, escreva 3 conclusões no formato afirmação + número + comparação, e 1 limitação da análise ou um erro da IA que vocês corrigiram.</p><p class="confira">✔ <strong>Confira:</strong> cada conclusão tem pelo menos um número que está na aba Análise.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="P06">
+  <div><span class="cod">P06</span><strong>Ensaie a apresentação</strong><p>Ensaie com cronômetro: pergunta, como limparam, gráficos, 3 conclusões e limitação, em até 4 minutos, com as duas pessoas falando.</p><p class="confira">✔ <strong>Confira:</strong> o ensaio coube em 4 minutos.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li>
+<li class="ex" data-ex="P07*" data-opcional>
+  <div><span class="cod">P07</span><strong>Autoavaliação pela rubrica</strong><span class="opc">★ opcional</span><p>Antes de apresentar, leiam a rubrica na página Projeto e marquem quais critérios vocês acham que atingiram. Depois comparem com o retorno do professor.</p><p class="confira">✔ <strong>Confira:</strong> vocês sabem dizer, critério por critério, onde está a evidência.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
+</li></ul>
+  </section>
+  <section id="quiz"><h2>Quiz da aula</h2>
+    <p>Teste o que ficou da aula com 12 perguntas de múltipla escolha, verdadeiro ou falso e leitura de fórmula. Cada resposta vem com a explicação.</p>
+    <p><a class="botao primario" href="../../quiz.html#aula-04">Fazer o quiz da aula 04 →</a></p>
+  </section>
+  <section id="metodo"><h2>O método em cinco passos</h2>
+    <p>Vale para os exercícios, para o projeto e para o seu trabalho. Repita sempre na mesma ordem.</p>
+    <ol><li><strong>Pergunta.</strong> Que decisão os dados vão ajudar a tomar? Sem pergunta, a análise não tem fim.</li>
+    <li><strong>Proteja o original.</strong> Duplique a aba e trabalhe na cópia. A aba Original nunca é alterada.</li>
+    <li><strong>Diagnostique.</strong> Procure os quatro tipos de problema: duplicatas, formatação inconsistente, valores ausentes e erros de registro.</li>
+    <li><strong>Trate e confira.</strong> Corrija com fórmulas ou ferramentas, com ou sem ajuda do Claude, e teste cada fórmula em poucas linhas antes de aplicar na base inteira.</li>
+    <li><strong>Analise e comunique.</strong> Tabela dinâmica para os números, gráfico para mostrar e uma frase com a conclusão.</li></ol>
+  </section>
+  <section id="travou"><h2>Travou? Faça nesta ordem</h2>
+    <ol><li><strong>Leia a mensagem de erro</strong> (o Google Planilhas mostra os códigos em inglês). <code>#NAME?</code>: nome de função errado (em inglês quando deveria ser em português, ou o contrário, como em <code>UNIQUE</code>; sem acento; ou <code>,</code> no lugar de <code>;</code>). <code>#VALUE!</code>: a fórmula recebeu texto onde esperava número. <code>#REF!</code>: a referência aponta para uma célula que não existe mais. <code>#N/A</code>: a busca não encontrou o valor.</li>
+    <li><strong>Peça ao Claude para explicar.</strong> Cole a fórmula e a mensagem de erro, diga que usa o Google Planilhas em português e peça a explicação, não só a correção. Sem dados pessoais.</li>
+    <li><strong>Compare com os slides e pergunte no grupo da turma.</strong> Mande o print da fórmula e do erro e conte o que você já tentou.</li></ol>
+  </section>
+  <section id="revisar"><h2>Slides para revisão</h2>
+    <p>Os slides são uma página web: use <kbd>→</kbd> e <kbd>←</kbd> para navegar, <kbd>F</kbd> para tela cheia. Para guardar em PDF, abra os slides e use <kbd>Ctrl</kbd> + <kbd>P</kbd> → “Salvar como PDF”.</p>
+    <p><a class="botao secundario" href="slides.html">Abrir os slides da aula 04</a></p>
+  </section>
+  <div class="nav-aulas"><a class="botao secundario" href="../aula-03/index.html">← Aula 03</a><a class="botao primario" href="../../projeto.html">Projeto integrador →</a></div>
+</div>
+<aside>
+  <div class="painel"><h3>Seu progresso</h3>
+    <p class="sem-js aviso-js">Ative o JavaScript para marcar seu progresso.</p>
+    <div class="com-js" hidden><div class="grande" data-contador>0 / 6</div>
+    <div class="progresso"><i data-barra></i></div>
+    <div class="status" data-status>Ainda não começou</div></div>
+  </div>
+  <div class="painel"><h3>Nesta página</h3><ol>
+    <li><a href="#vimos">O que vimos</a></li><li><a href="#formulas">Fórmulas e prompts</a></li>
+    <li><a href="#atividades">Atividades</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#metodo">Método</a></li><li><a href="#travou">Travou?</a></li><li><a href="#revisar">Slides</a></li></ol></div>
+</aside>
+</div>
+</main>
+<footer class="rodape">
+  <div class="container">
+    <div class="esq"><img src="../../assets/img/treina-recife.png" alt="Treina Recife">
+      <div><strong>Tratamento e Visualização de Dados com IA</strong><br>Prof. Rodrigo Lyra · Treina Recife</div></div>
+    <div>Dúvidas? Pergunte no grupo da turma no WhatsApp.<br>
+      <a href="https://github.com/rodrigolyragti" rel="noopener">GitHub do professor</a> ·
+      <a href="https://www.instagram.com/treina_recife/" rel="noopener">@treina_recife</a> ·
+      <a href="https://treinarecife.com.br" rel="noopener">treinarecife.com.br</a></div>
+  </div>
+</footer>
+<script src="../../assets/js/realce.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

@@ -4,11 +4,11 @@
 Como usar (precisa do Python 3 instalado):
     python _fonte/build.py
 O script lê:
-  - _fonte/curso.json               -> dados do curso e dos encontros
+  - _fonte/curso.json               -> dados do curso e das aulas
   - _fonte/exercicios.json          -> enunciados das atividades (D01, L01, V01, P01...)
   - _fonte/quiz.json                -> perguntas do quiz
-  - _fonte/slides/encontro-NN.html  -> os slides de cada encontro (só as <section>)
-  - _fonte/paginas/*.html           -> Início, Antes do curso, Encontros, Projeto e Recursos
+  - _fonte/slides/aula-NN.html  -> os slides de cada aula (só as <section>)
+  - _fonte/paginas/*.html           -> Início, Antes do curso, Aulas, Projeto e Recursos
 e grava os arquivos .html na pasta do site.
 """
 import json, os, html, re
@@ -21,7 +21,7 @@ TEMA_HTML = """<div class="tema" role="group" aria-label="Tema de cores">
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(AQUI)
-PASTA = "encontros"          # pasta dos encontros no site
+PASTA = "aulas"          # pasta das aulas no site
 CURTO = "Dados com IA"       # nome curto usado no topo e nos títulos
 
 def ler(caminho):
@@ -44,13 +44,13 @@ def gravar(rel, texto):
 CURSO = json.loads(ler("curso.json"))
 EXS = json.loads(ler("exercicios.json"))
 QUIZ = json.loads(ler("quiz.json"))
-AULAS = CURSO["encontros"]
+AULAS = CURSO["aulas"]
 URL = CURSO["url"].rstrip("/")
 
 MENU = [
     ("Início", "index.html"),
     ("Antes do curso", "antes-do-curso.html"),
-    ("Encontros", PASTA + "/index.html"),
+    ("Aulas", PASTA + "/index.html"),
     ("Projeto", "projeto.html"),
     ("Gráficos", "graficos.html"),
     ("Quiz", "quiz.html"),
@@ -126,7 +126,7 @@ def obrigatorios(aula):
     return [e for e in aula["exercicios"] if not e.endswith("*")]
 
 def progresso_modulo():
-    return ",".join("encontro-%s:%d" % (a["num"], len(obrigatorios(a))) for a in AULAS)
+    return ",".join("aula-%s:%d" % (a["num"], len(obrigatorios(a))) for a in AULAS)
 
 def lista_aulas(raiz):
     itens = []
@@ -134,13 +134,13 @@ def lista_aulas(raiz):
         dados = dict(raiz=raiz, n=a["num"], titulo=html.escape(a["titulo"]), resumo=html.escape(a["resumo"]),
                      tot=len(obrigatorios(a)), pasta=PASTA)
         if a.get("status", "disponivel") == "disponivel":
-            itens.append("""<li><a class="aula-item" href="{raiz}{pasta}/encontro-{n}/index.html" data-progresso-aula="encontro-{n}" data-total="{tot}">
-  <span class="mini"><b>{n}</b><img src="{raiz}assets/img/encontros/encontro-{n}.svg" alt=""></span>
+            itens.append("""<li><a class="aula-item" href="{raiz}{pasta}/aula-{n}/index.html" data-progresso-aula="aula-{n}" data-total="{tot}">
+  <span class="mini"><b>{n}</b><img src="{raiz}assets/img/aulas/aula-{n}.svg" alt=""></span>
   <span><h3>{titulo}</h3><p>{resumo}</p></span>
   <span class="selo">{tot} atividades</span></a></li>""".format(**dados))
         else:
             itens.append("""<li><div class="aula-item bloqueada">
-  <span class="mini"><b>{n}</b><img src="{raiz}assets/img/encontros/encontro-{n}.svg" alt=""></span>
+  <span class="mini"><b>{n}</b><img src="{raiz}assets/img/aulas/aula-{n}.svg" alt=""></span>
   <span><h3>{titulo}</h3><p>{resumo}</p></span>
   <span class="selo breve">🔒 em breve</span></div></li>""".format(**dados))
     itens.append("""<li><div class="aula-item fim"><span class="mini">🏆</span>
@@ -177,11 +177,11 @@ def com_icones(conteudo):
 # ---------- páginas simples ----------
 PAGINAS = [
     ("index.html", "inicio.html", CURSO["titulo"] + " · " + CURSO["professor"], CURSO["descricao"]),
-    ("antes-do-curso.html", "antes-do-curso.html", "Antes do curso: contas e nivelamento · " + CURTO, "Crie as contas Google e Claude e faça o nivelamento de Google Planilhas (30 a 40 minutos) antes do primeiro encontro."),
+    ("antes-do-curso.html", "antes-do-curso.html", "Antes do curso: contas e nivelamento · " + CURTO, "Crie as contas Google e Claude e faça o nivelamento de Google Planilhas (30 a 40 minutos) antes da primeira aula."),
     ("projeto.html", "projeto.html", "Projeto integrador · " + CURTO, "Como funciona o projeto integrador em duplas: perguntas de negócio, planilha modelo, rubrica de avaliação e apresentação."),
     ("recursos.html", "recursos.html", "Recursos e glossário · " + CURTO, "Bases para baixar, fórmulas essenciais do Google Planilhas, modelos de prompt para o Claude, guia de gráficos e glossário."),
     ("graficos.html", "graficos.html", "Galeria de gráficos · " + CURTO, "Dez padrões de visualização de dados com exemplos: quando usar, quando evitar e como fazer no Google Planilhas."),
-    (PASTA + "/index.html", "modulo.html", "Encontros do curso · " + CURTO, "Os quatro encontros do curso Tratamento e Visualização de Dados com IA, com slides, fórmulas, prompts e atividades."),
+    (PASTA + "/index.html", "modulo.html", "Aulas do curso · " + CURTO, "As quatro aulas do curso Tratamento e Visualização de Dados com IA, com slides, fórmulas, prompts e atividades."),
 ]
 for destino, fonte, titulo, desc in PAGINAS:
     raiz = "../" * destino.count("/")
@@ -196,7 +196,7 @@ def pagina_quiz():
     corpo = """<section class="cab-aula"><div class="container"><div>
 <span class="etiqueta">quiz</span>
 <h1>Quiz do curso</h1>
-<p>São {total} perguntas para treinar o que vimos nos encontros: múltipla escolha, verdadeiro ou falso e leitura de fórmula. Escolha um encontro, responda e veja a explicação de cada resposta.</p>
+<p>São {total} perguntas para treinar o que vimos nas aulas: múltipla escolha, verdadeiro ou falso e leitura de fórmula. Escolha uma aula, responda e veja a explicação de cada resposta.</p>
 </div></div></section>
 <div class="container qz-area">
 <noscript><p class="nota">Ative o JavaScript para usar o quiz.</p></noscript>
@@ -206,7 +206,7 @@ def pagina_quiz():
 <script type="application/json" id="quiz-aulas">{aulas}</script>
 <script src="assets/js/quiz.js"></script>
 """.format(total=len(QUIZ), dados=dados, aulas=json.dumps(aulas, ensure_ascii=False))
-    return cabecalho("", "Quiz · " + CURTO, "Quiz com %d perguntas sobre tratamento e visualização de dados com IA, separadas por encontro, com correção e explicação." % len(QUIZ), "quiz.html", "quiz.html") + corpo + rodape("")
+    return cabecalho("", "Quiz · " + CURTO, "Quiz com %d perguntas sobre tratamento e visualização de dados com IA, separadas por aula, com correção e explicação." % len(QUIZ), "quiz.html", "quiz.html") + corpo + rodape("")
 gravar("quiz.html", pagina_quiz())
 
 PASSO_RE = re.compile(r'(<div class="passo(?: [^"]*)?"[^>]*>)(.*?)(</div>)', re.S)
@@ -227,7 +227,7 @@ def embrulhar_passo(m):
 
 def montar_slides(a, raiz):
     n = a["num"]
-    fonte = ler("slides/encontro-%s.html" % n).replace("{{RAIZ}}", raiz)
+    fonte = ler("slides/aula-%s.html" % n).replace("{{RAIZ}}", raiz)
     rodape = ('<img class="s-logo" src="%sassets/img/treina-recife.png" alt="Treina Recife">' % raiz +
               '<footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>')
     partes = []
@@ -253,7 +253,7 @@ def montar_slides(a, raiz):
     "voltar e limpar")</div>
   <div class="capa-esq">
     <img class="marca" src="{raiz}assets/img/marca-treina-branca.png" alt="Treina Recife">
-    <div class="chip"><i>{{i:grid}}</i> Encontro {n} · {curto}</div>
+    <div class="chip"><i>{{i:grid}}</i> Aula {n} · {curto}</div>
     <h1 class="h1-dados">Tratamento e<br><span>Visualização</span><br>de Dados com IA</h1>
     <p class="sub">{titulo}</p>
   </div>
@@ -274,7 +274,7 @@ def montar_slides(a, raiz):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Slides · Encontro {n} · {titulo}</title>
+<title>Slides · Aula {n} · {titulo}</title>
 <link rel="icon" href="../../assets/img/favicon.png">
 <link rel="stylesheet" href="../../assets/css/fontes.css">
 <link rel="stylesheet" href="../../assets/css/slides.css">
@@ -287,13 +287,16 @@ def montar_slides(a, raiz):
 <main class="palco"><div class="deck">
 {capa}{slides}
 </div></main>
-<a class="s-fechar" href="index.html" data-s-fechar aria-label="Fechar os slides e voltar para o encontro" title="Fechar (Esc)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+<a class="s-fechar" href="index.html" data-s-fechar aria-label="Fechar os slides e voltar para a aula" title="Fechar (Esc)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
 <button class="s-nav ant" type="button" data-s-voltar aria-label="Slide anterior">‹</button>
 <button class="s-nav prox" type="button" data-s-avancar aria-label="Próximo slide">›</button>
 <div class="s-ui">
-  <a href="index.html">← <span class="rotulo-bt">voltar para o encontro</span></a>
+  <a href="index.html">← <span class="rotulo-bt">voltar para a aula</span></a>
   <span class="esp"></span>
-  <span class="atalhos">← → · Esc fechar · F tela cheia · T cronômetro · N notas · Ctrl+P PDF</span>
+  <span class="atalhos">← → · Esc fechar · N notas</span>
+  <button class="bt ferr" type="button" data-s-tela aria-label="Tela cheia" title="Tela cheia (F)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="rotulo-ferr" data-rotulo>Tela cheia</span></button>
+  <button class="bt ferr" type="button" data-s-crono aria-pressed="false" aria-label="Cronômetro" title="Cronômetro (T)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M19 6l1.5-1.5"/></svg><span class="rotulo-ferr" data-crono-txt>Cronômetro</span></button>
+  <a class="bt ferr" href="../../downloads/slides/aula-{n}.pdf" download="Slides - Aula {n} - {titulo_arq}.pdf" aria-label="Baixar os slides em PDF" title="Baixar os slides em PDF"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span class="rotulo-ferr">Baixar PDF</span></a>
   {tema_html}
   <button class="bt" type="button" data-s-voltar aria-label="Slide anterior">‹ <span class="rotulo-bt">Anterior</span></button>
   <span class="s-contador"></span>
@@ -303,9 +306,9 @@ def montar_slides(a, raiz):
 <script src="../../assets/js/slides.js"></script>
 </body>
 </html>
-""".format(n=n, titulo=html.escape(a["titulo"]), icones=ICONES, capa=capa, slides=corpo, tema_html=TEMA_HTML)
+""".format(n=n, titulo=html.escape(a["titulo"]), titulo_arq=html.escape(re.sub(r'[\\/:*?"<>|]+', "-", a["titulo"]).strip()), icones=ICONES, capa=capa, slides=corpo, tema_html=TEMA_HTML)
 
-# ---------- encontros ----------
+# ---------- aulas ----------
 def bloco_exercicio(eid):
     opcional = eid.endswith("*")
     cod = eid.rstrip("*")
@@ -328,7 +331,7 @@ def bloco_codigo(c):
 for i, a in enumerate(AULAS):
     n = a["num"]
     raiz = "../../"
-    caminho = "%s/encontro-%s/index.html" % (PASTA, n)
+    caminho = "%s/aula-%s/index.html" % (PASTA, n)
     ant = AULAS[i - 1] if i > 0 else None
     prox = AULAS[i + 1] if i + 1 < len(AULAS) else None
     obr = obrigatorios(a)
@@ -336,16 +339,16 @@ for i, a in enumerate(AULAS):
     vimos = "".join("<li>%s</li>" % t for t in a["vimos"])
     codigos = "".join(bloco_codigo(c) for c in a["codigos"])
     exs = "\n".join(bloco_exercicio(e) for e in a["exercicios"])
-    nav_ant = '<a class="botao secundario" href="../encontro-%s/index.html">← Encontro %s</a>' % (ant["num"], ant["num"]) if ant else '<a class="botao secundario" href="../../antes-do-curso.html">← Antes do curso</a>'
-    nav_prox = '<a class="botao primario" href="../encontro-%s/index.html">Encontro %s →</a>' % (prox["num"], prox["num"]) if prox else '<a class="botao primario" href="../../projeto.html">Projeto integrador →</a>'
+    nav_ant = '<a class="botao secundario" href="../aula-%s/index.html">← Aula %s</a>' % (ant["num"], ant["num"]) if ant else '<a class="botao secundario" href="../../antes-do-curso.html">← Antes do curso</a>'
+    nav_prox = '<a class="botao primario" href="../aula-%s/index.html">Aula %s →</a>' % (prox["num"], prox["num"]) if prox else '<a class="botao primario" href="../../projeto.html">Projeto integrador →</a>'
     base = a.get("base")
     botao_base = '<a class="botao secundario" href="../../downloads/%s" download>Baixar a base (.xlsx)</a>' % base["arquivo"] if base else ""
-    texto_base = ('<div class="dica"><strong>Base deste encontro:</strong> %s <a href="../../downloads/%s" download>%s</a>. '
+    texto_base = ('<div class="dica"><strong>Base desta aula:</strong> %s <a href="../../downloads/%s" download>%s</a>. '
                   'No Google Drive: <em>Novo → Upload de arquivo</em>, depois clique com o botão direito no arquivo → <em>Abrir com → Planilhas Google</em>.</div>'
                   % (html.escape(base["descricao"]), base["arquivo"], base["arquivo"])) if base else ""
     corpo = """
 <section class="cab-aula"><div class="container"><div>
-  <div class="migalhas"><a href="../index.html">{curto}</a> · encontro {n} de {tot}</div>
+  <div class="migalhas"><a href="../index.html">{curto}</a> · aula {n} de {tot}</div>
   <h1>{titulo}</h1>
   <p>{desc}</p>
   <div class="meta"><span>3 horas</span><span>{nobr} atividades{nopc}</span><span>slides em HTML</span><span>entrega: {entrega}</span></div>
@@ -353,27 +356,27 @@ for i, a in enumerate(AULAS):
     <a class="botao primario" href="slides.html">▶ Abrir os slides</a>
     <a class="botao secundario" href="#atividades">Atividades</a>
     <a class="botao secundario" href="#formulas">Fórmulas e prompts</a>
-    <a class="botao secundario" href="../../quiz.html#encontro-{n}">Quiz do encontro</a>
+    <a class="botao secundario" href="../../quiz.html#aula-{n}">Quiz da aula</a>
     {botao_base}
   </div></div>
-  <div class="ilustra"><img src="../../assets/img/encontros/encontro-{n}.svg" alt=""></div>
+  <div class="ilustra"><img src="../../assets/img/aulas/aula-{n}.svg" alt=""></div>
 </div></section>
 <div class="container layout-aula">
 <div class="conteudo">
-  <section id="vimos"><h2>O que vimos no encontro</h2>
+  <section id="vimos"><h2>O que vimos na aula</h2>
     <div class="frase"><span class="lamp">💡</span><div><strong>Em uma frase</strong><p>{frase}</p></div></div>
     <ul class="vimos">{vimos}</ul></section>
-  <section id="formulas"><h2>Fórmulas e prompts do encontro</h2>
+  <section id="formulas"><h2>Fórmulas e prompts da aula</h2>
     <p>As fórmulas estão no padrão do <strong>Google Planilhas em português</strong>: nomes de funções em português e <code>;</code> separando os argumentos. Os prompts são modelos para colar no Claude: troque o que está entre colchetes e <strong>nunca</strong> cole dados pessoais.</p>
     {codigos}</section>
-  <section id="atividades"><h2>Atividades do encontro</h2>
+  <section id="atividades"><h2>Atividades da aula</h2>
     <p>Faça pelo menos as {nobr} obrigatórias. As marcadas com ★ são opcionais, para quem quer ir além. A marcação não vale nota: serve só para você acompanhar seu progresso.</p>
     {texto_base}
 <ul class="ex-lista">{exs}</ul>
   </section>
-  <section id="quiz"><h2>Quiz do encontro</h2>
-    <p>Teste o que ficou do encontro com {nquiz} perguntas de múltipla escolha, verdadeiro ou falso e leitura de fórmula. Cada resposta vem com a explicação.</p>
-    <p><a class="botao primario" href="../../quiz.html#encontro-{n}">Fazer o quiz do encontro {n} →</a></p>
+  <section id="quiz"><h2>Quiz da aula</h2>
+    <p>Teste o que ficou da aula com {nquiz} perguntas de múltipla escolha, verdadeiro ou falso e leitura de fórmula. Cada resposta vem com a explicação.</p>
+    <p><a class="botao primario" href="../../quiz.html#aula-{n}">Fazer o quiz da aula {n} →</a></p>
   </section>
   <section id="metodo"><h2>O método em cinco passos</h2>
     <p>Vale para os exercícios, para o projeto e para o seu trabalho. Repita sempre na mesma ordem.</p>
@@ -390,7 +393,7 @@ for i, a in enumerate(AULAS):
   </section>
   <section id="revisar"><h2>Slides para revisão</h2>
     <p>Os slides são uma página web: use <kbd>→</kbd> e <kbd>←</kbd> para navegar, <kbd>F</kbd> para tela cheia. Para guardar em PDF, abra os slides e use <kbd>Ctrl</kbd> + <kbd>P</kbd> → “Salvar como PDF”.</p>
-    <p><a class="botao secundario" href="slides.html">Abrir os slides do encontro {n}</a></p>
+    <p><a class="botao secundario" href="slides.html">Abrir os slides da aula {n}</a></p>
   </section>
   <div class="nav-aulas">{nav_ant}{nav_prox}</div>
 </div>
@@ -410,9 +413,9 @@ for i, a in enumerate(AULAS):
            nopc=(" + %d opcionais" % opc) if opc else "", entrega=html.escape(a["entrega"]),
            nquiz=sum(1 for q in QUIZ if q["aula"] == n), vimos=vimos, frase=html.escape(a["frase"]), codigos=codigos, exs=exs,
            botao_base=botao_base, texto_base=texto_base, nav_ant=nav_ant, nav_prox=nav_prox)
-    gravar(caminho, cabecalho(raiz, "Encontro %s · %s · %s" % (n, a["titulo"], CURTO), a["descricao"], PASTA + "/index.html", caminho,
-                              ' data-aula="encontro-%s"' % n) + corpo + rodape(raiz))
-    gravar("%s/encontro-%s/slides.html" % (PASTA, n), montar_slides(a, raiz))
+    gravar(caminho, cabecalho(raiz, "Aula %s · %s · %s" % (n, a["titulo"], CURTO), a["descricao"], PASTA + "/index.html", caminho,
+                              ' data-aula="aula-%s"' % n) + corpo + rodape(raiz))
+    gravar("%s/aula-%s/slides.html" % (PASTA, n), montar_slides(a, raiz))
 
 # ---------- página 404, sitemap ----------
 RAIZ_ABS = "/" + URL.split("/", 3)[3].strip("/") + "/" if URL.count("/") >= 3 else "/"
@@ -422,13 +425,25 @@ corpo_404 = """<section class="cab-aula"><div class="container"><div>
 <p>O endereço pode ter mudado ou ter sido digitado com algum erro. Use os botões abaixo para voltar.</p>
 <div class="acoes">
   <a class="botao primario" href="{r}index.html">Ir para o início</a>
-  <a class="botao secundario" href="{r}{p}/index.html">Ver os encontros</a>
+  <a class="botao secundario" href="{r}{p}/index.html">Ver as aulas</a>
   <a class="botao secundario" href="{r}projeto.html">Projeto</a>
 </div></div></div></section>
 """.format(r=RAIZ_ABS, p=PASTA)
 gravar("404.html", cabecalho(RAIZ_ABS, "Página não encontrada · " + CURTO, "Página não encontrada.", "", "404.html").replace('<link rel="canonical" href="%s/404.html">\n' % URL, '<meta name="robots" content="noindex">\n') + corpo_404 + rodape(RAIZ_ABS))
 
-paginas_mapa = ["", "antes-do-curso.html", PASTA + "/", "projeto.html", "quiz.html", "recursos.html", "graficos.html"] + ["%s/encontro-%s/" % (PASTA, a["num"]) for a in AULAS]
+paginas_mapa = ["", "antes-do-curso.html", PASTA + "/", "projeto.html", "quiz.html", "recursos.html", "graficos.html"] + ["%s/aula-%s/" % (PASTA, a["num"]) for a in AULAS]
 gravar("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
        "".join("  <url><loc>%s/%s</loc></url>\n" % (URL, c) for c in paginas_mapa) + "</urlset>\n")
+# ---------- endereços antigos (antes "encontros") redirecionam para as aulas ----------
+def redirecionar(rel, destino):
+    gravar(rel, '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+                '<meta http-equiv="refresh" content="0; url=%s"><link rel="canonical" href="%s/%s">'
+                '<title>Página movida</title><script>location.replace("%s" + location.hash)</script></head>'
+                '<body><p>Esta página mudou de endereço: <a href="%s">abrir a nova página</a>.</p></body></html>\n'
+                % (destino, URL, destino.replace("../", ""), destino, destino))
+redirecionar("encontros/index.html", "../%s/index.html" % PASTA)
+for a in AULAS:
+    for arq in ("index.html", "slides.html"):
+        redirecionar("encontros/encontro-%s/%s" % (a["num"], arq), "../../%s/aula-%s/%s" % (PASTA, a["num"], arq))
+
 print("pronto.")

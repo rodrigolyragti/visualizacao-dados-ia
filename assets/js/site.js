@@ -59,7 +59,7 @@
       document.querySelectorAll("[data-contador]").forEach(function (el) { el.textContent = n + " / " + obrig; });
       document.querySelectorAll("[data-barra]").forEach(function (el) { el.style.width = (obrig ? (100 * n / obrig) : 0) + "%"; });
       document.querySelectorAll("[data-status]").forEach(function (el) {
-        el.textContent = n >= obrig ? "Encontro estudado ✓" : (n === 0 ? "Ainda não começou" : "Em andamento");
+        el.textContent = n >= obrig ? "Aula estudada ✓" : (n === 0 ? "Ainda não começou" : "Em andamento");
         el.style.color = n >= obrig ? "var(--verde)" : "";
       });
     }
@@ -81,7 +81,7 @@
     var total = parseInt(el.getAttribute("data-total"), 10);
     var feitos = (ler()[id] || []).filter(function (x) { return x.indexOf("*") < 0; }).length;
     var selo = el.querySelector(".selo");
-    if (feitos >= total) { el.classList.add("feita"); selo.textContent = "✓ estudado"; selo.classList.add("ok"); }
+    if (feitos >= total) { el.classList.add("feita"); selo.textContent = "✓ estudada"; selo.classList.add("ok"); }
     else if (feitos > 0) { selo.textContent = feitos + " / " + total + " atividades"; }
   });
 
@@ -95,7 +95,7 @@
       if (f >= parseInt(p[1], 10)) estudadas++;
     });
     var txt = el.querySelector("[data-txt]"); var barra = el.querySelector("i");
-    if (txt) txt.textContent = estudadas + " de " + aulas.length + " encontros estudados";
+    if (txt) txt.textContent = estudadas + " de " + aulas.length + " aulas estudadas";
     if (barra) barra.style.width = (100 * estudadas / aulas.length) + "%";
   });
 
