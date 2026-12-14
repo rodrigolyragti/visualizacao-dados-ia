@@ -12,13 +12,13 @@
   <div class="g64">
     <table class="tab-dados">
       <tr><th>Tipo</th><th>Onde</th><th>Quantos</th></tr>
-      <tr><td>Duplicatas</td><td>linhas inteiras repetidas</td><td>6</td></tr>
-      <tr><td>Formatação</td><td>Loja, Categoria, Pagamento</td><td>8 · 5 · 5</td></tr>
-      <tr><td>Formatação</td><td>Data e Valor_Total como texto</td><td>3 · 3</td></tr>
-      <tr><td>Ausentes</td><td>Vendedor · Quantidade · Pagamento</td><td>3 · 2 · 3</td></tr>
-      <tr><td>Erros de registro</td><td>Qtd. negativa · preço · ano · total</td><td>2 · 2 · 2 · 2</td></tr>
+      <tr><td>Duplicatas</td><td>linhas inteiras repetidas</td><td>24</td></tr>
+      <tr><td>Formatação</td><td>Loja, Categoria, Pagamento</td><td>20 · 16 · 16</td></tr>
+      <tr><td>Formatação</td><td>Data e Valor_Total como texto</td><td>10 · 10</td></tr>
+      <tr><td>Ausentes</td><td>Vendedor · Quantidade · Pagamento</td><td>10 · 6 · 8</td></tr>
+      <tr><td>Erros de registro</td><td>Qtd. negativa · preço · ano · total</td><td>5 · 5 · 5 · 5</td></tr>
     </table>
-    <div class="card navy" style="text-align:center"><span class="tag">meta de hoje</span><div class="grande-num">240</div><p>linhas limpas e um faturamento de <b>R$ 58.800,25</b></p></div>
+    <div class="card navy" style="text-align:center"><span class="tag">meta de hoje</span><div class="grande-num">1.000</div><p>linhas limpas e um faturamento de <b>R$ 221.426,88</b></p></div>
   </div>
 </section>
 
@@ -45,7 +45,7 @@
       <div class="passo vd"><span class="bola">{i:check}</span><span>Marque “Os dados têm linha de cabeçalho” e todas as colunas</span><span class="num">3</span></div>
       <div class="passo rx"><span class="bola">{i:pencil}</span><span><b>Anote</b> quantas linhas foram removidas</span><span class="num">4</span></div>
     </div>
-    <div class="card vd" style="text-align:center"><span class="tag">confira</span><div class="grande-num" style="color:var(--c-verde)">6</div><p>linhas removidas · ficam <b>240</b></p></div>
+    <div class="card vd" style="text-align:center"><span class="tag">confira</span><div class="grande-num" style="color:var(--c-verde)">24</div><p>linhas removidas · ficam <b>1.000</b></p></div>
   </div>
   <div class="aviso"><span class="bola">{i:alert}</span><span>Duas vendas iguais <b>podem ser legítimas</b> (o mesmo cliente comprou duas vezes). Aqui o <b>ID repetido</b> prova que é cópia.</span></div>
 </section>
@@ -55,7 +55,7 @@
     <div class="card az"><span class="bola">{i:broom}</span><h3>Pelo menu</h3><p><b>Dados → Limpeza de dados → Cortar espaços em branco</b>: tira espaços do começo e do fim e espaços duplos no meio.</p></div>
     <div class="card lj"><span class="bola">{i:code}</span><h3>Por fórmula</h3><pre><code>=PRI.MAIÚSCULA(ARRUMAR(C2))</code></pre><p>“␣boa viagem” → “Boa Viagem”</p></div>
   </div>
-  <div class="callout"><span class="bola">{i:alert}</span><span>Não resolve <b>“Jaboatao”</b> (sem acento) nem <b>“B. Viagem”</b>. E PRI.MAIÚSCULA estraga “Cama, mesa e banho” → “Cama, Mesa E Banho”.</span></div>
+  <div class="callout"><span class="bola">{i:alert}</span><span>Não resolve <b>“Jaboatao”</b> (sem acento) nem <b>“On-line”</b>. E PRI.MAIÚSCULA estraga “Cama, mesa e banho” → “Cama, Mesa E Banho”.</span></div>
 </section>
 
 <section class="slide" data-n="04" data-rot="passo 2" data-titulo="Tabela de-para: o valor errado vira o certo">
@@ -66,7 +66,7 @@
       <tr><td>boa viagem</td><td>Boa Viagem</td></tr>
       <tr><td>Jaboatao</td><td>Jaboatão</td></tr>
       <tr><td>CASA FORTE</td><td>Casa Forte</td></tr>
-      <tr><td>Decoracao</td><td>Decoração</td></tr>
+      <tr><td>ORGANIZAÇÃO</td><td>Organização</td></tr>
       <tr><td>Cartao de credito</td><td>Cartão de crédito</td></tr>
     </table>
     <div style="display:grid;gap:14px">
@@ -80,9 +80,9 @@
 <section class="slide" data-n="05" data-rot="normalizar com IA" data-titulo="O Claude monta a tabela de-para">
   <div class="g2">
     <div class="passos">
-      <div class="passo az"><span class="bola">{i:list}</span><span><code>=UNIQUE(C2:C247)</code>: as 13 grafias da coluna</span><span class="num">1</span></div>
+      <div class="passo az"><span class="bola">{i:list}</span><span><code>=UNIQUE(C2:C1025)</code>: as 17 grafias da coluna</span><span class="num">1</span></div>
       <div class="passo lj"><span class="bola">{i:spark}</span><span>Cole a lista no Claude com os <b>6 valores oficiais</b></span><span class="num">2</span></div>
-      <div class="passo vd"><span class="bola">{i:check}</span><span>Confira: 13 linhas, só valores oficiais, nenhum REVISAR</span><span class="num">3</span></div>
+      <div class="passo vd"><span class="bola">{i:check}</span><span>Confira: 17 linhas, só valores oficiais, nenhum REVISAR</span><span class="num">3</span></div>
       <div class="passo rx"><span class="bola">{i:sheet}</span><span>Cole na aba DePara e use o <code>PROCV</code></span><span class="num">4</span></div>
     </div>
     <pre class="prompt"><code>Google Planilhas em português. A coluna Loja deveria ter só: Boa Viagem, Casa Forte, Olinda, Jaboatão, Caruaru, Online. Abaixo, os valores que o UNIQUE encontrou. Monte um de-para em duas colunas separadas por tabulação: Valor encontrado | Valor padronizado. Use só os valores oficiais; na dúvida, escreva REVISAR.</code></pre>
@@ -92,7 +92,7 @@
 
 <section class="slide" data-n="06" data-rot="passo 3" data-titulo="Datas gravadas como texto">
   <div class="g2">
-    <div class="card vm"><span class="bola">{i:alert}</span><h3>Por que é problema</h3><ul class="lista pq"><li><code>16.10.2025</code> e <code>2025/09/13</code> são texto</li><li>Ficam alinhados à esquerda</li><li>Ordenar e agrupar por mês não funciona</li></ul></div>
+    <div class="card vm"><span class="bola">{i:alert}</span><h3>Por que é problema</h3><ul class="lista pq"><li><code>05.03.2025</code> e <code>2025/09/21</code> são texto</li><li>Ficam alinhados à esquerda</li><li>Ordenar e agrupar por mês não funciona</li></ul></div>
     <div class="card vd"><span class="bola">{i:calendar}</span><h3>A ideia</h3><p>Recortar ano, mês e dia do texto e montar a data com <code>DATA(ano;mês;dia)</code>.</p></div>
   </div>
   <pre data-arq="coluna Data corrigida"><code>=SE(ÉNÚM(B2);B2;SE(EXT.TEXTO(B2;3;1)=".";
@@ -102,7 +102,7 @@
 
 <section class="slide" data-n="07" data-rot="passo 3" data-titulo="Números gravados como texto">
   <div class="g64">
-    <table class="tab-dados"><tr><th>Valor_Total</th><th>É número?</th></tr><tr><td style="text-align:right">142,41</td><td class="ok">sim · alinhado à direita</td></tr><tr><td class="erro">R$ 59,80</td><td class="erro">não, é texto · à esquerda</td></tr></table>
+    <table class="tab-dados"><tr><th>Valor_Total</th><th>É número?</th></tr><tr><td style="text-align:right">142,41</td><td class="ok">sim · alinhado à direita</td></tr><tr><td class="erro">R$ 259,80</td><td class="erro">não, é texto · à esquerda</td></tr></table>
     <div class="card lj"><span class="bola">{i:sheet}</span><h3>Localidade Brasil</h3><p>A fórmula conta com a vírgula como separador decimal. Confira em <b>Arquivo → Configurações</b>.</p></div>
   </div>
   <pre data-arq="coluna Valor corrigido"><code>=SE(ÉNÚM(M2);M2;VALOR(ARRUMAR(SUBSTITUIR(SUBSTITUIR(M2;"R$";"");".";""))))</code></pre>
@@ -143,8 +143,8 @@
   <table>
     <tr><th>Regra</th><th>Achou</th><th>Correção</th></tr>
     <tr><td>Quantidade &gt; 0</td><td>−2 com total positivo</td><td><code>=ABS(J2)</code></td></tr>
-    <tr><td>Preço = preço de tabela</td><td>14.990,00 (luminária)</td><td>dividir por 100</td></tr>
-    <tr><td>Data dentro de 2025</td><td>23/09/2052</td><td><code>=DATA(2025;MÊS(N2);DIA(N2))</code></td></tr>
+    <tr><td>Preço = preço de tabela</td><td>15.990,00 (cafeteira)</td><td>dividir por 100</td></tr>
+    <tr><td>Data dentro de 2025</td><td>10/08/2052</td><td><code>=DATA(2025;MÊS(N2);DIA(N2))</code></td></tr>
     <tr><td>Total = Qtd × Preço × (1 − Desc.)</td><td>193,90 em vez de 139,90</td><td>recalcular</td></tr>
   </table>
   <pre data-arq="coluna de conferência"><code>=SE(ABS(M2-ARRED(J2*K2*(1-L2/100);2))&gt;0,01;"CONFERIR";"ok")</code></pre>
@@ -194,7 +194,7 @@
     <div class="card vd"><span class="tag">Valores</span><h3>Calcular</h3><p>SUM, AVERAGE, COUNTA de Valor_Total</p></div>
     <div class="card navy"><span class="tag">Filtros</span><h3>Só considerar</h3><p>Status = Concluído</p></div>
   </div>
-  <div class="callout"><span class="bola">{i:bulb}</span><span>Ela <b>resume</b> 240 linhas em poucas, sem nenhuma fórmula. E não altera a base.</span></div>
+  <div class="callout"><span class="bola">{i:bulb}</span><span>Ela <b>resume</b> 1.000 linhas em poucas, sem nenhuma fórmula. E não altera a base.</span></div>
 </section>
 
 <section class="slide" data-n="14" data-rot="passo a passo" data-titulo="Criando a primeira tabela dinâmica">
@@ -209,25 +209,25 @@
 
 <section class="slide" data-n="15" data-rot="resultado" data-titulo="Faturamento por loja em 2025">
   <div class="barras">
-    <div class="dest"><span>Boa Viagem</span><i style="width:100%"></i><span>R$ 20.000,38</span></div>
-    <div><span>Olinda</span><i style="width:45.7%"></i><span>R$ 9.134,40</span></div>
-    <div><span>Caruaru</span><i style="width:43%"></i><span>R$ 8.591,10</span></div>
-    <div><span>Casa Forte</span><i style="width:42.1%"></i><span>R$ 8.413,30</span></div>
-    <div><span>Online</span><i style="width:34.1%"></i><span>R$ 6.820,23</span></div>
-    <div><span>Jaboatão</span><i style="width:29.2%"></i><span>R$ 5.840,84</span></div>
+    <div class="dest"><span>Boa Viagem</span><i style="width:100%"></i><span>R$ 60.948,59</span></div>
+    <div><span>Caruaru</span><i style="width:59.3%"></i><span>R$ 36.147,63</span></div>
+    <div><span>Casa Forte</span><i style="width:58.4%"></i><span>R$ 35.590,56</span></div>
+    <div><span>Olinda</span><i style="width:54.2%"></i><span>R$ 33.020,64</span></div>
+    <div><span>Online</span><i style="width:47.4%"></i><span>R$ 28.877,89</span></div>
+    <div><span>Jaboatão</span><i style="width:44%"></i><span>R$ 26.841,57</span></div>
   </div>
-  <div class="callout"><span class="bola">{i:check}</span><span>Total geral <b>R$ 58.800,25</b>? Sua limpeza está certa. Deu diferente? Algum passo ficou para trás: é a <b>prova dos nove</b>.</span></div>
+  <div class="callout"><span class="bola">{i:check}</span><span>Total geral <b>R$ 221.426,88</b>? Sua limpeza está certa. Deu diferente? Algum passo ficou para trás: é a <b>prova dos nove</b>.</span></div>
 </section>
 
 <section class="slide" data-n="16" data-rot="proporção" data-titulo="Quanto cada categoria representa">
   <div class="g64">
     <table class="tab-dados">
       <tr><th>Categoria</th><th>Faturamento</th><th>% do total</th></tr>
-      <tr><td>Eletroportáteis</td><td>R$ 26.755,23</td><td><b>45,5%</b></td></tr>
-      <tr><td>Cozinha</td><td>R$ 13.729,94</td><td>23,4%</td></tr>
-      <tr><td>Cama, mesa e banho</td><td>R$ 9.257,46</td><td>15,7%</td></tr>
-      <tr><td>Organização</td><td>R$ 5.651,19</td><td>9,6%</td></tr>
-      <tr><td>Decoração</td><td>R$ 3.406,43</td><td>5,8%</td></tr>
+      <tr><td>Eletroportáteis</td><td>R$ 75.443,85</td><td><b>34,1%</b></td></tr>
+      <tr><td>Cozinha</td><td>R$ 58.553,72</td><td>26,4%</td></tr>
+      <tr><td>Cama, mesa e banho</td><td>R$ 48.373,37</td><td>21,8%</td></tr>
+      <tr><td>Decoração</td><td>R$ 20.343,94</td><td>9,2%</td></tr>
+      <tr><td>Organização</td><td>R$ 18.712,00</td><td>8,5%</td></tr>
     </table>
     <div class="card az"><span class="bola">{i:pie}</span><h3>Como fazer</h3><p>Adicione Valor_Total de novo em Valores e escolha <b>Mostrar como → % do total geral</b>.</p></div>
   </div>
@@ -239,19 +239,19 @@
       <pre data-arq="coluna auxiliar Mês"><code>=MÊS(B2)</code></pre>
       <table class="tab-dados">
         <tr><th>Mês</th><th>Faturamento</th><th>Itens</th><th>Ticket médio</th></tr>
-        <tr><td>fev</td><td>R$ 2.311,10</td><td>12</td><td>R$ 192,59</td></tr>
-        <tr><td>mar</td><td><b>R$ 7.388,17</b></td><td>19</td><td>R$ 388,85</td></tr>
-        <tr><td>dez</td><td>R$ 3.764,87</td><td><b>31</b></td><td>R$ 121,45</td></tr>
+        <tr><td>fev</td><td>R$ 7.889,64</td><td>45</td><td>R$ 175,33</td></tr>
+        <tr><td>nov</td><td><b>R$ 28.455,74</b></td><td>110</td><td>R$ 258,69</td></tr>
+        <tr><td>dez</td><td>R$ 24.206,43</td><td><b>134</b></td><td>R$ 180,64</td></tr>
       </table>
     </div>
-    <div class="card lj"><span class="bola">{i:bulb}</span><h3>Leia com cuidado</h3><p>Dezembro vendeu mais itens que março, mas faturou bem menos: o <b>ticket médio</b> foi baixo.</p></div>
+    <div class="card lj"><span class="bola">{i:bulb}</span><h3>Leia com cuidado</h3><p>Dezembro vendeu mais itens que novembro, mas faturou menos: o <b>ticket médio</b> foi baixo.</p></div>
   </div>
 </section>
 
 <section class="slide" data-rot="mão na massa" data-titulo="Perguntas para a tabela dinâmica">
   <div class="g64">
     <div class="passos">
-      <div class="passo az"><span class="bola">{i:pivot}</span><span><b>L08</b> Faturamento por loja: confira os R$ 58.800,25</span></div>
+      <div class="passo az"><span class="bola">{i:pivot}</span><span><b>L08</b> Faturamento por loja: confira os R$ 221.426,88</span></div>
       <div class="passo lj"><span class="bola">{i:pie}</span><span><b>L09</b> Participação de cada categoria</span></div>
       <div class="passo vd"><span class="bola">{i:calendar}</span><span><b>L10 ★</b> Faturamento e ticket médio por mês</span></div>
       <div class="passo rx"><span class="bola">{i:spark}</span><span><b>L11 ★</b> Ache o erro da IA</span></div>
@@ -265,7 +265,7 @@
     <div class="virar"><div><div class="frente">Remover cópias</div><div class="verso">Dados → Limpeza de dados</div></div></div>
     <div class="virar"><div><div class="frente">ARRUMAR</div><div class="verso">tira espaços sobrando</div></div></div>
     <div class="virar"><div><div class="frente">de-para</div><div class="verso">PROCV troca o valor errado pelo certo</div></div></div>
-    <div class="virar"><div><div class="frente">“R$ 59,80”</div><div class="verso">texto: SUBSTITUIR + VALOR</div></div></div>
+    <div class="virar"><div><div class="frente">“R$ 259,80”</div><div class="verso">texto: SUBSTITUIR + VALOR</div></div></div>
     <div class="virar"><div><div class="frente">ausente</div><div class="verso">recalcular ou “Não informado”, e registrar</div></div></div>
     <div class="virar"><div><div class="frente">Ctrl+Shift+V</div><div class="verso">colar somente valores</div></div></div>
     <div class="virar"><div><div class="frente">tabela dinâmica</div><div class="verso">Linhas, Colunas, Valores, Filtros</div></div></div>

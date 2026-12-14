@@ -292,10 +292,10 @@ body { font-family: var(--fonte); background: radial-gradient(1100px 700px at 50
 .slide pre.prompt code { color: #e7ecf7; }
 .slide .grande-num { font-size: 64px; font-weight: 800; line-height: 1; color: var(--laranja); }
 .barras { display: grid; gap: 10px; }
-.barras div { display: grid; grid-template-columns: 150px 1fr 110px; align-items: center; gap: 12px; font-size: 18px; }
+.barras div { display: grid; grid-template-columns: 150px 1fr 140px; align-items: center; gap: 12px; font-size: 18px; }
 .barras i { display: block; height: 26px; border-radius: 6px; background: var(--c-azul); }
 .barras .dest i { background: var(--laranja); }
-.barras span:last-child { font-weight: 700; text-align: right; }
+.barras span:last-child { font-weight: 700; text-align: right; white-space: nowrap; }
 .eps:has(> div:nth-child(7)) { grid-template-columns: 1fr 40px 1fr 40px 1fr 40px 1fr; }
 .eps:has(> div:nth-child(9)) { grid-template-columns: 1fr 34px 1fr 34px 1fr 34px 1fr 34px 1fr; }
 .eps > div:nth-child(7) { background: var(--p-roxo); } .eps > div:nth-child(7) .rt { color: var(--c-roxo); }

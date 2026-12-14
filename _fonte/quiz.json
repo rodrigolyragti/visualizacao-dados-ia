@@ -7,7 +7,7 @@
   "opts": [
    "`449,90`",
    "`Boa Viagem`",
-   "Boa Viagem faturou 34% do total em 2025",
+   "Boa Viagem faturou 27,5% do total em 2025",
    "`15/03/2025`"
   ],
   "a": 2
@@ -66,7 +66,7 @@
   "aula": "01",
   "tipo": "code",
   "q": "O que esta fórmula mostra?",
-  "why": "UNIQUE lista os valores sem repetição, e CONT.VALORES conta quantos são. Se a rede tem 6 lojas e o resultado é 13, há grafias diferentes.",
+  "why": "UNIQUE lista os valores sem repetição, e CONT.VALORES conta quantos são. Se a rede tem 6 lojas e o resultado é 17, há grafias diferentes.",
   "opts": [
    "A soma das lojas",
    "Quantos valores diferentes existem na coluna Loja",
@@ -74,7 +74,7 @@
    "A primeira loja da lista"
   ],
   "a": 1,
-  "code": "=CONT.VALORES(UNIQUE(C2:C247))"
+  "code": "=CONT.VALORES(UNIQUE(C2:C1025))"
  },
  {
   "aula": "01",
@@ -88,7 +88,7 @@
    "há 2 erros na linha"
   ],
   "a": 1,
-  "code": "=CONT.SE($A$2:$A$247;A2)"
+  "code": "=CONT.SE($A$2:$A$1025;A2)"
  },
  {
   "aula": "01",
@@ -202,18 +202,18 @@
    "Porque falta um parêntese",
    "Porque SUM e a vírgula são do padrão em inglês",
    "Porque a coluna M está vazia",
-   "Porque M2:M247 é grande demais"
+   "Porque M2:M1025 é grande demais"
   ],
   "a": 1,
-  "code": "=SUM(M2:M247, 0)"
+  "code": "=SUM(M2:M1025, 0)"
  },
  {
   "aula": "02",
   "tipo": "mc",
-  "q": "A coluna Vendedor tem 3 células vazias e não há como descobrir quem vendeu. A decisão mais adequada é…",
+  "q": "A coluna Vendedor tem 10 células vazias e não há como descobrir quem vendeu. A decisão mais adequada é…",
   "why": "Preencher com um rótulo claro mantém as vendas no faturamento e deixa a lacuna visível. Inventar dado é pior do que ter dado ausente.",
   "opts": [
-   "Apagar as 3 linhas",
+   "Apagar as 10 linhas",
    "Inventar um vendedor da mesma loja",
    "Preencher com Não informado e registrar a decisão",
    "Deixar vazio e não contar a ninguém"
@@ -368,7 +368,7 @@
   "opts": [
    "Gráfico 1",
    "Faturamento por loja",
-   "Boa Viagem fatura mais que o dobro de Casa Forte",
+   "Boa Viagem fatura quase 70% a mais que a segunda loja",
    "Dados das lojas 2025"
   ],
   "a": 2
@@ -427,7 +427,7 @@
   "aula": "04",
   "tipo": "mc",
   "q": "Quais dois critérios da rubrica são obrigatórios para o certificado?",
-  "why": "Além de 75% de frequência, a dupla precisa do mínimo em pelo menos 3 dos 6 critérios, incluindo Uso crítico da IA e Visualização.",
+  "why": "Além de 75% de frequência, o aluno precisa do mínimo em pelo menos 3 dos 6 critérios, incluindo Uso crítico da IA e Visualização.",
   "opts": [
    "Diagnóstico e Limpeza",
    "Uso crítico da IA e Visualização",
@@ -457,7 +457,7 @@
   "opts": [
    "As vendas foram boas",
    "Pix é muito usado",
-   "Em 2025, o cartão de crédito respondeu por cerca de 39% dos itens vendidos, à frente do Pix (27%)",
+   "Em 2025, o cartão de crédito respondeu por cerca de 41% dos itens vendidos, à frente do Pix (29%)",
    "Os clientes gostam de pagar"
   ],
   "a": 2
@@ -478,7 +478,7 @@
  {
   "aula": "04",
   "tipo": "vf",
-  "q": "Se uma dupla não atingir o mínimo no critério Visualização, ela não recebe o certificado, mesmo indo bem nos outros cinco.",
+  "q": "Se um aluno não atingir o mínimo no critério Visualização, ele não recebe o certificado, mesmo indo bem nos outros cinco.",
   "why": "Visualização e Uso crítico da IA são obrigatórios. Os outros quatro entram na conta de pelo menos 3 dos 6.",
   "opts": [
    "Verdadeiro",
@@ -489,15 +489,15 @@
  {
   "aula": "04",
   "tipo": "mc",
-  "q": "Quanto tempo cada dupla tem para apresentar?",
-  "why": "Até 4 minutos: pergunta, limpeza, gráficos, 3 conclusões e limitação.",
+  "q": "Quanto tempo cada aluno tem para apresentar?",
+  "why": "Até 2 minutos: pergunta, limpeza, gráficos, 3 conclusões e limitação.",
   "opts": [
    "Até 2 minutos",
    "Até 4 minutos",
    "Até 10 minutos",
    "Sem limite"
   ],
-  "a": 1
+  "a": 0
  },
  {
   "aula": "04",
@@ -567,12 +567,12 @@
  {
   "aula": "04",
   "tipo": "mc",
-  "q": "Na apresentação de 4 minutos, quanto tempo o roteiro do curso sugere para os 3 gráficos?",
-  "why": "O roteiro é: pergunta (15 s), limpeza (45 s), gráficos (1 min 30 s), conclusões (1 min) e limitação (30 s).",
+  "q": "Na apresentação de 2 minutos, quanto tempo o roteiro do curso sugere para os 3 gráficos?",
+  "why": "O roteiro é: pergunta (10 s), limpeza (20 s), gráficos (40 s), conclusões (30 s) e limitação (20 s).",
   "opts": [
-   "15 segundos",
-   "Cerca de 1 minuto e meio",
-   "3 minutos",
+   "10 segundos",
+   "Cerca de 40 segundos",
+   "1 minuto e meio",
    "Não precisa mostrar os gráficos"
   ],
   "a": 1
@@ -580,7 +580,7 @@
  {
   "aula": "04",
   "tipo": "mc",
-  "q": "Na aba Original da planilha do projeto, o que a dupla deve fazer?",
+  "q": "Na aba Original da planilha do projeto, o que você deve fazer?",
   "why": "A aba Original fica intacta. A limpeza acontece na aba Base limpa, e é assim que se mostra o antes e o depois (critério 2).",
   "opts": [
    "Corrigir os erros direto nela",
@@ -606,7 +606,7 @@
  {
   "aula": "04",
   "tipo": "mc",
-  "q": "Sua dupla colou uma tabela resumida no Claude e pediu para revisar as conclusões. Ele sugeriu uma conclusão nova com um número que não está na sua tabela. O que fazer?",
+  "q": "Você colou uma tabela resumida no Claude e pediu para revisar as conclusões. Ele sugeriu uma conclusão nova com um número que não está na sua tabela. O que fazer?",
   "why": "Toda conclusão precisa de um número que está na aba Análise. Número que não se confere não entra na apresentação.",
   "opts": [
    "Usar, porque parece certa",

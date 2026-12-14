@@ -178,7 +178,7 @@ def com_icones(conteudo):
 PAGINAS = [
     ("index.html", "inicio.html", CURSO["titulo"] + " · " + CURSO["professor"], CURSO["descricao"]),
     ("antes-do-curso.html", "antes-do-curso.html", "Antes do curso: contas e nivelamento · " + CURTO, "Crie as contas Google e Claude e faça o nivelamento de Google Planilhas (30 a 40 minutos) antes da primeira aula."),
-    ("projeto.html", "projeto.html", "Projeto integrador · " + CURTO, "Como funciona o projeto integrador em duplas: perguntas de negócio, planilha modelo, rubrica de avaliação e apresentação."),
+    ("projeto.html", "projeto.html", "Projeto integrador · " + CURTO, "Como funciona o projeto integrador individual: perguntas de negócio, planilha modelo, rubrica de avaliação e apresentação."),
     ("recursos.html", "recursos.html", "Recursos e glossário · " + CURTO, "Bases para baixar, fórmulas essenciais do Google Planilhas, modelos de prompt para o Claude, guia de gráficos e glossário."),
     ("graficos.html", "graficos.html", "Galeria de gráficos · " + CURTO, "Dez padrões de visualização de dados com exemplos: quando usar, quando evitar e como fazer no Google Planilhas."),
     (PASTA + "/index.html", "modulo.html", "Aulas do curso · " + CURTO, "As quatro aulas do curso Tratamento e Visualização de Dados com IA, com slides, fórmulas, prompts e atividades."),

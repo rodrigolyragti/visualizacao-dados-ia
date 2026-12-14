@@ -59,16 +59,16 @@
   <section id="formulas"><h2>Fórmulas e prompts da aula</h2>
     <p>As fórmulas estão no padrão do <strong>Google Planilhas em português</strong>: nomes de funções em português e <code>;</code> separando os argumentos. Os prompts são modelos para colar no Claude: troque o que está entre colchetes e <strong>nunca</strong> cole dados pessoais.</p>
     <h3><span class="etq-formula">fórmula</span> Quais valores diferentes existem na coluna Loja?</h3>
-<pre><code>=UNIQUE(C2:C247)</code></pre>
+<pre><code>=UNIQUE(C2:C1025)</code></pre>
 <p class="obs">A rede tem 6 lojas. Se aparecerem mais de 6 valores, há formatação inconsistente. Atenção: no Google Planilhas, mesmo em português, essa função mantém o nome em inglês (UNIQUE). Escrever ÚNICO dá o erro #NAME?.</p>
 <h3><span class="etq-formula">fórmula</span> Quantos valores diferentes, em número</h3>
-<pre><code>=CONT.VALORES(UNIQUE(C2:C247))</code></pre>
-<p class="obs">Também funciona =COUNTUNIQUE(C2:C247), outra função que fica com o nome em inglês.</p>
+<pre><code>=CONT.VALORES(UNIQUE(C2:C1025))</code></pre>
+<p class="obs">Também funciona =COUNTUNIQUE(C2:C1025), outra função que fica com o nome em inglês.</p>
 <h3><span class="etq-formula">fórmula</span> Marcar IDs repetidos (coluna auxiliar)</h3>
-<pre><code>=CONT.SE($A$2:$A$247;A2)</code></pre>
+<pre><code>=CONT.SE($A$2:$A$1025;A2)</code></pre>
 <p class="obs">Resultado 2 ou mais: o ID aparece mais de uma vez. Use o filtro nessa coluna para ver só os repetidos.</p>
 <h3><span class="etq-formula">fórmula</span> Quantas células vazias tem a coluna Vendedor</h3>
-<pre><code>=CONTAR.VAZIO(D2:D247)</code></pre>
+<pre><code>=CONTAR.VAZIO(D2:D1025)</code></pre>
 <h3><span class="etq-formula">fórmula</span> Código no lugar do nome do cliente (anonimizar)</h3>
 <pre><code>=&quot;C&quot;&amp;TEXTO(LIN()-1;&quot;000&quot;)</code></pre>
 <p class="obs">Gera C001, C002… Depois use Colar especial → Somente valores e apague as colunas Cliente, Email e Telefone da cópia.</p>
@@ -87,9 +87,9 @@ Cuidados: não invente linhas que não estão na amostra. Se não tiver certeza,
 </section>
   <section id="atividades"><h2>Atividades da aula</h2>
     <p>Faça pelo menos as 8 obrigatórias. As marcadas com ★ são opcionais, para quem quer ir além. A marcação não vale nota: serve só para você acompanhar seu progresso.</p>
-    <div class="dica"><strong>Base desta aula:</strong> vendas fictícias das Lojas Baobá em 2025, com 246 linhas e problemas inseridos de propósito: <a href="../../downloads/base-exercicio.xlsx" download>base-exercicio.xlsx</a>. No Google Drive: <em>Novo → Upload de arquivo</em>, depois clique com o botão direito no arquivo → <em>Abrir com → Planilhas Google</em>.</div>
+    <div class="dica"><strong>Base desta aula:</strong> vendas fictícias das Lojas Baobá em 2025, com 1.024 linhas e problemas inseridos de propósito: <a href="../../downloads/base-exercicio.xlsx" download>base-exercicio.xlsx</a>. No Google Drive: <em>Novo → Upload de arquivo</em>, depois clique com o botão direito no arquivo → <em>Abrir com → Planilhas Google</em>.</div>
 <ul class="ex-lista"><li class="ex" data-ex="D01">
-  <div><span class="cod">D01</span><strong>Conheça a base</strong><p>Abra a <code>base-exercicio.xlsx</code> no Google Planilhas e leia a aba <b>Leia-me</b>. Responda: o que cada linha representa? Quantas linhas de dados e quantas colunas a aba Original tem?</p><p class="confira">✔ <strong>Confira:</strong> cada linha é um item vendido; são 246 linhas de dados e 15 colunas.</p></div>
+  <div><span class="cod">D01</span><strong>Conheça a base</strong><p>Abra a <code>base-exercicio.xlsx</code> no Google Planilhas e leia a aba <b>Leia-me</b>. Responda: o que cada linha representa? Quantas linhas de dados e quantas colunas a aba Original tem?</p><p class="confira">✔ <strong>Confira:</strong> cada linha é um item vendido; são 1.024 linhas de dados e 15 colunas.</p></div>
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="D02">
@@ -97,19 +97,19 @@ Cuidados: não invente linhas que não estão na amostra. Se não tiver certeza,
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="D03">
-  <div><span class="cod">D03</span><strong>Quantas lojas a rede tem?</strong><p>A rede tem 6 lojas (5 físicas e a Online). Numa célula vazia, use <code>=UNIQUE(C2:C247)</code> e depois <code>=CONT.VALORES(UNIQUE(C2:C247))</code>. Anote quais valores são, na verdade, a mesma loja escrita de outro jeito.</p><p class="confira">✔ <strong>Confira:</strong> aparecem 13 valores diferentes para 6 lojas.</p></div>
+  <div><span class="cod">D03</span><strong>Quantas lojas a rede tem?</strong><p>A rede tem 6 lojas (5 físicas e a Online). Numa célula vazia, use <code>=UNIQUE(C2:C1025)</code> e depois <code>=CONT.VALORES(UNIQUE(C2:C1025))</code>. Anote quais valores são, na verdade, a mesma loja escrita de outro jeito.</p><p class="confira">✔ <strong>Confira:</strong> aparecem 17 valores diferentes para 6 lojas.</p></div>
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="D04">
-  <div><span class="cod">D04</span><strong>Caça às duplicatas</strong><p>Crie uma coluna auxiliar com <code>=CONT.SE($A$2:$A$247;A2)</code> e arraste até o fim. Filtre essa coluna pelos valores maiores que 1. Confira se as linhas repetidas são cópias exatas.</p><p class="confira">✔ <strong>Confira:</strong> 6 linhas aparecem duas vezes (12 linhas marcadas com 2).</p></div>
+  <div><span class="cod">D04</span><strong>Caça às duplicatas</strong><p>Crie uma coluna auxiliar com <code>=CONT.SE($A$2:$A$1025;A2)</code> e arraste até o fim. Filtre essa coluna pelos valores maiores que 1. Confira se as linhas repetidas são cópias exatas.</p><p class="confira">✔ <strong>Confira:</strong> 24 linhas aparecem duas vezes (48 linhas marcadas com 2).</p></div>
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="D05">
-  <div><span class="cod">D05</span><strong>Onde faltam dados</strong><p>Use <code>CONTAR.VAZIO</code> nas colunas Vendedor, Quantidade e Pagamento. Para cada uma, decida: dá para descobrir o valor que falta usando as outras colunas?</p><p class="confira">✔ <strong>Confira:</strong> 3 vazios em Vendedor, 2 em Quantidade e 3 em Pagamento. Só a Quantidade dá para recalcular.</p></div>
+  <div><span class="cod">D05</span><strong>Onde faltam dados</strong><p>Use <code>CONTAR.VAZIO</code> nas colunas Vendedor, Quantidade e Pagamento. Para cada uma, decida: dá para descobrir o valor que falta usando as outras colunas?</p><p class="confira">✔ <strong>Confira:</strong> 10 vazios em Vendedor, 6 em Quantidade e 8 em Pagamento. Só a Quantidade dá para recalcular.</p></div>
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="D06">
-  <div><span class="cod">D06</span><strong>Valores impossíveis</strong><p>Ordene (numa cópia) ou filtre as colunas Quantidade, Preco_Unitario e Data. Procure quantidades negativas, preços muito acima da tabela e anos que não existem na base.</p><p class="confira">✔ <strong>Confira:</strong> 2 quantidades negativas, 2 preços 100 vezes maiores e 2 datas no ano 2052.</p></div>
+  <div><span class="cod">D06</span><strong>Valores impossíveis</strong><p>Ordene (numa cópia) ou filtre as colunas Quantidade, Preco_Unitario e Data. Procure quantidades negativas, preços muito acima da tabela e anos que não existem na base.</p><p class="confira">✔ <strong>Confira:</strong> 5 quantidades negativas, 5 preços 100 vezes maiores e 5 datas no ano 2052.</p></div>
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="D07">
@@ -121,7 +121,7 @@ Cuidados: não invente linhas que não estão na amostra. Se não tiver certeza,
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="D09*" data-opcional>
-  <div><span class="cod">D09</span><strong>Tabela de diagnóstico completa</strong><span class="opc">★ opcional</span><p>Numa aba <b>Diagnóstico</b>, monte uma tabela com Tipo de problema | Coluna | Exemplo (ID_Pedido) | Quantidade. Inclua os quatro tipos. Não esqueça os textos fora do padrão em Categoria e Pagamento e as datas e valores gravados como texto.</p><p class="confira">✔ <strong>Confira:</strong> Categoria tem 9 grafias para 5 categorias; Pagamento tem 9 grafias (e vazios) para 5 formas; há 3 datas e 3 valores gravados como texto.</p></div>
+  <div><span class="cod">D09</span><strong>Tabela de diagnóstico completa</strong><span class="opc">★ opcional</span><p>Numa aba <b>Diagnóstico</b>, monte uma tabela com Tipo de problema | Coluna | Exemplo (ID_Pedido) | Quantidade. Inclua os quatro tipos. Não esqueça os textos fora do padrão em Categoria e Pagamento e as datas e valores gravados como texto.</p><p class="confira">✔ <strong>Confira:</strong> Categoria tem 14 grafias para 5 categorias; Pagamento tem 14 grafias (e vazios) para 5 formas; há 10 datas e 10 valores gravados como texto.</p></div>
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li></ul>
   </section>

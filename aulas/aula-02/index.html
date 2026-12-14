@@ -55,12 +55,12 @@
 <div class="conteudo">
   <section id="vimos"><h2>O que vimos na aula</h2>
     <div class="frase"><span class="lamp">💡</span><div><strong>Em uma frase</strong><p>Limpar dados é como arrumar a mesa antes do almoço: ninguém elogia, mas sem isso a refeição vira bagunça. A tabela dinâmica é servir o prato.</p></div></div>
-    <ul class="vimos"><li><b>Dados → Limpeza de dados → Remover cópias</b> apaga linhas repetidas (confira quantas foram removidas)</li><li><b>Dados → Limpeza de dados → Cortar espaços em branco</b> e a função <code>ARRUMAR</code> tiram espaços sobrando</li><li>Padronizar texto: <code>PRI.MAIÚSCULA</code>, <b>Localizar e substituir</b> (<kbd>Ctrl</kbd>+<kbd>H</kbd>) ou uma tabela de-para com <code>PROCV</code></li><li><b>Normalizar com IA</b>: cole no Claude a lista do <code>UNIQUE</code> (sem dados pessoais) e peça a <b>tabela de-para</b> pronta; confira se cada valor foi levado para um valor oficial e se nada foi inventado</li><li>Datas gravadas como texto viram datas com <code>DATA</code>, <code>ESQUERDA</code>, <code>EXT.TEXTO</code> e <code>DIREITA</code></li><li>Números gravados como texto (“R$ 59,80”) viram números com <code>SUBSTITUIR</code> e <code>VALOR</code></li><li>Valor ausente pede uma decisão registrada: <b>recalcular</b> (quando dá), <b>“Não informado”</b> (quando não dá) ou excluir (último caso)</li><li>Erro de registro se encontra com <b>regra de negócio</b>: quantidade negativa, preço fora da tabela, ano impossível, total que não confere</li><li>Fórmula do Claude é <b>testada em 5 a 10 linhas</b> antes de ir para a base toda. Depois, <b>Colar especial → Somente valores</b></li><li><b>Tabela dinâmica</b>: Linhas, Colunas, Valores (no “Resumir por”, os nomes aparecem em inglês: <b>SUM</b> soma, <b>AVERAGE</b> média, <b>COUNTA</b> conta) e Filtros. Faturamento só com <b>Status = Concluído</b></li><li>Proporção: em Valores, <b>Mostrar como → % do total geral</b>. Variação no tempo: coluna auxiliar com <code>MÊS</code></li></ul></section>
+    <ul class="vimos"><li><b>Dados → Limpeza de dados → Remover cópias</b> apaga linhas repetidas (confira quantas foram removidas)</li><li><b>Dados → Limpeza de dados → Cortar espaços em branco</b> e a função <code>ARRUMAR</code> tiram espaços sobrando</li><li>Padronizar texto: <code>PRI.MAIÚSCULA</code>, <b>Localizar e substituir</b> (<kbd>Ctrl</kbd>+<kbd>H</kbd>) ou uma tabela de-para com <code>PROCV</code></li><li><b>Normalizar com IA</b>: cole no Claude a lista do <code>UNIQUE</code> (sem dados pessoais) e peça a <b>tabela de-para</b> pronta; confira se cada valor foi levado para um valor oficial e se nada foi inventado</li><li>Datas gravadas como texto viram datas com <code>DATA</code>, <code>ESQUERDA</code>, <code>EXT.TEXTO</code> e <code>DIREITA</code></li><li>Números gravados como texto (“R$ 259,80”) viram números com <code>SUBSTITUIR</code> e <code>VALOR</code></li><li>Valor ausente pede uma decisão registrada: <b>recalcular</b> (quando dá), <b>“Não informado”</b> (quando não dá) ou excluir (último caso)</li><li>Erro de registro se encontra com <b>regra de negócio</b>: quantidade negativa, preço fora da tabela, ano impossível, total que não confere</li><li>Fórmula do Claude é <b>testada em 5 a 10 linhas</b> antes de ir para a base toda. Depois, <b>Colar especial → Somente valores</b></li><li><b>Tabela dinâmica</b>: Linhas, Colunas, Valores (no “Resumir por”, os nomes aparecem em inglês: <b>SUM</b> soma, <b>AVERAGE</b> média, <b>COUNTA</b> conta) e Filtros. Faturamento só com <b>Status = Concluído</b></li><li>Proporção: em Valores, <b>Mostrar como → % do total geral</b>. Variação no tempo: coluna auxiliar com <code>MÊS</code></li></ul></section>
   <section id="formulas"><h2>Fórmulas e prompts da aula</h2>
     <p>As fórmulas estão no padrão do <strong>Google Planilhas em português</strong>: nomes de funções em português e <code>;</code> separando os argumentos. Os prompts são modelos para colar no Claude: troque o que está entre colchetes e <strong>nunca</strong> cole dados pessoais.</p>
     <h3><span class="etq-formula">fórmula</span> Tirar espaços e padronizar maiúsculas</h3>
 <pre><code>=PRI.MAIÚSCULA(ARRUMAR(C2))</code></pre>
-<p class="obs">Resolve “boa viagem” e “ Boa viagem”, mas não resolve “Jaboatao” sem acento nem “B. Viagem”. Por isso a tabela de-para.</p>
+<p class="obs">Resolve “boa viagem” e “ Boa viagem”, mas não resolve “Jaboatao” sem acento nem “On-line”. Por isso a tabela de-para.</p>
 <h3><span class="etq-formula">fórmula</span> Tabela de-para: troca o valor errado pelo certo</h3>
 <pre><code>=SEERRO(PROCV(ARRUMAR(C2);DePara!$A:$B;2;FALSO);ARRUMAR(C2))</code></pre>
 <p class="obs">Numa aba DePara, coluna A com o valor errado e coluna B com o valor certo. Se não achar, mantém o original.</p>
@@ -82,7 +82,7 @@
 <h3><span class="etq-formula">fórmula</span> Mês da venda (para a tabela dinâmica)</h3>
 <pre><code>=MÊS(B2)</code></pre>
 <h3><span class="etq-prompt">prompt</span> Normalizar uma coluna: o Claude monta a tabela de-para</h3>
-<pre class="prompt"><code>Contexto: uso o Google Planilhas em português do Brasil. A coluna Loja da minha base deveria ter só estes 6 valores oficiais: Boa Viagem, Casa Forte, Olinda, Jaboatão, Caruaru, Online. Com =UNIQUE(C2:C247) encontrei os valores listados abaixo.
+<pre class="prompt"><code>Contexto: uso o Google Planilhas em português do Brasil. A coluna Loja da minha base deveria ter só estes 6 valores oficiais: Boa Viagem, Casa Forte, Olinda, Jaboatão, Caruaru, Online. Com =UNIQUE(C2:C1025) encontrei os valores listados abaixo.
 
 Tarefa: monte uma tabela de-para que leve cada valor encontrado para um dos valores oficiais.
 
@@ -120,7 +120,7 @@ Cuidados: não use Apps Script nem funções que não existem no Google Planilha
     <p>Faça pelo menos as 9 obrigatórias. As marcadas com ★ são opcionais, para quem quer ir além. A marcação não vale nota: serve só para você acompanhar seu progresso.</p>
     <div class="dica"><strong>Base desta aula:</strong> continue na mesma base da Aula 1, na sua aba de trabalho: <a href="../../downloads/base-exercicio.xlsx" download>base-exercicio.xlsx</a>. No Google Drive: <em>Novo → Upload de arquivo</em>, depois clique com o botão direito no arquivo → <em>Abrir com → Planilhas Google</em>.</div>
 <ul class="ex-lista"><li class="ex" data-ex="L01">
-  <div><span class="cod">L01</span><strong>Remover cópias</strong><p>Na aba Trabalho, selecione todos os dados → <b>Dados → Limpeza de dados → Remover cópias</b>, com a opção de que os dados têm linha de cabeçalho. Anote quantas linhas foram removidas.</p><p class="confira">✔ <strong>Confira:</strong> 6 linhas removidas; ficam 240 linhas de dados.</p></div>
+  <div><span class="cod">L01</span><strong>Remover cópias</strong><p>Na aba Trabalho, selecione todos os dados → <b>Dados → Limpeza de dados → Remover cópias</b>, com a opção de que os dados têm linha de cabeçalho. Anote quantas linhas foram removidas.</p><p class="confira">✔ <strong>Confira:</strong> 24 linhas removidas; ficam 1.000 linhas de dados.</p></div>
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="L02">
@@ -132,11 +132,11 @@ Cuidados: não use Apps Script nem funções que não existem no Google Planilha
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="L04">
-  <div><span class="cod">L04</span><strong>Datas de verdade</strong><p>Crie uma coluna de data corrigida com a fórmula da aula (ou com uma fórmula pedida ao Claude). Corrija também o ano 2052. Formate a coluna como data (<b>Formatar → Número → Data</b>).</p><p class="confira">✔ <strong>Confira:</strong> todas as 240 datas estão entre 01/01/2025 e 31/12/2025.</p></div>
+  <div><span class="cod">L04</span><strong>Datas de verdade</strong><p>Crie uma coluna de data corrigida com a fórmula da aula (ou com uma fórmula pedida ao Claude). Corrija também o ano 2052. Formate a coluna como data (<b>Formatar → Número → Data</b>).</p><p class="confira">✔ <strong>Confira:</strong> todas as 1.000 datas estão entre 01/01/2025 e 31/12/2025.</p></div>
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="L05">
-  <div><span class="cod">L05</span><strong>Valores de verdade</strong><p>Converta os 3 valores gravados como texto (“R$ …”) em números. Dica: números ficam alinhados à direita da célula; textos, à esquerda.</p><p class="confira">✔ <strong>Confira:</strong> a soma da coluna Valor_Total passa a considerar todas as linhas.</p></div>
+  <div><span class="cod">L05</span><strong>Valores de verdade</strong><p>Converta os 10 valores gravados como texto (“R$ …”) em números. Dica: números ficam alinhados à direita da célula; textos, à esquerda.</p><p class="confira">✔ <strong>Confira:</strong> a soma da coluna Valor_Total passa a considerar todas as linhas.</p></div>
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="L06">
@@ -148,15 +148,15 @@ Cuidados: não use Apps Script nem funções que não existem no Google Planilha
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="L08">
-  <div><span class="cod">L08</span><strong>Primeira tabela dinâmica: faturamento por loja</strong><p>Selecione a base limpa → <b>Inserir → Tabela dinâmica</b> → nova página. Linhas: Loja. Valores: Valor_Total (SUM). Filtro: Status = Concluído. Classifique do maior para o menor.</p><p class="confira">✔ <strong>Confira:</strong> total geral de R$ 58.800,25 e Boa Viagem em primeiro, com R$ 20.000,38. Deu diferente? Algum passo da limpeza ficou para trás.</p></div>
+  <div><span class="cod">L08</span><strong>Primeira tabela dinâmica: faturamento por loja</strong><p>Selecione a base limpa → <b>Inserir → Tabela dinâmica</b> → nova página. Linhas: Loja. Valores: Valor_Total (SUM). Filtro: Status = Concluído. Classifique do maior para o menor.</p><p class="confira">✔ <strong>Confira:</strong> total geral de R$ 221.426,88 e Boa Viagem em primeiro, com R$ 60.948,59. Deu diferente? Algum passo da limpeza ficou para trás.</p></div>
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="L09">
-  <div><span class="cod">L09</span><strong>Participação por categoria</strong><p>Nova tabela dinâmica: Linhas = Categoria; Valores = Valor_Total (resumido por SUM), mostrado como <b>% do total geral</b>; filtro Status = Concluído.</p><p class="confira">✔ <strong>Confira:</strong> Eletroportáteis responde por 45,5% do faturamento.</p></div>
+  <div><span class="cod">L09</span><strong>Participação por categoria</strong><p>Nova tabela dinâmica: Linhas = Categoria; Valores = Valor_Total (resumido por SUM), mostrado como <b>% do total geral</b>; filtro Status = Concluído.</p><p class="confira">✔ <strong>Confira:</strong> Eletroportáteis responde por 34,1% do faturamento.</p></div>
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="L10*" data-opcional>
-  <div><span class="cod">L10</span><strong>Variação no tempo</strong><span class="opc">★ opcional</span><p>Crie a coluna Mês com <code>=MÊS(B2)</code> (use a coluna de data corrigida). Faça uma tabela dinâmica com o faturamento e o ticket médio (AVERAGE de Valor_Total) por mês.</p><p class="confira">✔ <strong>Confira:</strong> março tem o maior faturamento (R$ 7.388,17); dezembro tem mais itens vendidos (31), mas o menor ticket médio.</p></div>
+  <div><span class="cod">L10</span><strong>Variação no tempo</strong><span class="opc">★ opcional</span><p>Crie a coluna Mês com <code>=MÊS(B2)</code> (use a coluna de data corrigida). Faça uma tabela dinâmica com o faturamento e o ticket médio (AVERAGE de Valor_Total) por mês.</p><p class="confira">✔ <strong>Confira:</strong> novembro tem o maior faturamento (R$ 28.455,74); dezembro tem mais itens vendidos (134), mas um ticket médio bem menor que o de novembro (R$ 180,64 contra R$ 258,69).</p></div>
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="L11*" data-opcional>

@@ -41,7 +41,7 @@
   <div class="migalhas"><a href="../index.html">Dados com IA</a> · aula 04 de 4</div>
   <h1>Projeto integrador: da base bruta às conclusões</h1>
   <p>O fluxo completo em uma tarde: terminar a limpeza, responder à pergunta com tabela dinâmica e gráficos, escrever três conclusões sustentadas pelos dados e apresentar para a turma.</p>
-  <div class="meta"><span>3 horas</span><span>6 atividades + 1 opcionais</span><span>slides em HTML</span><span>entrega: planilha do projeto e apresentação da dupla</span></div>
+  <div class="meta"><span>3 horas</span><span>6 atividades + 1 opcionais</span><span>slides em HTML</span><span>entrega: planilha do projeto e apresentação</span></div>
   <div class="acoes">
     <a class="botao primario" href="slides.html">▶ Abrir os slides</a>
     <a class="botao secundario" href="#atividades">Atividades</a>
@@ -55,11 +55,11 @@
 <div class="conteudo">
   <section id="vimos"><h2>O que vimos na aula</h2>
     <div class="frase"><span class="lamp">💡</span><div><strong>Em uma frase</strong><p>Dado sem conclusão é arquivo; conclusão sem dado é opinião. O projeto junta as duas coisas em quatro minutos.</p></div></div>
-    <ul class="vimos"><li>O projeto tem seis abas, uma para cada critério da rubrica: Diagnóstico, Base limpa, Registro de IA, Análise, Gráficos e Conclusões</li><li>Certificado: <b>75% de frequência</b> e o mínimo em <b>pelo menos 3 dos 6 critérios</b>, sendo obrigatórios <b>Uso crítico da IA</b> e <b>Visualização</b></li><li>Conclusão boa = <b>afirmação + número + comparação</b> (ex.: “Em 2025, Boa Viagem faturou 34% do total, mais que Olinda e Caruaru juntas”)</li><li>Toda análise tem <b>limitação</b>: o que a base não permite afirmar, ou um erro da IA que vocês corrigiram</li><li>Apresentação de até 4 minutos: pergunta → como limparam → gráficos → 3 conclusões → limitação</li><li>Feedback pela rubrica: o que ficou forte e o que melhorar</li></ul></section>
+    <ul class="vimos"><li>O projeto tem seis abas, uma para cada critério da rubrica: Diagnóstico, Base limpa, Registro de IA, Análise, Gráficos e Conclusões</li><li>Certificado: <b>75% de frequência</b> e o mínimo em <b>pelo menos 3 dos 6 critérios</b>, sendo obrigatórios <b>Uso crítico da IA</b> e <b>Visualização</b></li><li>Conclusão boa = <b>afirmação + número + comparação</b> (ex.: “Em 2025, Boa Viagem faturou 27,5% do total, quase o dobro de Olinda”)</li><li>Toda análise tem <b>limitação</b>: o que a base não permite afirmar, ou um erro da IA que você corrigiu</li><li>Apresentação de até 2 minutos: pergunta → como limpou → gráficos → 3 conclusões → limitação</li><li>Feedback pela rubrica: o que ficou forte e o que melhorar</li></ul></section>
   <section id="formulas"><h2>Fórmulas e prompts da aula</h2>
     <p>As fórmulas estão no padrão do <strong>Google Planilhas em português</strong>: nomes de funções em português e <code>;</code> separando os argumentos. Os prompts são modelos para colar no Claude: troque o que está entre colchetes e <strong>nunca</strong> cole dados pessoais.</p>
     <h3><span class="etq-prompt">prompt</span> Revisar as conclusões</h3>
-<pre class="prompt"><code>Somos uma dupla de iniciantes em análise de dados. Nossa pergunta de negócio é: [pergunta]. Estas são as nossas 3 conclusões e os números da nossa tabela dinâmica: [cole as conclusões e a tabela resumida, sem dados pessoais].
+<pre class="prompt"><code>Sou iniciante em análise de dados. Minha pergunta de negócio é: [pergunta]. Estas são as minhas 3 conclusões e os números da minha tabela dinâmica: [cole as conclusões e a tabela resumida, sem dados pessoais].
 
 Tarefa: verifique se cada conclusão é sustentada pelos números mostrados. Aponte qualquer conclusão que diga mais do que os dados permitem.
 
@@ -67,7 +67,7 @@ Formato: para cada conclusão, responda Sustentada / Parcialmente / Não sustent
 
 Cuidados: não recalcule nada que não esteja na tabela. Se faltar informação, diga o que falta.</code></pre>
 <h3><span class="etq-prompt">prompt</span> Roteiro da apresentação</h3>
-<pre class="prompt"><code>Monte um roteiro de fala de até 4 minutos para duas pessoas apresentarem esta análise: [pergunta, 3 conclusões e a limitação]. Divida o tempo entre as duas pessoas e use frases simples, sem jargão.</code></pre>
+<pre class="prompt"><code>Monte um roteiro de fala de até 2 minutos para eu apresentar esta análise: [pergunta, 3 conclusões e a limitação]. Use frases simples, sem jargão, e indique quanto tempo gastar em cada parte.</code></pre>
 </section>
   <section id="atividades"><h2>Atividades da aula</h2>
     <p>Faça pelo menos as 6 obrigatórias. As marcadas com ★ são opcionais, para quem quer ir além. A marcação não vale nota: serve só para você acompanhar seu progresso.</p>
@@ -77,7 +77,7 @@ Cuidados: não recalcule nada que não esteja na tabela. Se faltar informação,
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="P02">
-  <div><span class="cod">P02</span><strong>Registro de IA</strong><p>Na aba <b>Registro de IA</b>, registre pelo menos 2 prompts que vocês usaram, o que o Claude respondeu e <b>como vocês conferiram</b> cada resposta.</p><p class="confira">✔ <strong>Confira:</strong> a coluna “Como eu conferi” está preenchida nas duas linhas (critério obrigatório).</p></div>
+  <div><span class="cod">P02</span><strong>Registro de IA</strong><p>Na aba <b>Registro de IA</b>, registre pelo menos 2 prompts que você usou, o que o Claude respondeu e <b>como você conferiu</b> cada resposta.</p><p class="confira">✔ <strong>Confira:</strong> a coluna “Como eu conferi” está preenchida nas duas linhas (critério obrigatório).</p></div>
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="P03">
@@ -89,15 +89,15 @@ Cuidados: não recalcule nada que não esteja na tabela. Se faltar informação,
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="P05">
-  <div><span class="cod">P05</span><strong>Conclusões e limitação</strong><p>Na aba <b>Conclusões</b>, escreva 3 conclusões no formato afirmação + número + comparação, e 1 limitação da análise ou um erro da IA que vocês corrigiram.</p><p class="confira">✔ <strong>Confira:</strong> cada conclusão tem pelo menos um número que está na aba Análise.</p></div>
+  <div><span class="cod">P05</span><strong>Conclusões e limitação</strong><p>Na aba <b>Conclusões</b>, escreva 3 conclusões no formato afirmação + número + comparação, e 1 limitação da análise ou um erro da IA que você corrigiu.</p><p class="confira">✔ <strong>Confira:</strong> cada conclusão tem pelo menos um número que está na aba Análise.</p></div>
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="P06">
-  <div><span class="cod">P06</span><strong>Ensaie a apresentação</strong><p>Ensaie com cronômetro: pergunta, como limparam, gráficos, 3 conclusões e limitação, em até 4 minutos, com as duas pessoas falando.</p><p class="confira">✔ <strong>Confira:</strong> o ensaio coube em 4 minutos.</p></div>
+  <div><span class="cod">P06</span><strong>Ensaie a apresentação</strong><p>Ensaie com cronômetro: pergunta, como limpou, gráficos, 3 conclusões e limitação, em até 2 minutos.</p><p class="confira">✔ <strong>Confira:</strong> o ensaio coube em 2 minutos.</p></div>
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li>
 <li class="ex" data-ex="P07*" data-opcional>
-  <div><span class="cod">P07</span><strong>Autoavaliação pela rubrica</strong><span class="opc">★ opcional</span><p>Antes de apresentar, leiam a rubrica na página Projeto e marquem quais critérios vocês acham que atingiram. Depois comparem com o retorno do professor.</p><p class="confira">✔ <strong>Confira:</strong> vocês sabem dizer, critério por critério, onde está a evidência.</p></div>
+  <div><span class="cod">P07</span><strong>Autoavaliação pela rubrica</strong><span class="opc">★ opcional</span><p>Antes de apresentar, leia a rubrica na página Projeto e marque quais critérios você acha que atingiu. Depois compare com o retorno do professor.</p><p class="confira">✔ <strong>Confira:</strong> você sabe dizer, critério por critério, onde está a evidência.</p></div>
   <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como feita</button></div>
 </li></ul>
   </section>
