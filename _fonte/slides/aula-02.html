@@ -6,7 +6,6 @@
     <div class="passo rx"><span class="bola">{i:spark}</span><span>Usar fórmulas do Claude <b>testadas em amostra</b></span><span class="num">04</span></div>
     <div class="passo vm"><span class="bola">{i:pivot}</span><span>Responder perguntas com <b>tabela dinâmica</b></span><span class="num">05</span></div>
   </div>
-  <div class="notas">0:00–0:10 · Abertura. Perguntar quem terminou o D01–D08 e qual afirmação do Claude estava errada.</div>
 </section>
 
 <section class="slide" data-rot="onde paramos" data-titulo="O diagnóstico da base de exercício">
@@ -21,7 +20,6 @@
     </table>
     <div class="card navy" style="text-align:center"><span class="tag">meta de hoje</span><div class="grande-num">240</div><p>linhas limpas e um faturamento de <b>R$ 58.800,25</b></p></div>
   </div>
-  <div class="notas">Gabarito completo em gabarito-base-exercicio.xlsx (material do professor). Não precisa mostrar os números todos: o importante é que a turma tenha a lista.</div>
 </section>
 
 <section class="slide secao">
@@ -77,7 +75,6 @@
       <div class="card lj"><span class="bola">{i:search}</span><p>Alternativa rápida: <b>Localizar e substituir</b> (<kbd>Ctrl</kbd>+<kbd>H</kbd>) com “Corresponder a todo o conteúdo da célula”.</p></div>
     </div>
   </div>
-  <div class="notas">PROCV não diferencia maiúsculas de minúsculas: “boa viagem” e “BOA VIAGEM” batem com a mesma linha. Por isso a tabela DePara fica curta.</div>
 </section>
 
 <section class="slide" data-n="05" data-rot="normalizar com IA" data-titulo="O Claude monta a tabela de-para">
@@ -91,7 +88,6 @@
     <pre class="prompt"><code>Google Planilhas em português. A coluna Loja deveria ter só: Boa Viagem, Casa Forte, Olinda, Jaboatão, Caruaru, Online. Abaixo, os valores que o UNIQUE encontrou. Monte um de-para em duas colunas separadas por tabulação: Valor encontrado | Valor padronizado. Use só os valores oficiais; na dúvida, escreva REVISAR.</code></pre>
   </div>
   <div class="callout"><span class="bola">{i:shield}</span><span>Só vai para a IA a <b>lista de valores da coluna</b>, não a base. Sem dados pessoais e com pouco texto: economiza o limite do plano gratuito.</span></div>
-  <div class="notas">Demonstrar ao vivo com a coluna Loja; as duplas repetem com Categoria e Pagamento (L03). O prompt completo, com formato e cuidados, está na página da aula. Há também o prompt “Plano de normalização da base inteira”, para quem quiser um roteiro coluna por coluna.</div>
 </section>
 
 <section class="slide" data-n="06" data-rot="passo 3" data-titulo="Datas gravadas como texto">
@@ -102,7 +98,6 @@
   <pre data-arq="coluna Data corrigida"><code>=SE(ÉNÚM(B2);B2;SE(EXT.TEXTO(B2;3;1)=".";
   DATA(DIREITA(B2;4);EXT.TEXTO(B2;4;2);ESQUERDA(B2;2));
   DATA(ESQUERDA(B2;4);EXT.TEXTO(B2;6;2);DIREITA(B2;2))))</code></pre>
-  <div class="notas">Ler a fórmula de fora para dentro: se já é número (data de verdade), mantém. Se o 3º caractere é ponto, o formato é dd.mm.aaaa. Senão, aaaa/mm/dd. Depois corrigir o ano 2052 com a outra fórmula do site.</div>
 </section>
 
 <section class="slide" data-n="07" data-rot="passo 3" data-titulo="Números gravados como texto">
@@ -129,7 +124,6 @@
     <div class="ruim"><h3>{i:x} Prompt sem contexto</h3><pre><code>=VALUE(SUBSTITUTE(M2, "R$", ""))</code></pre><p class="pq">Na planilha em português: <b>#NAME?</b> ou #ERROR! de análise</p></div>
     <div class="bom"><h3>{i:check} Com “Google Planilhas em português”</h3><pre><code>=VALOR(SUBSTITUIR(M2;"R$";""))</code></pre><p class="pq">Nomes em português e <code>;</code> entre os argumentos</p></div>
   </div>
-  <div class="notas">Demonstração ao vivo (atividade L11): pedir a mesma fórmula sem e com o contexto. A resposta da IA pode variar de uma vez para outra.</div>
 </section>
 
 <section class="slide" data-n="10" data-rot="passo 4" data-titulo="Valores ausentes: decida e registre">
@@ -187,7 +181,6 @@
     </div>
     <div class="card navy"><span class="tag">60 min + intervalo</span><h3>Fórmulas no site</h3><p>Página da Aula 2 → “Fórmulas e prompts”. Use o Claude para entender cada uma.</p></div>
   </div>
-  <div class="notas">0:35–1:35 · Intervalo de 15 min no meio do bloco. Checagens: L01 = 240 linhas; L02 = 6 lojas; L06 = 0 vazios; L07 = nenhum CONFERIR.</div>
 </section>
 
 <section class="slide secao">
@@ -253,7 +246,6 @@
     </div>
     <div class="card lj"><span class="bola">{i:bulb}</span><h3>Leia com cuidado</h3><p>Dezembro vendeu mais itens que março, mas faturou bem menos: o <b>ticket médio</b> foi baixo.</p></div>
   </div>
-  <div class="notas">Ticket médio = AVERAGE de Valor_Total (por item). Itens = COUNTA de ID_Pedido. Mostrar os 12 meses na tabela da turma; o slide traz só três para a discussão.</div>
 </section>
 
 <section class="slide" data-rot="mão na massa" data-titulo="Perguntas para a tabela dinâmica">
@@ -266,7 +258,6 @@
     </div>
     <div class="card navy"><span class="tag">40 min</span><h3>Uma pergunta, uma tabela</h3><p>Escreva a pergunta acima de cada tabela dinâmica.</p></div>
   </div>
-  <div class="notas">2:05–2:45 · Quem não chegou a 240 linhas limpas pode usar a base-exercicio-limpa.xlsx para não ficar para trás na tabela dinâmica.</div>
 </section>
 
 <section class="slide" data-rot="revisão" data-titulo="Vire as cartas">
